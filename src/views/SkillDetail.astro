@@ -96,9 +96,11 @@ const jsonLd = compactJsonLd([
   <p class="lede">{summary}</p>
   <p>
     <a href={withLocale(locale, "/tools/mcp-config-generator/")}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a>
-    {" · "}
     {GUIDES.slice(0, 4).map((guide) => (
-      <a href={guidePath(locale, guide.slug)}>{zh ? guide.title_zh : guide.title_en}</a>
+      <>
+        {" · "}
+        <a href={guidePath(locale, guide.slug)}>{zh ? guide.title_zh : guide.title_en}</a>
+      </>
     ))}
   </p>
 
