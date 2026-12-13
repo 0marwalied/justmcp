@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { compareSkillsNewest } from "../src/lib/skill-order.ts";
 
 const skills = JSON.parse(readFileSync(new URL("../src/data/skills.json", import.meta.url), "utf8")) as {
   slug: string;
@@ -12,7 +13,23 @@ const skills = JSON.parse(readFileSync(new URL("../src/data/skills.json", import
   install: string;
   install_command: string;
   files: string[];
+  updated?: string;
 }[];
+
+test("All Skills order is newest updated first, then slug", () => {
+  const ordered = [...skills].sort(compareSkillsNewest);
+  assert.ok(ordered.length > 1);
+  for (let i = 1; i < ordered.length; i += 1) {
+    const prev = ordered[i - 1]!;
+    const next = ordered[i]!;
+    const byDate = (next.updated || "").localeCompare(prev.updated || "");
+    assert.ok(byDate <= 0, `${prev.slug} should be at least as new as ${next.slug}`);
+    if (byDate === 0) assert.ok(prev.slug.localeCompare(next.slug) <= 0);
+  }
+  const oldest = [...skills].sort((a, b) => (a.updated || "").localeCompare(b.updated || ""))[0];
+  assert.ok(oldest);
+  assert.notEqual(ordered[0]?.slug, oldest.slug);
+});
 
 test("skill entries point at a confirmed SKILL.md and a named license", () => {
   const slugs = new Set<string>();

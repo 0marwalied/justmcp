@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SKILL_GROUPS, SKILLS } from "../data/skills.ts";
+import { compareSkillsNewest } from "../lib/skill-order.ts";
 import { PAGE_SIZE } from "../lib/directory.ts";
 import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { skillDetailPath, skillPath, withLocale } from "../lib/paths.ts";
@@ -16,11 +17,7 @@ const path = "/skills/";
 const description = zh
   ? "这里收录可以装进 Claude Code、Codex 或其他读取 SKILL.md 的客户端的 Agent Skill。它们是独立的技能文件夹，不是 MCP 服务器。"
   : "Agent skills you can install into Claude Code, Codex, or another client that reads a SKILL.md folder. These are standalone skills, not MCP servers.";
-const skills = [...SKILLS].sort((a, b) => {
-  const byDate = (b.updated || "").localeCompare(a.updated || "");
-  if (byDate !== 0) return byDate;
-  return a.slug.localeCompare(b.slug);
-});
+const skills = [...SKILLS].sort(compareSkillsNewest);
 const groups = SKILL_GROUPS.filter((group) => skills.some((skill) => skill.group === group.id));
 const jsonLd = compactJsonLd([
   itemListJsonLd(

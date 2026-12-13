@@ -91,7 +91,9 @@ export function taskChipIds(taskLists: readonly (readonly string[])[]): string[]
 
 /**
  * Sort tab, task chip, and search all apply together.
- * "all" and "recent" keep the same rows and sort newest first by listed date.
+ * "all" is the default All MCP order: newest catalog `added` date, then owner/slug.
+ * It does not use quality rank, publisher, or a community registry timestamp.
+ * "recent" still sorts by the best listing date (`listed`, then `added`).
  * "cat:<slug>" and "col:<slug>" still filter, so older homepage URLs keep working.
  * Any other view value leaves the ranked order from the caller.
  */
@@ -108,10 +110,10 @@ export function applyDirectory(items: readonly DirectoryEntry[], query: Director
     if (q && !item.haystack.includes(q)) return false;
     return true;
   });
-  if (view === "recent" || view === "all") {
-    const compare = view === "all" ? compareListed : compareRecent;
+  if (view === "all") return [...filtered].sort(compareListed);
+  if (view === "recent") {
     return [...filtered].sort((a, b) =>
-      compare({ ...a, added: a.listed || a.added }, { ...b, added: b.listed || b.added }),
+      compareRecent({ ...a, added: a.listed || a.added }, { ...b, added: b.listed || b.added }),
     );
   }
   return filtered;

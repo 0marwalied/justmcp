@@ -82,13 +82,30 @@ test("recent view sorts by listing date and still honors the task chip", () => {
   assert.deepEqual(recent.map((item) => item.id), ["acme/new", "acme/old"]);
 });
 
-test("all view sorts by the registry date ahead of the repo push date", () => {
+test("default All MCP order is newest catalog added date, then slug", () => {
   const items = [
-    entry({ id: "acme/pushed", tasks: ["web search"], added: "2026-12-01", listed: "2026-01-01" }),
-    entry({ id: "acme/registry", tasks: ["web search"], added: "2026-02-01", listed: "2026-11-01" }),
+    entry({
+      id: "siopenany/academic-paper-research-mcp",
+      tasks: ["web search"],
+      added: "2026-12-10",
+      listed: "2026-12-13",
+      summary: "A long complete description with tools, prompts, limits, and a FAQ.",
+    }),
+    entry({ id: "acme/older", tasks: ["web search"], added: "2026-12-01", listed: "2026-12-13" }),
+    entry({ id: "github/github-mcp-server", tasks: ["web search"], added: "2026-12-12", listed: "2026-01-01", summary: "Short." }),
+    entry({ id: "cloudflare/cloudflare", tasks: ["sql"], added: "2026-12-12", listed: "2026-01-01", summary: "Short." }),
   ];
   const all = applyDirectory(items, { view: "all", task: "", q: "" });
-  assert.deepEqual(all.map((item) => item.id), ["acme/registry", "acme/pushed"]);
+  assert.deepEqual(
+    all.map((item) => item.id),
+    ["cloudflare/cloudflare", "github/github-mcp-server", "siopenany/academic-paper-research-mcp", "acme/older"],
+  );
+  const searched = applyDirectory(items, { view: "all", task: "web search", q: "" });
+  assert.deepEqual(searched.map((item) => item.id), [
+    "github/github-mcp-server",
+    "siopenany/academic-paper-research-mcp",
+    "acme/older",
+  ]);
 });
 
 test("an unknown sidebar value does not drop listings", () => {
