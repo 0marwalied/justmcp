@@ -88,6 +88,22 @@ const jsonLd = compactJsonLd([
 
   <div class="skill-layout">
     <article class="skill-doc">
+      {zh && (
+        <section>
+          <h2>怎么用这一条</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>用途</th><td>{skill.summary_zh}</td></tr>
+                <tr><th>适用客户端</th><td>Claude Code、Cursor、Codex，以及能读取 SKILL.md 的客户端。</td></tr>
+                <tr><th>开源协议</th><td><a href={skill.license_url}>{skill.license}</a></td></tr>
+                <tr><th>安装方式</th><td><code>{command}</code></td></tr>
+                <tr><th>适用场景</th><td>{skill.summary_zh}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
       <p class="skill-source">
         {zh ? "下文是仓库中的 SKILL.md，未改写。" : "The text below is the SKILL.md from the repository, unchanged."}
         {" "}

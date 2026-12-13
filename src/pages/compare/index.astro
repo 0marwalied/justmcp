@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import { MATCH_PAIRS } from "../../content/matchups.ts";
+import { comparePath, withLocale } from "../../lib/paths.ts";
+import { compactJsonLd, itemListJsonLd } from "../../lib/jsonld.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../../lib/seo.ts";
+
+const locale = "en" as const;
+const path = "/compare/";
+const description = "Side-by-side pages for two MCP servers that are both in this directory. Facts come from each listing.";
+---
+<Base
+  locale={locale}
+  title="Compare MCP servers — JustMCP"
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  jsonLd={compactJsonLd([itemListJsonLd("Compare MCP servers", MATCH_PAIRS.map((pair) => ({ name: pair.title_en, url: absolute(comparePath(locale, pair.slug)) })))])}
+  crumbs={[{ name: "JustMCP", href: "/" }, { name: "Compare", href: path }]}
+>
+  <h1>Compare MCP servers</h1>
+  <p class="lede">{description}</p>
+  <ul class="list">
+    {MATCH_PAIRS.map((pair) => (
+      <li><a href={comparePath(locale, pair.slug)}>{pair.title_en}</a> — {pair.verdict_en}</li>
+    ))}
+  </ul>
+  <p><a href={withLocale(locale, "/alternatives/")}>Alternatives</a></p>
+</Base>

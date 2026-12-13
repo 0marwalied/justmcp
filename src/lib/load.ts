@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import categories from "../../data/categories.json";
-import importedServers from "../data/imported-servers.json";
+import categories from "../../data/categories.json" with { type: "json" };
+import importedServers from "../data/imported-servers.json" with { type: "json" };
 import { site, type Locale } from "../site.config.ts";
 import { qualityTier, type Tier } from "./quality.ts";
 import { compareRecent } from "./recent.ts";

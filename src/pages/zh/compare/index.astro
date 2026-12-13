@@ -1,0 +1,31 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { MATCH_PAIRS } from "../../../content/matchups.ts";
+import { comparePath, withLocale } from "../../../lib/paths.ts";
+import { compactJsonLd, itemListJsonLd } from "../../../lib/jsonld.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../../../lib/seo.ts";
+
+const locale = "zh" as const;
+const path = "/compare/";
+const description = "把目录里的两台 MCP 服务器并排看。事实来自各自的条目。";
+---
+<Base
+  locale={locale}
+  title="对比 MCP 服务器 — JustMCP"
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  jsonLd={compactJsonLd([itemListJsonLd("对比 MCP 服务器", MATCH_PAIRS.map((pair) => ({ name: pair.title_zh, url: absolute(comparePath(locale, pair.slug)) })))])}
+  crumbs={[{ name: "JustMCP", href: "/zh/" }, { name: "对比", href: withLocale(locale, path) }]}
+>
+  <h1>对比 MCP 服务器</h1>
+  <p class="lede">{description}</p>
+  <ul class="list">
+    {MATCH_PAIRS.map((pair) => (
+      <li><a href={comparePath(locale, pair.slug)}>{pair.title_zh}</a> — {pair.verdict_zh}</li>
+    ))}
+  </ul>
+  <p><a href={withLocale(locale, "/alternatives/")}>其他选择</a></p>
+</Base>

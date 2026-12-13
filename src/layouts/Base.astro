@@ -52,7 +52,9 @@ const connectHref = `${prefix}/connect/`;
 function navCurrent(match: string): boolean {
   if (match === "mcp") return here === home || here.startsWith(`${prefix}/category/`) || here === `${prefix}/all/`;
   if (match === "skills") return here.startsWith(`${prefix}/skills`);
-  if (match === "tasks") return here === `${prefix}/collections/` || here.startsWith(`${prefix}/best/`);
+  if (match === "tasks") {
+    return here === `${prefix}/collections/` || here.startsWith(`${prefix}/best/`) || here.startsWith(`${prefix}/compare`) || here.startsWith(`${prefix}/alternatives`);
+  }
   if (match === "about") return here === `${prefix}/about/`;
   return false;
 }
@@ -165,6 +167,8 @@ const crumbLd =
             <h2>{locale === "zh" ? "目录" : "Directory"}</h2>
             <a href={`${prefix}/all/`}>{locale === "zh" ? "全部 MCP" : "All MCP"}</a>
             <a href={`${prefix}/collections/`}>{locale === "zh" ? "按任务" : "By Task"}</a>
+            <a href={`${prefix}/compare/`}>{locale === "zh" ? "对比" : "Compare"}</a>
+            <a href={`${prefix}/alternatives/`}>{locale === "zh" ? "其他选择" : "Alternatives"}</a>
             <a href={`${home}#categories`}>MCP</a>
             <a href={`${prefix}/skills/`}>Skills</a>
           </nav>
@@ -173,8 +177,14 @@ const crumbLd =
             <a href={`${prefix}/what-is-mcp/`}>{locale === "zh" ? "什么是 MCP 服务器" : "What is an MCP server?"}</a>
             <a href={connectHref}>{locale === "zh" ? "接入 Agent" : "Connect your agent"}</a>
             <a href={`${prefix}/use-with/claude/`}>Claude Desktop</a>
+            <a href={`${prefix}/use-with/claude-code/`}>Claude Code</a>
             <a href={`${prefix}/use-with/cursor/`}>Cursor</a>
             <a href={`${prefix}/use-with/codex/`}>Codex</a>
+            <a href={`${prefix}/use-with/windsurf/`}>Windsurf</a>
+            <a href={`${prefix}/use-with/vscode/`}>VS Code</a>
+            <a href={`${prefix}/use-with/cline/`}>Cline</a>
+            <a href={`${prefix}/use-with/kiro/`}>Kiro</a>
+            <a href={`${prefix}/use-with/trae/`}>TRAE</a>
             <a href="/llms.txt">llms.txt</a>
             <a href="/llms-full.txt">llms-full.txt</a>
           </nav>

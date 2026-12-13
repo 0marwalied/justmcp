@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+import { ALTERNATIVE_PAGES, type MatchPair } from "../content/matchups.ts";
+import { allListings, displayName, type Listing } from "../lib/load.ts";
+import { primaryInstallCommand } from "../lib/install.ts";
+import { alternativePath, comparePath, serverPath, withLocale } from "../lib/paths.ts";
+import { compactJsonLd } from "../lib/jsonld.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  pair: MatchPair;
+}
+const { locale, pair } = Astro.props;
+const zh = locale === "zh";
+const listings = allListings();
+function load(id: string): Listing {
+  const [owner, slug] = id.split("/");
+  const server = listings.find((item) => item.owner === owner && item.slug === slug);
+  if (!server) throw new Error(`Missing compare server ${id}`);
+  return server;
+}
+const left = load(pair.left);
+const right = load(pair.right);
+const title = zh ? pair.title_zh : pair.title_en;
+const verdict = zh ? pair.verdict_zh : pair.verdict_en;
+const path = `/compare/${pair.slug}/`;
+
+function auth(server: Listing): string {
+  const names = (server.install.env ?? []).filter((item) => item.secret).map((item) => item.name);
+  if (names.length === 0) return zh ? "未列出密钥" : "No secret listed";
+  return names.join(", ");
+}
+function price(server: Listing): string {
+  if (server.license) return server.license;
+  return zh ? "条目未写价格" : "Price not stated on the listing";
+}
+function limits(server: Listing): string {
+  const lines = zh && server.limits_zh?.length ? server.limits_zh : server.limits_en ?? [];
+  return lines[0] || (zh ? "条目未写限制" : "No limit written on the listing");
+}
+const rows = [
+  { label: zh ? "名称" : "Name", values: [left, right].map((server) => displayName(server, zh && server.hasZh ? "zh" : "en")) },
+  { label: zh ? "做什么" : "Delivers", values: [left, right].map((server) => (zh && server.summary_zh ? server.summary_zh : server.summary_en)) },
+  { label: zh ? "密钥" : "Auth", values: [auth(left), auth(right)] },
+  { label: zh ? "传输" : "Transport", values: [left.transport, right.transport] },
+  { label: zh ? "许可或价格" : "License or price", values: [price(left), price(right)] },
+  { label: zh ? "限制" : "Limits", values: [limits(left), limits(right)] },
+];
+const altPage = ALTERNATIVE_PAGES.find((item) => item.server === pair.left || item.server === pair.right);
+---
+
+<Base
+  locale={locale}
+  title={`${title} — JustMCP`}
+  description={verdict}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  jsonLd={compactJsonLd([])}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "对比" : "Compare", href: withLocale(locale, "/compare/") },
+    { name: title, href: comparePath(locale, pair.slug) },
+  ]}
+>
+  <h1>{title}</h1>
+  <p class="lede">{verdict}</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th><a href={serverPath(locale, left)}>{displayName(left, zh && left.hasZh ? "zh" : "en")}</a></th>
+          <th><a href={serverPath(locale, right)}>{displayName(right, zh && right.hasZh ? "zh" : "en")}</a></th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <th>{row.label}</th>
+            <td>{row.values[0]}</td>
+            <td>{row.values[1]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h2>{zh ? "什么时候选哪一个" : "When to choose each"}</h2>
+  <ul class="list">
+    <li>{zh ? pair.left_when_zh : pair.left_when_en}</li>
+    <li>{zh ? pair.right_when_zh : pair.right_when_en}</li>
+  </ul>
+  <h2>{zh ? "安装" : "Install"}</h2>
+  <p><a href={serverPath(locale, left)}>{displayName(left, "en")}</a></p>
+  <pre><code>{primaryInstallCommand(left)}</code></pre>
+  <p><a href={serverPath(locale, right)}>{displayName(right, "en")}</a></p>
+  <pre><code>{primaryInstallCommand(right)}</code></pre>
+  <h2>{zh ? "来源" : "Sources"}</h2>
+  <ul class="list">
+    <li><a href={left.repo}>{left.repo.replace("https://github.com/", "")}</a></li>
+    <li><a href={right.repo}>{right.repo.replace("https://github.com/", "")}</a></li>
+  </ul>
+  <p>
+    {altPage && <a href={alternativePath(locale, altPage.slug)}>{zh ? "相关的其他选择" : "Related alternatives"}</a>}
+    {altPage && " · "}
+    <a href={withLocale(locale, "/compare/")}>{zh ? "全部对比" : "All comparisons"}</a>
+  </p>
+</Base>

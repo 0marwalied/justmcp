@@ -1,0 +1,11 @@
+---
+import Alternatives from "../../views/Alternatives.astro";
+import { ALTERNATIVE_PAGES } from "../../content/matchups.ts";
+
+export function getStaticPaths() {
+  return ALTERNATIVE_PAGES.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+---
+<Alternatives locale="en" page={page} />

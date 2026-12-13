@@ -7,7 +7,8 @@ import Logo from "../components/Logo.astro";
 import Views from "../components/Views.astro";
 import { categoryBySlug, displayName, relatedListings, type Listing } from "../lib/load.ts";
 import { primaryInstallCommand } from "../lib/install.ts";
-import { categoryPath, serverPath, withLocale } from "../lib/paths.ts";
+import { alternativesFor, comparesFor } from "../content/matchups.ts";
+import { alternativePath, categoryPath, comparePath, guidePath, serverPath, withLocale } from "../lib/paths.ts";
 import { compactJsonLd, faqJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { relativeTime } from "../lib/views.ts";
@@ -75,6 +76,11 @@ const sourceHref = server.website && server.website.startsWith("https://") ? ser
 const related = relatedListings(server).filter((item) => item.categories.includes(server.categories[0])).slice(0, 8);
 const overview = description && description !== summary ? description : "";
 const openAny = Boolean(server.first_party || server.source === "openany");
+const secretNames = (server.install.env ?? []).filter((item) => item.secret).map((item) => item.name);
+const authLabel = secretNames.length ? secretNames.join(", ") : zh ? "未列出密钥" : "No secret listed";
+const priceLabel = server.license ? server.license : zh ? "条目未写价格" : "Price not stated on this listing";
+const compareLinks = comparesFor(listingId);
+const alternativeLinks = alternativesFor(listingId);
 ---
 
 <Base
@@ -105,6 +111,54 @@ const openAny = Boolean(server.first_party || server.source === "openany");
     {server.source === "community" && <span class="tag plain">{zh ? "社区收录" : "Community listing"}</span>}
     {server.status === "deprecated" && <span class="tag plain">{zh ? "已停用" : "Deprecated"}</span>}
   </div>
+
+  <h2>{zh ? "怎么判断" : "Decision facts"}</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><th>{zh ? "密钥" : "Authentication"}</th><td>{authLabel}</td></tr>
+        <tr><th>{zh ? "传输" : "Transport"}</th><td>{transportLabel}</td></tr>
+        <tr><th>{zh ? "许可或价格" : "License or price"}</th><td>{priceLabel}</td></tr>
+        <tr>
+          <th>{zh ? "客户端" : "Clients"}</th>
+          <td>
+            <a href={guidePath(locale, "claude")}>Claude Desktop</a>
+            {" · "}
+            <a href={guidePath(locale, "claude-code")}>Claude Code</a>
+            {" · "}
+            <a href={guidePath(locale, "cursor")}>Cursor</a>
+            {" · "}
+            <a href={guidePath(locale, "codex")}>Codex</a>
+            {" · "}
+            <a href={guidePath(locale, "vscode")}>VS Code</a>
+            {" · "}
+            <a href={guidePath(locale, "windsurf")}>Windsurf</a>
+            {" · "}
+            <a href={guidePath(locale, "cline")}>Cline</a>
+            {" · "}
+            <a href={guidePath(locale, "kiro")}>Kiro</a>
+            {" · "}
+            <a href={guidePath(locale, "trae")}>TRAE</a>
+          </td>
+        </tr>
+        <tr>
+          <th>{zh ? "限制" : "Key limitations"}</th>
+          <td>{limits[0] || (zh ? "条目未写限制" : "No limit written on this listing")}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  {(compareLinks.length > 0 || alternativeLinks.length > 0) && (
+    <p>
+      {compareLinks.map((pair) => (
+        <a href={comparePath(locale, pair.slug)}>{zh ? pair.title_zh : pair.title_en}</a>
+      ))}
+      {compareLinks.length > 0 && alternativeLinks.length > 0 && " · "}
+      {alternativeLinks.map((item) => (
+        <a href={alternativePath(locale, item.slug)}>{zh ? item.title_zh : item.title_en}</a>
+      ))}
+    </p>
+  )}
 
   <p class="install-label">{zh ? "安装" : "Install"}</p>
   <div class="install-line">

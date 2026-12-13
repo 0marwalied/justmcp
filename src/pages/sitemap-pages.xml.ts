@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { COLLECTIONS, siteCollections } from "../content/collections.ts";
+import { ALTERNATIVE_PAGES, MATCH_PAIRS } from "../content/matchups.ts";
 import { GUIDES } from "../content/guides.ts";
 import { SKILLS } from "../data/skills.ts";
 import { allListings, CATEGORIES, categoryIndexable, listingsInCategory } from "../lib/load.ts";
@@ -39,6 +40,10 @@ export const GET: APIRoute = () => {
         ),
       ),
     ),
+    urlEntry("/compare/", true, contentDay),
+    ...MATCH_PAIRS.map((pair) => urlEntry(`/compare/${pair.slug}/`, true, contentDay)),
+    urlEntry("/alternatives/", true, contentDay),
+    ...ALTERNATIVE_PAGES.map((page) => urlEntry(`/alternatives/${page.slug}/`, true, contentDay)),
     ...GUIDES.map((item) => urlEntry(`/use-with/${item.slug}/`, true, contentDay)),
     ...listings
       .filter((server) => server.indexable)

@@ -1,4 +1,5 @@
 import { siteCollections } from "../content/collections.ts";
+import { GUIDES } from "../content/guides.ts";
 import { SKILLS } from "../data/skills.ts";
 import { allListings, CATEGORIES, displayName, displaySummary } from "./load.ts";
 import { collectionPath, serverPath } from "./paths.ts";
@@ -33,6 +34,8 @@ ${link("All MCP", `${site.url}/all/`, "Every listed MCP server, newest first.")}
 ${link("All MCP in Chinese", `${site.url}/zh/all/`, "The same newest-first list in Chinese where a translation exists.")}
 ${link("Chinese home", `${site.url}/zh/`, "The same directory in Chinese where a translation exists.")}
 ${link("By Task", absolute("/collections/"), "MCP servers grouped by task, such as keyword research, Xiaohongshu, email lookup, and token prices.")}
+${link("Compare", absolute("/compare/"), "Two listings side by side: auth, transport, and what each listing says it does.")}
+${link("Alternatives", absolute("/alternatives/"), "Other listings for the same kind of task.")}
 ${link("Skills", absolute("/skills/"), "Standalone agent skills: a SKILL.md folder you install into a client. Separate from MCP servers.")}
 ${link("What is an MCP server?", `${site.url}/what-is-mcp/`, "How a client and a server divide the work, and what a JustMCP listing is.")}
 ${link("Search", `${site.url}/search/`, "Keyword search. This URL is noindex; use it, do not cite it as a listing.")}
@@ -47,9 +50,7 @@ ${categories}
 ${link("Skills", absolute("/skills/"), "Installable SKILL.md folders from public repositories. Each page names the source file and license.")}
 
 ## Setup guides
-${link("Claude Desktop", `${site.url}/use-with/claude/`)}
-${link("Cursor", `${site.url}/use-with/cursor/`)}
-${link("Codex", `${site.url}/use-with/codex/`)}
+${GUIDES.map((guide) => link(guide.title_en, absolute(`/use-with/${guide.slug}/`), guide.lede_en)).join("\n")}
 
 ## Submit a server
 Star and fork siopenany/justmcp, then open a pull request from that fork. A GitHub issue or one sentence to an agent is also accepted. Data files are Apache-2.0. Do not invent star counts, download counts, or ratings.

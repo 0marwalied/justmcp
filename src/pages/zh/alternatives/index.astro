@@ -1,0 +1,31 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { ALTERNATIVE_PAGES } from "../../../content/matchups.ts";
+import { alternativePath, withLocale } from "../../../lib/paths.ts";
+import { compactJsonLd, itemListJsonLd } from "../../../lib/jsonld.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../../../lib/seo.ts";
+
+const locale = "zh" as const;
+const path = "/alternatives/";
+const description = "目录里做同类任务的其他 MCP 服务器。每一行都是真实条目。";
+---
+<Base
+  locale={locale}
+  title="MCP 服务器的其他选择 — JustMCP"
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  jsonLd={compactJsonLd([itemListJsonLd("MCP 服务器的其他选择", ALTERNATIVE_PAGES.map((page) => ({ name: page.title_zh, url: absolute(alternativePath(locale, page.slug)) })))])}
+  crumbs={[{ name: "JustMCP", href: "/zh/" }, { name: "其他选择", href: withLocale(locale, path) }]}
+>
+  <h1>MCP 服务器的其他选择</h1>
+  <p class="lede">{description}</p>
+  <ul class="list">
+    {ALTERNATIVE_PAGES.map((page) => (
+      <li><a href={alternativePath(locale, page.slug)}>{page.title_zh}</a></li>
+    ))}
+  </ul>
+  <p><a href={withLocale(locale, "/compare/")}>对比</a></p>
+</Base>
