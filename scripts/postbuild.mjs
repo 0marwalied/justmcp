@@ -1,6 +1,7 @@
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { writeMcpCatalog } from "./lib/mcp-catalog.mjs";
 import { ROOT, walkListings } from "./lib/rules.mjs";
 
 const dist = path.join(ROOT, "dist");
@@ -86,6 +87,14 @@ for (const file of ["llms.txt", "llms-full.txt", "listings.json", "sitemap.xml",
 const llms = fs.readFileSync(path.join(dist, "llms.txt"), "utf8");
 if (!llms.startsWith("# JustMCP")) throw new Error("llms.txt missing title");
 if (/marketplace/i.test(llms)) throw new Error("llms.txt must not say marketplace");
+if (!llms.includes("https://justmcp.openany.si/mcp")) throw new Error("llms.txt must point agents at /mcp");
+const sitemap = fs.readFileSync(path.join(dist, "sitemap-pages.xml"), "utf8");
+if (!sitemap.includes("<lastmod>")) throw new Error("sitemap-pages.xml is missing lastmod");
+if (/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap) === false) {
+  throw new Error("sitemap lastmod is not a day");
+}
+const catalogInfo = writeMcpCatalog();
+if (catalogInfo.servers < 1) throw new Error("MCP catalog is empty");
 if (!fs.existsSync(path.join(dist, "submit.md"))) throw new Error("submit.md missing from the build");
 if (!fs.existsSync(path.join(dist, "schema/server.v1.json"))) throw new Error("schema missing from the build");
 

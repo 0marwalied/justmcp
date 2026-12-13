@@ -14,13 +14,20 @@ const zh = locale === "zh";
 const path = "/connect/";
 const title = zh ? "把 Agent 接到 JustMCP" : "Connect your agent to JustMCP";
 const description = zh
-  ? "让 Agent 读取 JustMCP 的目录文件，按页面上的片段安装 MCP 服务器，并通过 OpenAny 的 MCP 端点使用已列出的工具。"
-  : "Point an agent at the JustMCP directory files, install a listed MCP server from its page, and reach listed tools through the OpenAny MCP endpoint.";
+  ? "把 Agent 接到 JustMCP 的只读 MCP 端点，按需查询服务器和技能，再按返回的安装片段接入。"
+  : "Connect an agent to JustMCP's read-only MCP endpoint, look up servers and skills on demand, and install from the snippet it returns.";
+const discovery = `${site.url}/mcp`;
 const llms = `${site.url}/llms.txt`;
-const llmsFull = `${site.url}/llms-full.txt`;
 const listings = `${site.url}/listings.json`;
 const openanyMcp = "https://mcp.openany.si/";
 const openanyMcpGuide = "https://openany.si/mcp/";
+const discoveryConfig = `{
+  "mcpServers": {
+    "justmcp": {
+      "url": "${discovery}"
+    }
+  }
+}`;
 const remoteConfig = `{
   "mcpServers": {
     "openany": {
@@ -42,37 +49,39 @@ const authConfig = `{
 const prompt = zh
   ? `把这个 Agent 接到 JustMCP。
 
-1. 阅读 ${llms} 和 ${llmsFull}。
-2. 获取 ${listings}，用它作为服务器索引。
-3. 任务对上某个已列出的服务器时，打开该页面，按安装片段接入。
-4. 要通过 OpenAny（The B2A Gateway）使用已列出的工具，把远程 MCP 服务器 ${openanyMcp} 加为 Streamable HTTP。一个 Key、一个余额：${site.openany} 密钥放在客户端里，不要贴到对话中。配置说明：${openanyMcpGuide}`
+1. 把 ${discovery} 加为 Streamable HTTP 远程 MCP。发现目录不需要密钥。
+2. 用 search_mcp、get_mcp、compare_mcp、find_alternatives、get_install_config 或 search_skills 查询。每次只取需要的那几条。
+3. 任务对上某个服务器时，用 get_install_config 取安装片段，密钥只留在本机。
+4. 只有 ${discovery} 不可用时，才阅读 ${llms}，或获取 ${listings}。
+5. 要通过 OpenAny（The B2A Gateway）执行已列出的工具，另加 ${openanyMcp}。一个 Key、一个余额：${site.openany} 密钥放在客户端里，不要贴到对话中。配置说明：${openanyMcpGuide}`
   : `Connect this agent to JustMCP.
 
-1. Read ${llms} and ${llmsFull}.
-2. Fetch ${listings} and use it as the server index.
-3. When a task matches a listed server, open that page and install it from the snippet there.
-4. To use listed tools through OpenAny, The B2A Gateway, add the remote MCP server ${openanyMcp} as Streamable HTTP. One key and one balance: ${site.openany} Keep the key in the client, not in the chat. Setup: ${openanyMcpGuide}`;
+1. Add ${discovery} as a Streamable HTTP remote MCP server. Directory lookup does not need a key.
+2. Call search_mcp, get_mcp, compare_mcp, find_alternatives, get_install_config, or search_skills. Take only the rows the task needs.
+3. When a task matches a server, call get_install_config and keep secrets on the machine.
+4. Read ${llms} or fetch ${listings} only when ${discovery} does not answer.
+5. To execute listed tools through OpenAny, The B2A Gateway, also add ${openanyMcp}. One key and one balance: ${site.openany} Keep the key in the client, not in the chat. Setup: ${openanyMcpGuide}`;
 const steps = zh
   ? [
-      { name: "阅读目录说明", text: `阅读 ${llms}，需要每条摘要时再读 ${llmsFull}。`, url: llms },
-      { name: "获取结构化索引", text: `获取 ${listings}。每条记录有名称、摘要、任务、分类、页面和仓库。`, url: listings },
-      { name: "安装列出的服务器", text: "打开服务器页面，把该页的安装片段合并进客户端。密钥只留在本机。", url: `${site.url}/use-with/cursor/` },
-      { name: "接入 OpenAny MCP", text: `把 ${openanyMcp} 加为 Streamable HTTP 远程服务器。发现工具不需要密钥；执行调用需要 OpenAny API Key，并放在客户端的安全设置里。`, url: openanyMcpGuide },
+      { name: "接入 JustMCP MCP", text: `把 ${discovery} 加为 Streamable HTTP。发现目录不需要密钥。`, url: discovery },
+      { name: "按需查询", text: "调用 search_mcp、get_mcp、compare_mcp、find_alternatives、get_install_config 或 search_skills。", url: discovery },
+      { name: "安装列出的服务器", text: "用 get_install_config 取安装片段，合并进客户端。密钥只留在本机。", url: `${site.url}/use-with/cursor/` },
+      { name: "静态文件作备用", text: `只有端点不可用时，再阅读 ${llms} 或获取 ${listings}。`, url: llms },
     ]
   : [
-      { name: "Read the directory", text: `Read ${llms}. Read ${llmsFull} when you need each listing summary.`, url: llms },
-      { name: "Fetch the index", text: `Fetch ${listings}. Each record has a name, summaries, tasks, categories, page URL, and repository.`, url: listings },
-      { name: "Install a listed server", text: "Open the server page and merge that page's install snippet into the client. Keep secrets on the machine.", url: `${site.url}/use-with/cursor/` },
-      { name: "Add the OpenAny MCP server", text: `Add ${openanyMcp} as a Streamable HTTP remote server. Discovery does not need a key. Execution needs an OpenAny API key in the client's secure settings.`, url: openanyMcpGuide },
+      { name: "Add the JustMCP MCP server", text: `Add ${discovery} as Streamable HTTP. Directory lookup does not need a key.`, url: discovery },
+      { name: "Query on demand", text: "Call search_mcp, get_mcp, compare_mcp, find_alternatives, get_install_config, or search_skills.", url: discovery },
+      { name: "Install a listed server", text: "Use get_install_config, then merge that snippet into the client. Keep secrets on the machine.", url: `${site.url}/use-with/cursor/` },
+      { name: "Keep static files as a fallback", text: `Read ${llms} or fetch ${listings} only when the endpoint does not answer.`, url: llms },
     ];
 const faqs = zh
   ? [
-      { q: "发现工具需要 API Key 吗？", a: "不需要。https://mcp.openany.si/ 上的目录浏览和价格查看不需要密钥。执行调用需要 OpenAny API Key 和可用余额。" },
+      { q: "发现目录需要 API Key 吗？", a: "不需要。https://justmcp.openany.si/mcp 上的查询不需要密钥。通过 OpenAny 执行已列出的工具才需要 API Key 和可用余额。" },
       { q: "密钥放在哪里？", a: "放在客户端的安全设置里，例如请求头 Authorization: Bearer。不要把密钥写进对话、网址或仓库。" },
       { q: "JustMCP 会替我调用这些服务器吗？", a: "不会。JustMCP 是目录。安装和调用发生在你的客户端里。" },
     ]
   : [
-      { q: "Does discovery need an API key?", a: "No. Catalog browsing and price checks on https://mcp.openany.si/ do not need a key. Execution needs an OpenAny API key and available balance." },
+      { q: "Does discovery need an API key?", a: "No. Queries to https://justmcp.openany.si/mcp do not need a key. Executing a listed tool through OpenAny needs an API key and available balance." },
       { q: "Where does the key go?", a: "In the client's secure settings, for example an Authorization: Bearer header. Do not put the key in chat, a URL, or a repository." },
       { q: "Does JustMCP call the servers?", a: "No. JustMCP is a directory. Install and calls happen in your client." },
     ];
@@ -99,10 +108,23 @@ const jsonLd = compactJsonLd([
   <h1>{title}</h1>
   <p class="lede">{description}</p>
 
+  <h2>{zh ? "接到目录" : "Connect to the directory"}</h2>
+  <p>
+    {zh
+      ? "把下面的条目合并进客户端。这是只读发现端点，不需要密钥。查询在需要时返回几条结果。"
+      : "Merge this entry into the client. This read-only discovery endpoint needs no key. A query returns a few rows when you ask."}
+  </p>
+  <CodeBlock id="connect-justmcp" code={discoveryConfig} zh={zh} />
+
   <h2>{zh ? "贴给 Agent 的提示" : "Prompt to paste into your agent"}</h2>
   <CodeBlock id="connect-prompt" code={prompt} zh={zh} />
 
-  <h2>{zh ? "目录文件" : "Directory files"}</h2>
+  <h2>{zh ? "静态文件（备用）" : "Static files (fallback)"}</h2>
+  <p>
+    {zh
+      ? "端点可用时不必下载这些文件。它们仍公开，供不能连接 MCP 的客户端使用。"
+      : "Skip these files when the endpoint answers. They stay public for a client that cannot open an MCP connection."}
+  </p>
   <ul class="list">
     <li><a href="/llms.txt">llms.txt</a> — {zh ? "目录怎么用，以及主要页面。" : "How to use the directory, and the main pages."}</li>
     <li><a href="/llms-full.txt">llms-full.txt</a> — {zh ? "上面的内容，加上每条摘要。" : "The same file plus each listing summary."}</li>
@@ -139,18 +161,18 @@ const jsonLd = compactJsonLd([
   <h3>Claude Desktop</h3>
   <p>
     {zh
-      ? "打开 Settings → Developer → Edit Config，把下面的条目合并进 mcpServers，然后重启。这是 OpenAny 公布的远程服务器地址；Claude Desktop 用同一份 mcpServers 文件保存它。"
-      : "Open Settings → Developer → Edit Config, merge this entry into mcpServers, then restart. This is the remote server URL OpenAny publishes; Claude Desktop keeps it in the same mcpServers file."}
+      ? "打开 Settings → Developer → Edit Config，把目录条目合并进 mcpServers，然后重启。"
+      : "Open Settings → Developer → Edit Config, merge the directory entry into mcpServers, then restart."}
   </p>
-  <CodeBlock id="connect-claude" code={remoteConfig} zh={zh} />
+  <CodeBlock id="connect-claude" code={discoveryConfig} zh={zh} />
 
   <h3>Cursor</h3>
   <p>
     {zh
-      ? "合并到 ~/.cursor/mcp.json。项目级配置用 .cursor/mcp.json。保留已经添加的服务器。默认这份不需要密钥。"
-      : "Merge this into ~/.cursor/mcp.json. For a project, use .cursor/mcp.json. Keep servers you already added. This default entry needs no key."}
+      ? "合并到 ~/.cursor/mcp.json。项目级配置用 .cursor/mcp.json。保留已经添加的服务器。"
+      : "Merge this into ~/.cursor/mcp.json. For a project, use .cursor/mcp.json. Keep servers you already added."}
   </p>
-  <CodeBlock id="connect-cursor" code={remoteConfig} zh={zh} />
+  <CodeBlock id="connect-cursor" code={discoveryConfig} zh={zh} />
 
   <h3>Codex</h3>
   <p>
@@ -158,7 +180,7 @@ const jsonLd = compactJsonLd([
       ? "远程地址不要用 stdio 的 codex mcp add。在客户端的 HTTP MCP 设置里加入同一个地址。"
       : "Do not register this remote URL with the stdio codex mcp add command. Add the same URL in the client's HTTP MCP settings."}
   </p>
-  <CodeBlock id="connect-codex" code={remoteConfig} zh={zh} />
+  <CodeBlock id="connect-codex" code={discoveryConfig} zh={zh} />
 
   <h3>{zh ? "需要密钥时" : "When a call needs a key"}</h3>
   <p>

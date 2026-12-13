@@ -73,7 +73,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "email",
     "icon_urls": [
       "https://getle.ad/logos/getlead-icon.png"
     ],
@@ -401,7 +400,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "email",
     "icon_urls": [
       "https://www.acquisity.ai/logo.png"
     ],
@@ -614,7 +612,6 @@
     "logo": "/logos/mcp-agent-bev-bev-door.png",
     "logo_webp": "/logos/mcp-agent-bev-bev-door.webp",
     "logo_source": "https://agent-bev.ai/brand/icon-512.png",
-    "collection": "sourcing",
     "registry_updated": "2026-11-22T23:43:22.740913Z",
     "readme_excerpt": "The world's largest agentic B2B hub for beer, wine and spirits. Powered by CUVEE. Trade only.",
     "readme_url": "https://github.com/agent-bev/bev-door#readme"
@@ -697,7 +694,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "crypto",
     "icon_urls": [
       "https://agentgates.ai/brand/icon-512.png",
       "https://agentgates.ai/brand/icon.svg"
@@ -748,7 +744,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "sourcing",
     "website": "https://agenticaffiliate.ai",
     "logo": "/logos/mcp-bobberrisford-affiliate-networks-mcp.png",
     "logo_webp": "/logos/mcp-bobberrisford-affiliate-networks-mcp.webp",
@@ -872,7 +867,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "sourcing",
     "icon_urls": [
       "https://agentplaybooks.ai/icon.svg"
     ],
@@ -1838,7 +1832,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "databases",
     "website": "https://reasonbook.ai",
     "logo": "/logos/mcp-kneelinghorse-reasonbook.png",
     "logo_webp": "/logos/mcp-kneelinghorse-reasonbook.webp",
@@ -1881,7 +1874,6 @@
       "Do not paste secret values into the chat."
     ],
     "website": "https://www.arcreport.ai/mcp",
-    "collection": "sourcing",
     "logo": "/logos/mcp-abab7575-mcp.png",
     "logo_webp": "/logos/mcp-abab7575-mcp.webp",
     "logo_source": "https://www.arcreport.ai/apple-icon.png?apple-icon.12mbycz_ref97.png?dpl=dpl_3Pc6Rc7hwXGk9J4Z49RW2xfeVUnB",
@@ -2053,7 +2045,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "crypto",
     "icon_urls": [
       "https://docs.askgina.ai/favicon.svg"
     ],
@@ -2098,7 +2089,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "crypto",
     "icon_urls": [
       "https://docs.askgina.ai/favicon.svg"
     ],
@@ -2143,7 +2133,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "crypto",
     "icon_urls": [
       "https://docs.askgina.ai/favicon.svg"
     ],
@@ -2674,7 +2663,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "sourcing",
     "website": "https://www.computeback.com",
     "logo": "/logos/mcp-autonomad1-computeback.png",
     "logo_webp": "/logos/mcp-autonomad1-computeback.webp",
@@ -2803,7 +2791,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "seo",
     "website": "https://autorfp.ai",
     "logo": "/logos/mcp-autorfp-mcp.png",
     "logo_webp": "/logos/mcp-autorfp-mcp.webp",
@@ -3155,7 +3142,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "sourcing",
     "logo": "/logos/mcp-bitroadai-bitroad.png",
     "logo_webp": "/logos/mcp-bitroadai-bitroad.webp",
     "logo_source": "https://github.com/bitroadai.png?size=128",
@@ -3197,7 +3183,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "web-search",
     "website": "https://bittlebits.ai/docs/mcp",
     "logo": "/logos/mcp-bittlebitsai-bittlebits.png",
     "logo_webp": "/logos/mcp-bittlebitsai-bittlebits.webp",
@@ -3412,7 +3397,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "email",
     "website": "https://emailwarmup.bobwork.ai/",
     "logo": "/logos/mcp-agent-operating-system-emailwarmup.png",
     "logo_webp": "/logos/mcp-agent-operating-system-emailwarmup.webp",
@@ -3498,7 +3482,6 @@
     "logo": "/logos/mcp-boolsai-ai-directory.png",
     "logo_webp": "/logos/mcp-boolsai-ai-directory.webp",
     "logo_source": "https://github.com/Boolsai-ai.png?size=128",
-    "collection": "sourcing",
     "registry_updated": "2026-05-19T13:30:35.464226Z",
     "readme_excerpt": "![MCP](https://modelcontextprotocol.io) ![License: MIT](LICENSE) ![No-auth](https://boolsai.ai)",
     "readme_url": "https://github.com/Boolsai-ai/mcp#readme"
@@ -3536,7 +3519,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "sourcing",
     "logo": "/logos/mcp-boolsai-ai-grep.png",
     "logo_webp": "/logos/mcp-boolsai-ai-grep.webp",
     "logo_source": "https://github.com/Boolsai-ai.png?size=128",
@@ -3577,7 +3559,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "sourcing",
     "logo": "/logos/mcp-boolsai-ai-scan.png",
     "logo_webp": "/logos/mcp-boolsai-ai-scan.webp",
     "logo_source": "https://github.com/Boolsai-ai.png?size=128",
@@ -4199,7 +4180,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "seo",
     "website": "https://www.canaryusers.ai/mcp",
     "logo": "/logos/mcp-canaryusers-ai-canaryusers.png",
     "logo_webp": "/logos/mcp-canaryusers-ai-canaryusers.webp",
@@ -4376,7 +4356,6 @@
     ],
     "subfolder": "packages/cappz-market",
     "website": "https://cappz.ai/marketplace?tab=agents",
-    "collection": "sourcing",
     "logo": "/logos/mcp-cappz-ai-cappz-market.png",
     "logo_webp": "/logos/mcp-cappz-ai-cappz-market.webp",
     "logo_source": "https://github.com/CAPPZ-ai.png?size=128",
@@ -4476,7 +4455,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "crypto",
     "website": "https://www.cartai.ai/",
     "logo": "/logos/mcp-thecartai-cartai-mcp-server.png",
     "logo_webp": "/logos/mcp-thecartai-cartai-mcp-server.webp",
@@ -4738,7 +4716,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "crypto",
     "icon_urls": [
       "https://chainhilt.ai/logo.png"
     ],
@@ -5169,7 +5146,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "databases",
     "icon_urls": [
       "https://clema.ai/mcp/icon.svg",
       "https://clema.ai/mcp/icon-512.png"
@@ -5370,7 +5346,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "seo",
     "website": "https://clize.ai/domains/",
     "logo": "/logos/mcp-cooldk-domains.png",
     "logo_webp": "/logos/mcp-cooldk-domains.webp",
@@ -5509,7 +5484,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "sourcing",
     "website": "https://clize.ai/storefront/",
     "logo": "/logos/mcp-cooldk-storefront.png",
     "logo_webp": "/logos/mcp-cooldk-storefront.webp",
@@ -5552,7 +5526,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "scraping",
     "icon_urls": [
       "https://cloudbrowser.ai/favicon.svg"
     ],
@@ -6024,7 +5997,6 @@
       "Do not paste secret values into the chat."
     ],
     "website": "https://mcp.contentsweep.ai/quality?source=mcp-registry&channel=mcp&asset=data-quality-gate&campaign=quality-lead-preflight-60d",
-    "collection": "sourcing",
     "logo": "/logos/mcp-founder-sweep-data-quality-gate.png",
     "logo_webp": "/logos/mcp-founder-sweep-data-quality-gate.webp",
     "logo_source": "https://github.com/founder-sweep.png?size=128",
@@ -7258,7 +7230,6 @@
       "Do not paste secret values into the chat."
     ],
     "website": "https://dxpert.ai",
-    "collection": "sourcing",
     "logo": "/logos/mcp-dxpert-ai-mcp.png",
     "logo_webp": "/logos/mcp-dxpert-ai-mcp.webp",
     "logo_source": "https://dxpert.ai/apple-touch-icon.png",
@@ -7567,7 +7538,6 @@
       "https://www.edgaze.ai/brand/icons/icon-48x48.png"
     ],
     "website": "https://www.edgaze.ai/docs/mcp",
-    "collection": "sourcing",
     "logo": "/logos/mcp-edgaze-ai-edgaze.png",
     "logo_webp": "/logos/mcp-edgaze-ai-edgaze.webp",
     "logo_source": "https://www.edgaze.ai/web-app-manifest-512x512.png",
@@ -7665,7 +7635,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "crypto",
     "icon_urls": [
       "https://docs.elfa.ai/img/android-chrome-512x512.png"
     ],
@@ -7875,7 +7844,6 @@
       "https://epinu.ai/logo192.png"
     ],
     "website": "https://epinu.ai",
-    "collection": "sourcing",
     "logo": "/logos/mcp-cms87-epinu.png",
     "logo_webp": "/logos/mcp-cms87-epinu.webp",
     "logo_source": "https://epinu.ai/logo512.png",
@@ -8527,7 +8495,6 @@
       "Do not paste secret values into the chat."
     ],
     "website": "https://fifthroom.ai",
-    "collection": "sourcing",
     "logo": "/logos/mcp-fifth-room-mcp.png",
     "logo_webp": "/logos/mcp-fifth-room-mcp.webp",
     "logo_source": "https://fifthroom.ai/apple-icon.png?79d8c15c59bb994b",
@@ -9676,7 +9643,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "seo",
     "website": "https://getkleos.ai",
     "logo": "/logos/mcp-newodysseyconsulting-kleos.png",
     "logo_webp": "/logos/mcp-newodysseyconsulting-kleos.webp",
@@ -10378,7 +10344,6 @@
       "Do not paste secret values into the chat."
     ],
     "website": "https://gtfi.ai/for-agents",
-    "collection": "sourcing",
     "logo": "/logos/mcp-dranos-bot-groundtruth.png",
     "logo_webp": "/logos/mcp-dranos-bot-groundtruth.webp",
     "logo_source": "https://github.com/Dranos-Bot.png?size=128",
@@ -11059,7 +11024,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "databases",
     "website": "https://host0.ai",
     "logo": "/logos/mcp-host0-ai-host0.png",
     "logo_webp": "/logos/mcp-host0-ai-host0.webp",
@@ -11408,7 +11372,6 @@
       "https://recruit.hyreflow.ai/favicon.svg"
     ],
     "website": "https://hyreflow.ai/docs/mcp-setup",
-    "collection": "sourcing",
     "logo": "/logos/mcp-automindz-solutions-hyreflow.png",
     "logo_webp": "/logos/mcp-automindz-solutions-hyreflow.webp",
     "logo_source": "https://recruit.hyreflow.ai/favicon.svg",
@@ -11724,7 +11687,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "sourcing",
     "logo": "/logos/mcp-inflowpayai-inflow.png",
     "logo_webp": "/logos/mcp-inflowpayai-inflow.webp",
     "logo_source": "https://github.com/inflowpayai.png?size=128",
@@ -11810,7 +11772,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "seo",
     "website": "https://inite.ai/en/atlas",
     "logo": "/logos/mcp-inite-ai-atlas.png",
     "logo_webp": "/logos/mcp-inite-ai-atlas.webp",
@@ -11852,7 +11813,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "seo",
     "website": "https://inite.ai/en/mcp#rail-atlas-owners",
     "logo": "/logos/mcp-inite-ai-atlas-owners.png",
     "logo_webp": "/logos/mcp-inite-ai-atlas-owners.webp",
@@ -11935,7 +11895,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "seo",
     "website": "https://inite.ai/en/mcp",
     "logo": "/logos/mcp-inite-ai-inite.png",
     "logo_webp": "/logos/mcp-inite-ai-inite.webp",
@@ -11977,7 +11936,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "crypto",
     "website": "https://inite.ai/en/mcp#rail-portal-me",
     "logo": "/logos/mcp-inite-ai-inite-me.png",
     "logo_webp": "/logos/mcp-inite-ai-inite-me.webp",
@@ -12916,7 +12874,6 @@
       "https://app.kinlab.ai/brand/icon-512.png"
     ],
     "website": "https://kinlab.ai/",
-    "collection": "sourcing",
     "logo": "/logos/mcp-kinlab-ai-kin.png",
     "logo_webp": "/logos/mcp-kinlab-ai-kin.webp",
     "logo_source": "https://app.kinlab.ai/brand/icon-512.png",
@@ -13648,7 +13605,6 @@
       "Do not paste secret values into the chat."
     ],
     "website": "https://lhub.ai",
-    "collection": "sourcing",
     "logo": "/logos/mcp-lhub-ai-lhub-kit.png",
     "logo_webp": "/logos/mcp-lhub-ai-lhub-kit.webp",
     "logo_source": "https://github.com/lhub-ai.png?size=128",
@@ -13736,7 +13692,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "seo",
     "website": "https://linkly.ai",
     "logo": "/logos/mcp-linklyai-linkly-ai.png",
     "logo_webp": "/logos/mcp-linklyai-linkly-ai.webp",
@@ -14759,7 +14714,6 @@
       "Do not paste secret values into the chat."
     ],
     "website": "https://mcpanalytics.ai",
-    "collection": "sourcing",
     "logo": "/logos/mcp-embeddedlayers-analytics.png",
     "logo_webp": "/logos/mcp-embeddedlayers-analytics.webp",
     "logo_source": "https://mcpanalytics.ai/assets/apple-touch-icon.png",
@@ -15802,7 +15756,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "scraping",
     "icon_urls": [
       "https://monity.ai/wp-content/themes/monity/resources/images/favicons/apple-touch-icon.png"
     ],
@@ -16796,7 +16749,6 @@
       "Do not paste secret values into the chat."
     ],
     "website": "https://nyna.ai/for-agents",
-    "collection": "sourcing",
     "logo": "/logos/mcp-bros-ai-mcp.png",
     "logo_webp": "/logos/mcp-bros-ai-mcp.webp",
     "logo_source": "https://nyna.ai/apple-touch-icon.png",
@@ -18319,7 +18271,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "email",
     "website": "https://pipefire.ai/mcp-server",
     "logo": "/logos/mcp-mikelovatt-pipefire.png",
     "logo_webp": "/logos/mcp-mikelovatt-pipefire.webp",
@@ -18577,7 +18528,6 @@
       "A package name or remote URL is not a review of what the server returns.",
       "Do not paste secret values into the chat."
     ],
-    "collection": "seo",
     "website": "https://docs.plune.ai/cli/guides/mcp/",
     "logo": "/logos/mcp-plune-ai-cli.png",
     "logo_webp": "/logos/mcp-plune-ai-cli.webp",

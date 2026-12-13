@@ -1,4 +1,6 @@
 import listingIds from "./listing-ids.json";
+import catalog from "./mcp-catalog.json";
+import { handleMcp, type McpCatalog } from "../src/lib/mcp/server.ts";
 import { handleViews, type ViewsEnv } from "../src/lib/views.ts";
 
 const allow = new Set(listingIds);
@@ -10,6 +12,9 @@ export interface Env extends ViewsEnv {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
+      return handleMcp(request, catalog as McpCatalog);
+    }
     if (url.pathname === "/api/views" || url.pathname.startsWith("/api/views/")) {
       return handleViews(request, env, allow);
     }
