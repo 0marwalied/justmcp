@@ -7,6 +7,7 @@ import { compactJsonLd, faqJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { collectionPath, guidePath, serverPath, withLocale } from "../lib/paths.ts";
 import { sortServers } from "../lib/rank.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { badgeEligible, badgePath, verificationFor, verificationLines } from "../lib/verification.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -80,7 +81,7 @@ function needsKey(server: Listing): string {
           <th>{zh ? "接入" : "Install"}</th>
           <th>{zh ? "适合谁" : "Fit"}</th>
           <th>{zh ? "最近更新" : "Updated"}</th>
-          <th>{zh ? "是否实测" : "Tried here"}</th>
+          <th>{zh ? "核对" : "Verification"}</th>
         </tr>
       </thead>
       <tbody>
@@ -95,7 +96,19 @@ function needsKey(server: Listing): string {
             <td>{server.install.npm || server.install.pypi || server.install.docker || server.transport}</td>
             <td>{zh ? member.fit_zh : member.fit_en}</td>
             <td>{server.added ?? "—"}</td>
-            <td>{zh ? "未实测" : "Not run here"}</td>
+            <td>
+              {(() => {
+                const record = verificationFor(`${server.owner}/${server.slug}`);
+                return (
+                  <>
+                    {badgeEligible(record) && <img src={badgePath(server.owner, server.slug)} alt="Verified on JustMCP" height="28" />}
+                    {verificationLines(record, zh).map((line) => (
+                      <div>{line.label}: {line.value}</div>
+                    ))}
+                  </>
+                );
+              })()}
+            </td>
           </tr>
         ))}
       </tbody>

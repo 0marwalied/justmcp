@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "./rules.mjs";
+import { loadVerifications, verificationSummary } from "./verify.mjs";
 
 const SITE = "https://justmcp.openany.si";
 
@@ -14,7 +15,7 @@ function clip(value, max = 180) {
   return `${text.slice(0, max - 1).trim()}…`;
 }
 
-function serverRecord(owner, slug, data) {
+function serverRecord(owner, slug, data, verifications) {
   if (data.status === "deprecated" || data.thin === true) return null;
   const env = Array.isArray(data.install?.env) ? data.install.env : [];
   return {
@@ -43,12 +44,14 @@ function serverRecord(owner, slug, data) {
       args: data.install?.args || [],
       env: env.map((item) => ({ name: item.name, secret: Boolean(item.secret) })),
     },
+    verification: verificationSummary(verifications[`${owner}/${slug}`]),
   };
 }
 
 export function buildMcpCatalog() {
   const servers = [];
   const seen = new Set();
+  const verifications = loadVerifications(path.join(ROOT, "data/verifications.json"));
   const root = path.join(ROOT, "servers");
   for (const owner of fs.readdirSync(root).sort()) {
     const dir = path.join(root, owner);
@@ -57,7 +60,7 @@ export function buildMcpCatalog() {
       if (!file.endsWith(".json")) continue;
       const data = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
       const slug = file.replace(/\.json$/, "");
-      const record = serverRecord(owner, slug, data);
+      const record = serverRecord(owner, slug, data, verifications);
       if (!record) continue;
       servers.push(record);
       seen.add(record.id);
@@ -67,7 +70,7 @@ export function buildMcpCatalog() {
   for (const data of imported) {
     const id = `${data.owner}/${data.slug}`;
     if (!data.owner || !data.slug || seen.has(id)) continue;
-    const record = serverRecord(data.owner, data.slug, data);
+    const record = serverRecord(data.owner, data.slug, data, verifications);
     if (!record) continue;
     servers.push(record);
     seen.add(id);

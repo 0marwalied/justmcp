@@ -16,6 +16,7 @@
     "test": "node --experimental-strip-types --test test/**/*.test.ts",
     "validate": "node scripts/validate.mjs",
     "validate:online": "node scripts/validate.mjs --online",
+    "verify": "node scripts/verify-servers.mjs",
     "seed:first-party": "node scripts/seed-first-party.mjs",
     "import:registry": "node scripts/import-registry.mjs && node scripts/fetch-logos.mjs",
     "import:skills": "node scripts/import-skills.mjs && node scripts/fetch-logos.mjs",

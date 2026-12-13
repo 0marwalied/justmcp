@@ -4,6 +4,7 @@ import { execSync } from "node:child_process";
 import Ajv from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { fetchGithubReadme, fetchGithubRepo } from "./lib/github.mjs";
+import { listingsTouchedByPullRequest } from "./lib/validate-scope.mjs";
 import {
   ROOT,
   checkLinks,
@@ -80,7 +81,12 @@ if (firstParty.length < 88) {
 }
 
 if (prMode) checkPullRequest(listings);
-if (online) await checkOnline(listings.filter((item) => item.data));
+if (online) {
+  const ready = listings.filter((item) => item.data);
+  const targets = prMode ? listingsTouchedByPullRequest(ready, changedServerFiles()) : ready;
+  if (prMode) console.log(`Online checks cover ${targets.length} listing file(s) changed in this pull request.`);
+  await checkOnline(targets);
+}
 
 if (warnings.length) {
   console.log(`\nWarnings (${warnings.length}):`);

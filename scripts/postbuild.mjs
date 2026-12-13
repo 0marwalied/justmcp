@@ -51,7 +51,10 @@ const thirdOwner = thirdDirs[0];
 const thirdSlug = fs.readdirSync(path.join(dist, "servers", thirdOwner))[0];
 const thirdHtml = fs.readFileSync(path.join(dist, "servers", thirdOwner, thirdSlug, "index.html"), "utf8");
 const main = (html) => html.split("<main")[1]?.split("</main>")[0] ?? "";
-if (main(thirdHtml).includes("openany.si")) {
+const thirdMain = main(thirdHtml)
+  .replaceAll("https://justmcp.openany.si/badges/", "")
+  .replaceAll("https://justmcp.openany.si/servers/", "");
+if (thirdMain.includes("openany.si")) {
   throw new Error("Third-party page main content links to openany.si");
 }
 if (!sample.includes('id="about-openany"')) throw new Error("First-party page is missing the OpenAny note");

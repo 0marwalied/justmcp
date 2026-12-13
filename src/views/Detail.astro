@@ -12,6 +12,7 @@ import { alternativePath, categoryPath, comparePath, guidePath, serverPath, with
 import { compactJsonLd, faqJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { relativeTime } from "../lib/views.ts";
+import { badgeEligible, badgePath, embedMarkdown, verificationFor, verificationLines } from "../lib/verification.ts";
 import { site, type Locale } from "../site.config.ts";
 
 interface Props {
@@ -77,6 +78,11 @@ const related = relatedListings(server).filter((item) => item.categories.include
 const overview = description && description !== summary ? description : "";
 const openAny = Boolean(server.first_party || server.source === "openany");
 const secretNames = (server.install.env ?? []).filter((item) => item.secret).map((item) => item.name);
+const verification = verificationFor(`${server.owner}/${server.slug}`);
+const verificationRows = verificationLines(verification, zh);
+const showBadge = badgeEligible(verification);
+const embed = embedMarkdown(server.owner, server.slug);
+const embedId = `badge-${server.owner}-${server.slug}`;
 const authLabel = secretNames.length ? secretNames.join(", ") : zh ? "未列出密钥" : "No secret listed";
 const priceLabel = server.license ? server.license : zh ? "条目未写价格" : "Price not stated on this listing";
 const compareLinks = comparesFor(listingId);
@@ -148,6 +154,38 @@ const alternativeLinks = alternativesFor(listingId);
       </tbody>
     </table>
   </div>
+  <h2 id="verification">{zh ? "核对记录" : "Verification"}</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        {verificationRows.map((line) => (
+          <tr>
+            <th>{line.label}</th>
+            <td>{line.value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {verification && (
+    <p class="muted">
+      {verification.install_evidence}
+      {" "}
+      {verification.connection_evidence}
+      {verification.tools_evidence && !verification.tools_evidence.startsWith("Skipped:") ? ` ${verification.tools_evidence}` : ""}
+    </p>
+  )}
+  {showBadge && verification && (
+    <div>
+      <p><img src={badgePath(server.owner, server.slug)} alt="Verified on JustMCP" height="36" /></p>
+      <p class="install-label">{zh ? "嵌入这段 Markdown" : "Embed"}</p>
+      <div class="install-line">
+        <code id={embedId}>{embed}</code>
+        <CopyButton target={embedId} zh={zh} />
+      </div>
+    </div>
+  )}
+
   {(compareLinks.length > 0 || alternativeLinks.length > 0) && (
     <p>
       {compareLinks.map((pair) => (
