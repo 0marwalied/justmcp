@@ -6,6 +6,7 @@ import { primaryInstallCommand } from "../lib/install.ts";
 import { alternativePath, comparePath, serverPath, withLocale } from "../lib/paths.ts";
 import { compactJsonLd } from "../lib/jsonld.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { verificationFor, verificationLines } from "../lib/verification.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -47,6 +48,12 @@ const rows = [
   { label: zh ? "传输" : "Transport", values: [left.transport, right.transport] },
   { label: zh ? "许可或价格" : "License or price", values: [price(left), price(right)] },
   { label: zh ? "限制" : "Limits", values: [limits(left), limits(right)] },
+  {
+    label: zh ? "核对" : "Verification",
+    values: [left, right].map((server) =>
+      verificationLines(verificationFor(`${server.owner}/${server.slug}`), zh).map((line) => `${line.label}: ${line.value}`).join(" · "),
+    ),
+  },
 ];
 const altPage = ALTERNATIVE_PAGES.find((item) => item.server === pair.left || item.server === pair.right);
 ---

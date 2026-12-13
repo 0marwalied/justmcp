@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="282" height="36" viewBox="0 0 282 36" role="img" aria-label="Verified on JustMCP: Install and connection">
+  <title>Verified on JustMCP: Install and connection</title>
+  <rect width="282" height="36" rx="6" fill="#0F172A"/>
+  <rect width="118" height="36" rx="6" fill="#2563EB"/>
+  <rect x="108" width="12" height="36" fill="#2563EB"/>
+  <text x="12" y="23" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">JustMCP</text>
+  <text x="132" y="23" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Install and connection</text>
+</svg>

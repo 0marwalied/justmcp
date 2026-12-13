@@ -106,11 +106,14 @@ test("initialize, ping, notifications, and tools/list", async () => {
 
 test("all six tools return compact structured results", async () => {
   const search = toolText((await rpc("tools/call", { name: "search_mcp", arguments: { query: "keyword research", limit: 8 } })).json);
-  assert.equal(search.results[0].id, "acme/seo");
+    assert.equal(search.results[0].id, "acme/seo");
+    assert.equal(search.results[0].verification.checked, false);
   assert.equal(search.results.some((item: { id: string }) => item.id === "other/mail"), false);
   assert.ok(JSON.stringify(search).length < 4000);
   const one = toolText((await rpc("tools/call", { name: "get_mcp", arguments: { slug: "acme/seo" } })).json);
   assert.equal(one.tools[0].name, "get_ranked_keywords");
+  assert.equal(one.verification.checked, false);
+  assert.equal(one.verification.function_tested, null);
   assert.deepEqual(one.install.env, [{ name: "ACME_KEY", secret: true }]);
   const compared = toolText((await rpc("tools/call", { name: "compare_mcp", arguments: { slugs: ["acme/seo", "pages"] } })).json);
   assert.deepEqual(compared.columns, ["acme/seo", "acme/pages"]);
@@ -157,5 +160,7 @@ test("a live catalog search stays a few KB", () => {
     assert.equal(json.result.isError, false);
     const parsed = JSON.parse(text);
     assert.ok(parsed.count >= 1 && parsed.count <= 8);
+    assert.equal(typeof parsed.results[0].verification.checked, "boolean");
+    assert.equal(parsed.results[0].verification.function_tested === true, false);
   });
 });

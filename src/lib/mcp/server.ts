@@ -21,6 +21,16 @@ export interface CatalogServer {
     args?: string[];
     env?: { name: string; secret?: boolean }[];
   };
+  verification?: {
+    checked: boolean;
+    install_verified: boolean | null;
+    connection_verified: boolean | null;
+    tools_discovered: boolean | null;
+    tools_count: number | null;
+    tool_names?: string[];
+    function_tested: boolean | null;
+    last_verified: string | null;
+  };
 }
 
 export interface CatalogSkill {
@@ -140,6 +150,16 @@ function findServer(catalog: McpCatalog, slug: string): CatalogServer | CatalogS
   return undefined;
 }
 
+const UNCHECKED = {
+  checked: false,
+  install_verified: null,
+  connection_verified: null,
+  tools_discovered: null,
+  tools_count: null,
+  function_tested: null,
+  last_verified: null,
+};
+
 function card(server: CatalogServer) {
   return {
     id: server.id,
@@ -150,6 +170,7 @@ function card(server: CatalogServer) {
     transport: server.transport,
     auth: server.auth,
     url: server.url,
+    verification: server.verification ?? UNCHECKED,
   };
 }
 
@@ -197,7 +218,7 @@ export function callTool(catalog: McpCatalog, name: string, args: Record<string,
     const found = findServer(catalog, String(args.slug || ""));
     if (!found) return { isError: true, message: "No server matched that slug." };
     if (Array.isArray(found)) return { isError: true, message: "Slug is shared. Pass owner/slug.", matches: found.map((item) => item.id) };
-    return found;
+    return { ...found, verification: found.verification ?? UNCHECKED };
   }
   if (name === "compare_mcp") {
     const slugs = Array.isArray(args.slugs) ? args.slugs.map((item) => String(item)) : [];
