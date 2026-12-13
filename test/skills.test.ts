@@ -14,21 +14,25 @@ const skills = JSON.parse(readFileSync(new URL("../src/data/skills.json", import
   install_command: string;
   files: string[];
   updated?: string;
+  added?: string;
 }[];
 
-test("All Skills order is newest updated first, then slug", () => {
-  const ordered = [...skills].sort(compareSkillsNewest);
-  assert.ok(ordered.length > 1);
-  for (let i = 1; i < ordered.length; i += 1) {
-    const prev = ordered[i - 1]!;
-    const next = ordered[i]!;
-    const byDate = (next.updated || "").localeCompare(prev.updated || "");
+test("All Skills order is newest catalog added date, then slug", () => {
+  const olderPush = { slug: "older-push", added: "2026-12-10", updated: "2026-12-12T00:00:00Z" };
+  const newerCatalog = { slug: "newer-catalog", added: "2026-12-13", updated: "2026-01-01T00:00:00Z" };
+  const sameDayLaterSlug = { slug: "zeta", added: "2026-12-13", updated: "2026-12-13T00:00:00Z" };
+  const ordered = [olderPush, sameDayLaterSlug, newerCatalog].sort(compareSkillsNewest);
+  assert.deepEqual(ordered.map((skill) => skill.slug), ["newer-catalog", "zeta", "older-push"]);
+
+  for (const skill of skills) assert.match(skill.added || "", /^\d{4}-\d{2}-\d{2}$/);
+  const catalog = [...skills].sort(compareSkillsNewest);
+  for (let i = 1; i < catalog.length; i += 1) {
+    const prev = catalog[i - 1]!;
+    const next = catalog[i]!;
+    const byDate = (next.added || "").localeCompare(prev.added || "");
     assert.ok(byDate <= 0, `${prev.slug} should be at least as new as ${next.slug}`);
     if (byDate === 0) assert.ok(prev.slug.localeCompare(next.slug) <= 0);
   }
-  const oldest = [...skills].sort((a, b) => (a.updated || "").localeCompare(b.updated || ""))[0];
-  assert.ok(oldest);
-  assert.notEqual(ordered[0]?.slug, oldest.slug);
 });
 
 test("skill entries point at a confirmed SKILL.md and a named license", () => {
@@ -38,7 +42,7 @@ test("skill entries point at a confirmed SKILL.md and a named license", () => {
     slugs.add(skill.slug);
     assert.match(skill.source_url, /\/SKILL\.md$/);
     assert.match(skill.path, /SKILL\.md$/);
-    assert.ok(skill.license === "Apache-2.0" || skill.license === "MIT");
+    assert.ok(["Apache-2.0", "MIT", "MPL-2.0", "ISC"].includes(skill.license));
     assert.match(skill.install_command, /^npx skills add https:\/\/github\.com\//);
     assert.ok(skill.files.includes("SKILL.md"));
     assert.equal(/marketplace/i.test(skill.summary_en + skill.summary_zh + skill.install + skill.install_command), false);

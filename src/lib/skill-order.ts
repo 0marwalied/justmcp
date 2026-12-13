@@ -1,6 +1,6 @@
-/** Newest repository push first. Same timestamp: slug. No publisher pin. */
-export function compareSkillsNewest(a: { updated?: string; slug: string }, b: { updated?: string; slug: string }): number {
-  const byDate = (b.updated || "").localeCompare(a.updated || "");
+/** Newest catalog `added` date first. Same day: slug. No publisher pin. */
+export function compareSkillsNewest(a: { added?: string; slug: string }, b: { added?: string; slug: string }): number {
+  const byDate = (b.added || "").localeCompare(a.added || "");
   if (byDate !== 0) return byDate;
   return a.slug.localeCompare(b.slug);
 }

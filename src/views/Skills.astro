@@ -83,6 +83,8 @@ function haystack(skill: (typeof skills)[number]): string {
         <article
           class:list={["mcp-card", "skill-card", index >= PAGE_SIZE && "is-extra"]}
           data-skill
+          data-slug={skill.slug}
+          data-catalog-added={skill.added}
           data-tag={skill.group}
           data-hay={haystack(skill)}
         >
@@ -123,8 +125,16 @@ function haystack(skill: (typeof skills)[number]): string {
 
   <script>
     import { PAGE_SIZE } from "../lib/directory.ts";
+    import { compareSkillsNewest } from "../lib/skill-order.ts";
 
-    const cards = [...document.querySelectorAll<HTMLElement>("[data-skill]")];
+    const grid = document.querySelector<HTMLElement>("#skill-grid");
+    const cards = [...document.querySelectorAll<HTMLElement>("[data-skill]")].sort((a, b) =>
+      compareSkillsNewest(
+        { added: a.dataset.catalogAdded, slug: a.dataset.slug || "" },
+        { added: b.dataset.catalogAdded, slug: b.dataset.slug || "" },
+      ),
+    );
+    for (const card of cards) grid?.append(card);
     const input = document.querySelector<HTMLInputElement>("#skills-q");
     const form = document.querySelector<HTMLFormElement>("#skills-search");
     const tags = document.querySelector<HTMLElement>("#skill-tags");
