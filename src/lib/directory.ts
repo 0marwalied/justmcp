@@ -97,6 +97,11 @@ export function taskChipIds(taskLists: readonly (readonly string[])[]): string[]
  * "cat:<slug>" and "col:<slug>" still filter, so older homepage URLs keep working.
  * Any other view value leaves the ranked order from the caller.
  */
+function searchText(item: DirectoryEntry): string {
+  if (item.haystack) return item.haystack;
+  return [item.name, item.summary, item.owner, item.slug, ...item.tasks, ...item.categories].join(" ").toLowerCase();
+}
+
 export function applyDirectory(items: readonly DirectoryEntry[], query: DirectoryQuery): DirectoryEntry[] {
   const view = query.view.trim();
   const task = query.task.trim();
@@ -107,7 +112,7 @@ export function applyDirectory(items: readonly DirectoryEntry[], query: Director
     if (category && !item.categories.includes(category)) return false;
     if (collection && !item.collections.includes(collection)) return false;
     if (task && !item.tasks.includes(task)) return false;
-    if (q && !item.haystack.includes(q)) return false;
+    if (q && !searchText(item).includes(q)) return false;
     return true;
   });
   if (view === "all") return [...filtered].sort(compareListed);

@@ -56,12 +56,17 @@ ${blocks.join("\n")}
 `;
 }
 
-export function sitemapIndexXml(lastmod?: string): string {
+export function sitemapIndexXml(files: string[], lastmod?: string): string {
   const day = clampDay(lastmod);
   const mod = day ? `<lastmod>${day}</lastmod>` : "";
+  const body = files
+    .map((file) => `  <sitemap><loc>${site.url}${file}</loc>${mod}</sitemap>`)
+    .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>${site.url}/sitemap-pages.xml</loc>${mod}</sitemap>
+${body}
 </sitemapindex>
 `;
 }
+
+export const SITEMAP_FILES = ["/sitemap-core.xml", "/sitemap-servers.xml", "/sitemap-skills.xml", "/sitemap-guides.xml"];

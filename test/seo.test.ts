@@ -10,5 +10,5 @@ test("robots.txt allows crawlers and publishes the sitemap", () => {
   }
   assert.equal(body.includes("Disallow:"), false);
   assert.match(body, /Sitemap: https:\/\/justmcp\.openany\.si\/sitemap\.xml\n/);
-  assert.match(body, /Sitemap: https:\/\/justmcp\.openany\.si\/sitemap-index\.xml\n/);
+  assert.equal(body.includes("sitemap-index.xml"), false);
 });

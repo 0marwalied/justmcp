@@ -1,0 +1,25 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { siteCollections } from "../../../content/collections.ts";
+import { collectionPath } from "../../../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../../../lib/seo.ts";
+
+const pages = siteCollections().filter((item) => item.members.length >= 3);
+---
+<Base
+  locale="zh"
+  title="按任务找 MCP | JustMCP"
+  description="任务页只收录条目文本对上该任务的服务器。"
+  canonical={canonicalFor("zh", "/best/")}
+  alternates={alternatesFor("/best/", true)}
+  alternateHref={switchHref("zh", "/best/", true)}
+  indexable={pages.length >= 3}
+  crumbs={[{ name: "JustMCP", href: "/zh/" }, { name: "任务页", href: "/zh/best/" }]}
+>
+  <h1>按任务找 MCP</h1>
+  <ul class="list">
+    {pages.map((page) => (
+      <li><a href={collectionPath("zh", page.slug)}>{page.title_zh}</a></li>
+    ))}
+  </ul>
+</Base>

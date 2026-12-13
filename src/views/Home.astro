@@ -87,7 +87,7 @@ const entries: DirectoryEntry[] = allListings()
       owner: server.owner,
       slug: server.slug,
       name,
-      summary,
+      summary: summary.slice(0, 160),
       href: serverPath(shown, server),
       letter: (name.trim().charAt(0) || "?").toUpperCase(),
       tasks,
@@ -97,12 +97,7 @@ const entries: DirectoryEntry[] = allListings()
       listed: listedDate(server),
       thin: Boolean(server.thin),
       logo: server.logo || "",
-      logoWebp: server.logo_webp || "",
       useLetter: server.source === "community" && !server.logo,
-      haystack: [server.name, server.name_zh, server.summary_en, server.summary_zh, server.owner, server.slug, ...tasks, ...catNames]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase(),
     };
   });
 
@@ -123,6 +118,7 @@ const jsonLd = compactJsonLd([
         const server = allListings().find((item) => item.owner === entry.owner && item.slug === entry.slug);
         return server?.indexable && server.status !== "deprecated";
       })
+      .slice(0, 50)
       .map((entry) => ({
         name: entry.name,
         url: absolute(entry.href),
@@ -223,6 +219,19 @@ const jsonLd = compactJsonLd([
         );
       })}
     </nav>
+  </section>
+
+  <section class="section">
+    <h2>{zh ? "从这里继续" : "Continue from here"}</h2>
+    <ul class="list">
+      <li><a href={withLocale(locale, "/best/")}>{zh ? "任务页" : "Task pages"}</a></li>
+      <li><a href={withLocale(locale, "/compare/")}>{zh ? "对比" : "Compare"}</a></li>
+      <li><a href={withLocale(locale, "/alternatives/")}>{zh ? "其他选择" : "Alternatives"}</a></li>
+      <li><a href={withLocale(locale, "/use-with/claude-code/")}>{zh ? "客户端配置" : "Client setup"}</a></li>
+      <li><a href={withLocale(locale, "/skills/")}>Skills</a></li>
+      <li><a href={withLocale(locale, "/for/")}>{zh ? "按客户端和任务" : "By client and task"}</a></li>
+      <li><a href={withLocale(locale, "/tools/mcp-config-generator/")}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a></li>
+    </ul>
   </section>
 
   <section class="section panel">

@@ -1,0 +1,239 @@
+---
+import Base from "../layouts/Base.astro";
+import { allListings } from "../lib/load.ts";
+import { compactJsonLd, faqJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { withLocale } from "../lib/paths.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const path = "/tools/mcp-config-generator/";
+const catalog = allListings()
+  .filter((server) => server.status !== "deprecated")
+  .map((server) => ({
+    id: `${server.owner}/${server.slug}`,
+    name: zh && server.name_zh ? server.name_zh : server.name,
+    transport: server.transport,
+    command: server.install.command || (server.install.npm ? "npx" : server.install.pypi ? "uvx" : ""),
+    args: server.install.args?.length
+      ? server.install.args
+      : server.install.npm
+        ? ["-y", server.install.npm]
+        : server.install.pypi
+          ? [server.install.pypi]
+          : [],
+    url: server.install.url || "",
+    env: (server.install.env ?? []).map((item) => item.name),
+  }));
+const payload = JSON.stringify(catalog).replace(/</g, "\\u003c");
+const faqs = [
+  {
+    q: zh ? "生成器会调用服务器吗？" : "Does the generator call the server?",
+    a: zh ? "不会。它只用条目里的安装字段拼出配置。" : "No. It only formats the install fields already on the listing.",
+  },
+  {
+    q: zh ? "密钥会保存吗？" : "Are secrets stored?",
+    a: zh ? "不会。占位符只留在这一页的输入框里。" : "No. Placeholders stay in the inputs on this page.",
+  },
+  {
+    q: zh ? "覆盖哪些客户端？" : "Which clients are included?",
+    a: "Claude Code, Claude Desktop, Cursor, Codex, VS Code, Windsurf, Cline, Kiro, TRAE.",
+  },
+];
+---
+
+<Base
+  locale={locale}
+  title={zh ? "MCP 配置生成器 | JustMCP" : "MCP Config Generator | JustMCP"}
+  description={zh ? "按目录里的安装字段，为九个客户端生成配置或命令。" : "Build a client config or command from a listing's install fields."}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  jsonLd={compactJsonLd([
+    softwareAppJsonLd({
+      name: zh ? "MCP 配置生成器" : "MCP Config Generator",
+      description: zh ? "用目录里的安装字段生成客户端配置。" : "Format a client config from a JustMCP listing.",
+      url: absolute(path),
+      author: "JustMCP",
+      applicationCategory: "DeveloperApplication",
+    }),
+    faqJsonLd(faqs),
+  ])}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "配置生成器" : "Config generator", href: withLocale(locale, path) },
+  ]}
+>
+  <style>
+    #config-form label { display: block; margin-top: 0.75rem; }
+    #config-form input, #config-form select { width: min(100%, 36rem); }
+    #config-out { display: block; white-space: pre-wrap; }
+  </style>
+  <h1>{zh ? "MCP 配置生成器" : "MCP config generator"}</h1>
+  <p class="lede">{zh ? "选择目录里的一台服务器和一个客户端。输出是条目里的安装字段，不是一次连接测试。" : "Pick a server from the directory and a client. The output is the listing's install fields, not a connection test."}</p>
+  <form class="panel" id="config-form">
+    <p>
+      <label for="server-q">{zh ? "服务器" : "Server"}</label>
+      <input id="server-q" type="search" placeholder={zh ? "搜索名称" : "Search by name"} autocomplete="off" />
+    </p>
+    <p>
+      <label for="server-pick">{zh ? "选择" : "Choose"}</label>
+      <select id="server-pick"></select>
+    </p>
+    <p>
+      <label for="client-pick">{zh ? "客户端" : "Client"}</label>
+      <select id="client-pick">
+        <option value="claude-code">Claude Code CLI</option>
+        <option value="claude">Claude Desktop</option>
+        <option value="cursor">Cursor</option>
+        <option value="codex">Codex</option>
+        <option value="vscode">VS Code</option>
+        <option value="windsurf">Windsurf</option>
+        <option value="cline">Cline</option>
+        <option value="kiro">Kiro</option>
+        <option value="trae">TRAE</option>
+      </select>
+    </p>
+    <div id="env-fields"></div>
+    <p class="install-label">{zh ? "输出" : "Output"}</p>
+    <div class="install-line">
+      <code id="config-out"></code>
+      <button type="button" class="copy-code" data-copy="config-out" data-copied={zh ? "已复制" : "Copied"}>{zh ? "复制" : "Copy"}</button>
+    </div>
+  </form>
+  <h2>{zh ? "问题" : "Questions"}</h2>
+  {faqs.map((item) => (
+    <div>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </div>
+  ))}
+  <script id="config-catalog" type="application/json" set:html={payload}></script>
+  <script>
+    const catalog = JSON.parse(document.querySelector("#config-catalog")?.textContent || "[]") as Array<{
+      id: string;
+      name: string;
+      transport: string;
+      command: string;
+      args: string[];
+      url: string;
+      env: string[];
+    }>;
+    const query = document.querySelector<HTMLInputElement>("#server-q");
+    const pick = document.querySelector<HTMLSelectElement>("#server-pick");
+    const client = document.querySelector<HTMLSelectElement>("#client-pick");
+    const envBox = document.querySelector<HTMLElement>("#env-fields");
+    const out = document.querySelector<HTMLElement>("#config-out");
+    const params = new URLSearchParams(location.search);
+    const preset = params.get("server") || "";
+
+    function fill(filter: string) {
+      if (!pick) return;
+      const needle = filter.trim().toLowerCase();
+      const rows = catalog.filter((item) => !needle || item.name.toLowerCase().includes(needle) || item.id.includes(needle)).slice(0, 80);
+      if (preset && !rows.some((item) => item.id === preset)) {
+        const chosen = catalog.find((item) => item.id === preset);
+        if (chosen) rows.unshift(chosen);
+      }
+      pick.replaceChildren();
+      for (const item of rows) {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.name;
+        pick.append(option);
+      }
+      if (preset && [...pick.options].some((option) => option.value === preset)) pick.value = preset;
+    }
+
+    function selected() {
+      return catalog.find((item) => item.id === pick?.value);
+    }
+
+    function envValues() {
+      const values: Record<string, string> = {};
+      for (const input of envBox?.querySelectorAll<HTMLInputElement>("input[data-env]") || []) {
+        values[input.dataset.env || ""] = input.value || `YOUR_${input.dataset.env}`;
+      }
+      return values;
+    }
+
+    function renderEnv() {
+      if (!envBox) return;
+      const server = selected();
+      envBox.replaceChildren();
+      for (const name of server?.env || []) {
+        const label = document.createElement("label");
+        label.textContent = name;
+        const input = document.createElement("input");
+        input.dataset.env = name;
+        input.placeholder = `YOUR_${name}`;
+        input.addEventListener("input", draw);
+        envBox.append(label, input);
+      }
+    }
+
+    function entry(server: NonNullable<ReturnType<typeof selected>>, values: Record<string, string>) {
+      if (server.url && !server.command) return { url: server.url };
+      const config: Record<string, unknown> = { command: server.command || "npx", args: server.args };
+      if (server.env.length) config.env = Object.fromEntries(server.env.map((name) => [name, values[name] || `YOUR_${name}`]));
+      return config;
+    }
+
+    function draw() {
+      const server = selected();
+      if (!server || !out || !client) return;
+      const values = envValues();
+      const body = entry(server, values);
+      const slug = server.id.split("/")[1];
+      const remote = Boolean(server.url && !server.command);
+      let text = "";
+      if (client.value === "claude-code") {
+        text = remote
+          ? `claude mcp add --transport http ${slug} ${server.url}`
+          : `claude mcp add --transport stdio ${slug} -- ${[body.command, ...(body.args as string[])].join(" ")}`;
+      } else if (client.value === "codex") {
+        text = remote
+          ? `Remote URL for Codex HTTP settings: ${server.url}`
+          : `codex mcp add ${slug} -- ${[server.command, ...server.args].join(" ")}`;
+      } else if (client.value === "vscode") {
+        const servers = remote
+          ? { [slug]: { type: "http", url: server.url } }
+          : { [slug]: { type: "stdio", command: server.command, args: server.args, ...(server.env.length ? { env: body.env } : {}) } };
+        text = JSON.stringify({ servers }, null, 2);
+      } else if (client.value === "windsurf") {
+        const mcpServers = remote ? { [slug]: { serverUrl: server.url } } : { [slug]: body };
+        text = JSON.stringify({ mcpServers }, null, 2);
+      } else if (client.value === "cline") {
+        const mcpServers = remote
+          ? { [slug]: { type: "streamableHttp", url: server.url } }
+          : { [slug]: body };
+        text = JSON.stringify({ mcpServers }, null, 2);
+      } else if (client.value === "kiro" || client.value === "trae") {
+        const mcpServers = remote ? { [slug]: { url: server.url } } : { [slug]: body };
+        text = JSON.stringify({ mcpServers }, null, 2);
+      } else {
+        text = JSON.stringify({ mcpServers: { [slug]: remote ? { url: server.url } : body } }, null, 2);
+      }
+      out.textContent = text;
+    }
+
+    fill("");
+    renderEnv();
+    draw();
+    query?.addEventListener("input", () => {
+      fill(query.value);
+      renderEnv();
+      draw();
+    });
+    pick?.addEventListener("change", () => {
+      renderEnv();
+      draw();
+    });
+    client?.addEventListener("change", draw);
+  </script>
+</Base>
