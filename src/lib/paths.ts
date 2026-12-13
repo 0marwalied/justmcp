@@ -38,3 +38,11 @@ export function connectPath(locale: Locale): string {
 export function guidePath(locale: Locale, slug: string): string {
   return withLocale(locale, `/use-with/${slug}/`);
 }
+
+export function comparePath(locale: Locale, slug: string): string {
+  return withLocale(locale, `/compare/${slug}/`);
+}
+
+export function alternativePath(locale: Locale, slug: string): string {
+  return withLocale(locale, `/alternatives/${slug}/`);
+}

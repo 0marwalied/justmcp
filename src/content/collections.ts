@@ -1,5 +1,6 @@
 import importedServers from "../data/imported-servers.json" with { type: "json" };
 import { collectionText, fitsCollection } from "../../scripts/lib/collection-fit.mjs";
+import { intentCollections } from "./intent-pages.ts";
 
 export interface CollectionMember {
   id: string;
@@ -24,6 +25,9 @@ export interface CollectionDef {
   criteria_zh: string[];
   faq_en: { q: string; a: string }[];
   faq_zh: { q: string; a: string }[];
+  /** How to read the table. Written from the listings, not a ranking claim. */
+  decision_en?: string;
+  decision_zh?: string;
 }
 
 const criteriaEn = [
@@ -620,7 +624,7 @@ export function siteCollections(): CollectionDef[] {
         note_zh: "社区收录。本站没有运行过它。安装片段和仓库链接在服务器页面。",
       }));
     return { ...collection, members: [...collection.members, ...extras] };
-  });
+  }).concat(intentCollections());
 }
 
 export function collectionBySlug(slug: string): CollectionDef | undefined {

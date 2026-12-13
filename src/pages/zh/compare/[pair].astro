@@ -1,0 +1,11 @@
+---
+import Compare from "../../../views/Compare.astro";
+import { MATCH_PAIRS } from "../../../content/matchups.ts";
+
+export function getStaticPaths() {
+  return MATCH_PAIRS.map((pair) => ({ params: { pair: pair.slug }, props: { pair } }));
+}
+
+const { pair } = Astro.props;
+---
+<Compare locale="zh" pair={pair} />

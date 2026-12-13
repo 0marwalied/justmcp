@@ -67,6 +67,9 @@ function needsKey(server: Listing): string {
 >
   <h1>{title}</h1>
   <p class="lede">{lede}</p>
+  {(collection.decision_en || collection.decision_zh) && (
+    <p>{zh ? collection.decision_zh || collection.decision_en : collection.decision_en}</p>
+  )}
   <div class="table-wrap">
     <table>
       <thead>

@@ -1,0 +1,85 @@
+---
+import Base from "../layouts/Base.astro";
+import { ALTERNATIVE_PAGES, type AlternativePage } from "../content/matchups.ts";
+import { allListings, displayName, type Listing } from "../lib/load.ts";
+import { alternativePath, serverPath, withLocale } from "../lib/paths.ts";
+import { compactJsonLd } from "../lib/jsonld.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  page: AlternativePage;
+}
+const { locale, page } = Astro.props;
+const zh = locale === "zh";
+const listings = allListings();
+function load(id: string): Listing {
+  const [owner, slug] = id.split("/");
+  const server = listings.find((item) => item.owner === owner && item.slug === slug);
+  if (!server) throw new Error(`Missing alternative server ${id}`);
+  return server;
+}
+const focus = load(page.server);
+const others = page.also.map(load);
+const title = zh ? page.title_zh : page.title_en;
+const why = zh ? page.why_zh : page.why_en;
+const path = `/alternatives/${page.slug}/`;
+const shown = [focus, ...others];
+function auth(server: Listing): string {
+  const names = (server.install.env ?? []).filter((item) => item.secret).map((item) => item.name);
+  if (names.length === 0) return zh ? "未列出密钥" : "No secret listed";
+  return names.join(", ");
+}
+function price(server: Listing): string {
+  if (server.license) return server.license;
+  return zh ? "条目未写价格" : "Price not stated";
+}
+---
+
+<Base
+  locale={locale}
+  title={`${title} — JustMCP`}
+  description={why}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  jsonLd={compactJsonLd([])}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "其他选择" : "Alternatives", href: withLocale(locale, "/alternatives/") },
+    { name: title, href: alternativePath(locale, page.slug) },
+  ]}
+>
+  <h1>{title}</h1>
+  <p class="lede">{why}</p>
+  <p>
+    <a href={serverPath(locale, focus)}>{displayName(focus, zh && focus.hasZh ? "zh" : "en")}</a>
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{zh ? "服务器" : "Server"}</th>
+          <th>{zh ? "做什么" : "Delivers"}</th>
+          <th>{zh ? "密钥" : "Auth"}</th>
+          <th>{zh ? "传输" : "Transport"}</th>
+          <th>{zh ? "许可或价格" : "License or price"}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {shown.map((server) => (
+          <tr>
+            <td><a href={serverPath(locale, server)}>{displayName(server, zh && server.hasZh ? "zh" : "en")}</a></td>
+            <td>{zh && server.summary_zh ? server.summary_zh : server.summary_en}</td>
+            <td>{auth(server)}</td>
+            <td>{server.transport}</td>
+            <td>{price(server)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p><a href={withLocale(locale, "/alternatives/")}>{zh ? "全部其他选择" : "All alternatives"}</a></p>
+</Base>

@@ -1,4 +1,5 @@
 import { siteCollections } from "../../content/collections.ts";
+import { ALTERNATIVE_PAGES, MATCH_PAIRS } from "../../content/matchups.ts";
 import { GUIDES } from "../../content/guides.ts";
 import { SKILLS, SKILL_GROUPS } from "../../data/skills.ts";
 import { allListings, CATEGORIES, categoryBySlug, displayName, displaySummary } from "../load.ts";
@@ -6,7 +7,9 @@ import { primaryInstallCommand } from "../install.ts";
 import {
   allMcpPath,
   categoryPath,
+  alternativePath,
   collectionPath,
+  comparePath,
   guidePath,
   serverPath,
   skillDetailPath,
@@ -216,6 +219,66 @@ export function ogCards(): OgCard[] {
         }),
       );
     }
+  }
+
+  for (const pair of MATCH_PAIRS) {
+    for (const locale of locales(true)) {
+      const zh = locale === "zh";
+      const title = zh ? pair.title_zh : pair.title_en;
+      cards.push(
+        card({
+          page: comparePath(locale, pair.slug),
+          locale,
+          kind: "page",
+          title,
+          description: zh ? pair.verdict_zh : pair.verdict_en,
+          pills: [zh ? "MCP 服务" : "MCP Server"],
+          alt: zh ? `${title} — JustMCP` : `${title} on JustMCP`,
+        }),
+      );
+    }
+  }
+
+  for (const page of ALTERNATIVE_PAGES) {
+    for (const locale of locales(true)) {
+      const zh = locale === "zh";
+      const title = zh ? page.title_zh : page.title_en;
+      cards.push(
+        card({
+          page: alternativePath(locale, page.slug),
+          locale,
+          kind: "page",
+          title,
+          description: zh ? page.why_zh : page.why_en,
+          pills: [zh ? "MCP 服务" : "MCP Server"],
+          alt: zh ? `${title} — JustMCP` : `${title} on JustMCP`,
+        }),
+      );
+    }
+  }
+
+  for (const locale of locales(true)) {
+    const zh = locale === "zh";
+    cards.push(
+      card({
+        page: withLocale(locale, "/compare/"),
+        locale,
+        kind: "page",
+        title: zh ? "对比 MCP 服务器" : "Compare MCP servers",
+        description: zh ? "把目录里的两台服务器并排看。" : "Two MCP servers from this directory, side by side.",
+        pills: [zh ? "MCP 服务" : "MCP Server"],
+        alt: zh ? "对比 MCP 服务器 — JustMCP" : "Compare MCP servers on JustMCP",
+      }),
+      card({
+        page: withLocale(locale, "/alternatives/"),
+        locale,
+        kind: "page",
+        title: zh ? "其他选择" : "Alternatives",
+        description: zh ? "目录里做同类任务的其他服务器。" : "Other servers in this directory for the same kind of task.",
+        pills: [zh ? "MCP 服务" : "MCP Server"],
+        alt: zh ? "MCP 的其他选择 — JustMCP" : "MCP server alternatives on JustMCP",
+      }),
+    );
   }
 
   for (const guide of GUIDES) {
