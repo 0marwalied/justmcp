@@ -18,6 +18,8 @@ export interface Skill {
   logo?: string;
   logo_webp?: string;
   logo_source?: string;
+  /** Day this skill was added to the JustMCP catalog, YYYY-MM-DD. */
+  added: string;
   /** Repository push date, when we have one. */
   updated?: string;
 }
