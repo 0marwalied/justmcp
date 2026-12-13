@@ -5,6 +5,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fitsCollection } from "./collection-fit.mjs";
 import { ROOT } from "./rules.mjs";
 
 export const CATEGORIES = [
@@ -136,16 +137,18 @@ export function classifySignals({ registryName = "", text = "", primary = "", ov
 
 export function collectionFor(category, text) {
   const hay = String(text || "");
-  if (category === "seo-keywords") return "seo";
-  if (category === "finance-crypto" && /crypto|bitcoin|ethereum|solana|defi|token|wallet|blockchain/i.test(hay)) return "crypto";
-  if (category === "databases-analytics" && /sql|postgres|mysql|sqlite|mongo|database|redis/i.test(hay)) return "databases";
-  if (category === "browser-automation") return "browser";
-  if (category === "ecommerce-sourcing") return "sourcing";
-  if (category === "search-scraping") return /scrap|crawl|extract|firecrawl/i.test(hay) ? "scraping" : "web-search";
-  if (category === "social-content" && /xiaohongshu|rednote|小红书/i.test(hay)) return "xiaohongshu";
-  if (category === "social-content" && /douyin|tiktok/i.test(hay)) return "douyin-tiktok";
-  if (category === "leads-companies-jobs" && /email/i.test(hay)) return "email";
-  return "";
+  let slug = "";
+  if (category === "seo-keywords") slug = "seo";
+  else if (category === "finance-crypto") slug = "crypto";
+  else if (category === "databases-analytics") slug = "databases";
+  else if (category === "browser-automation") slug = "browser";
+  else if (category === "ecommerce-sourcing") slug = "sourcing";
+  else if (category === "search-scraping") slug = /scrap|crawl|extract|firecrawl/i.test(hay) ? "scraping" : "web-search";
+  else if (category === "social-content" && /xiaohongshu|rednote|小红书/i.test(hay)) slug = "xiaohongshu";
+  else if (category === "social-content" && /douyin|tiktok/i.test(hay)) slug = "douyin-tiktok";
+  else if (category === "leads-companies-jobs" && /email/i.test(hay)) slug = "email";
+  if (!slug || !fitsCollection(slug, hay)) return "";
+  return slug;
 }
 
 const GENERIC_HEADING = /^(documentation|docs|installation|install|usage|license|licen[cs]e|contributing|overview|features|getting started|table of contents|readme|introduction|about|support|faq|changelog|credits)$/i;

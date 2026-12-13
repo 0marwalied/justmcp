@@ -22,6 +22,11 @@ export function llmsTxt(): string {
 
 JustMCP lists MCP servers as one JSON file each. English pages are canonical. A Chinese page exists only when the listing has a Chinese summary. The site does not call the servers and does not proxy them. Thin registry imports are noindex and stay out of the sitemap.
 
+## Discovery
+Connect to ${site.url}/mcp over Streamable HTTP. The endpoint is free and read-only. Call search_mcp, get_mcp, compare_mcp, find_alternatives, get_install_config, or search_skills. Each reply is a short JSON result. Do not download llms-full.txt or listings.json unless this endpoint is unreachable.
+${link("Connect your agent", absolute("/connect/"), "Copy-paste config for Claude, Cursor, and Codex.")}
+${link("JustMCP MCP", `${site.url}/mcp`, "GET explains the endpoint. POST is JSON-RPC 2.0.")}
+
 ## How to use it
 ${link("Home", `${site.url}/`, "Search by name, task, or author, or filter with the task chips.")}
 ${link("All MCP", `${site.url}/all/`, "Every listed MCP server, newest first.")}
@@ -29,7 +34,6 @@ ${link("All MCP in Chinese", `${site.url}/zh/all/`, "The same newest-first list 
 ${link("Chinese home", `${site.url}/zh/`, "The same directory in Chinese where a translation exists.")}
 ${link("By Task", absolute("/collections/"), "MCP servers grouped by task, such as keyword research, Xiaohongshu, email lookup, and token prices.")}
 ${link("Skills", absolute("/skills/"), "Standalone agent skills: a SKILL.md folder you install into a client. Separate from MCP servers.")}
-${link("Connect your agent", absolute("/connect/"), "How an agent reads this directory and adds the OpenAny MCP server.")}
 ${link("What is an MCP server?", `${site.url}/what-is-mcp/`, "How a client and a server divide the work, and what a JustMCP listing is.")}
 ${link("Search", `${site.url}/search/`, "Keyword search. This URL is noindex; use it, do not cite it as a listing.")}
 
@@ -54,7 +58,8 @@ ${link("Instructions for agents", `${site.url}/submit.md`, "noindex instruction 
 ${link("Listing schema", `${site.url}/schema/server.v1.json`)}
 ${link("Issues", site.issues)}
 
-## Machine-readable data
+## Static fallback
+Use these only when ${site.url}/mcp does not answer. They repeat the directory in files an agent would otherwise page through one tool call at a time.
 ${link("Listing index", `${site.url}/listings.json`, "One object per server: name, summaries, tasks, categories, page URL, repository.")}
 ${link("llms.txt", `${site.url}/llms.txt`)}
 ${link("llms-full.txt", `${site.url}/llms-full.txt`, "This file plus each collection lede and each listing summary.")}

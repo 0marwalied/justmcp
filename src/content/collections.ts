@@ -1,4 +1,5 @@
-import importedServers from "../data/imported-servers.json";
+import importedServers from "../data/imported-servers.json" with { type: "json" };
+import { collectionText, fitsCollection } from "../../scripts/lib/collection-fit.mjs";
 
 export interface CollectionMember {
   id: string;
@@ -598,9 +599,11 @@ export const COLLECTIONS: CollectionDef[] = [
 interface ImportedServerRow {
   owner: string;
   slug: string;
+  name?: string;
   collection?: string;
   summary_en: string;
   description_en?: string;
+  summary_zh?: string;
 }
 
 /** Curated collections plus community servers whose task clearly matches a group. */
@@ -608,7 +611,7 @@ export function siteCollections(): CollectionDef[] {
   const rows = importedServers as ImportedServerRow[];
   return COLLECTIONS.map((collection) => {
     const extras: CollectionMember[] = rows
-      .filter((row) => row.collection === collection.slug)
+      .filter((row) => row.collection === collection.slug && fitsCollection(collection.slug, collectionText(row)))
       .map((row) => ({
         id: `${row.owner}/${row.slug}`,
         fit_en: row.summary_en,

@@ -1,55 +1,48 @@
 import type { APIRoute } from "astro";
-import { COLLECTIONS } from "../content/collections.ts";
+import { COLLECTIONS, siteCollections } from "../content/collections.ts";
 import { GUIDES } from "../content/guides.ts";
 import { SKILLS } from "../data/skills.ts";
-import { allListings, CATEGORIES, categoryIndexable } from "../lib/load.ts";
-import { site } from "../site.config.ts";
-
-function absolute(path: string): string {
-  return new URL(path, site.url).toString();
-}
-
-function urls(enPath: string, hasZh: boolean): string {
-  const en = absolute(enPath);
-  const zh = absolute(enPath === "/" ? "/zh/" : `/zh${enPath}`);
-  const alternates = [
-    { hreflang: "en", href: en },
-    { hreflang: "x-default", href: en },
-  ];
-  if (hasZh) alternates.splice(1, 0, { hreflang: "zh-Hans", href: zh });
-  const locs = hasZh ? [en, zh] : [en];
-  return locs
-    .map((loc) => {
-      const links = alternates
-        .map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}"/>`)
-        .join("\n");
-      return `  <url>\n    <loc>${loc}</loc>\n${links}\n  </url>`;
-    })
-    .join("\n");
-}
+import { allListings, CATEGORIES, categoryIndexable, listingsInCategory } from "../lib/load.ts";
+import { latestDay, urlEntry, urlsetXml, utcDay } from "../lib/sitemap.ts";
 
 export const GET: APIRoute = () => {
+  const today = utcDay();
+  const listings = allListings().filter((server) => server.status !== "deprecated");
+  const serverDay = (server: { added?: string; last_updated?: string; registry_updated?: string }) =>
+    latestDay([server.added, server.last_updated, server.registry_updated], today);
+  const skillDay = (skill: { added?: string; updated?: string }) => latestDay([skill.added, skill.updated], today);
+  const contentDay = latestDay(
+    [...listings.map(serverDay), ...SKILLS.map(skillDay), ...COLLECTIONS.map((item) => item.updated)],
+    today,
+  );
+  const byId = new Map(listings.map((server) => [`${server.owner}/${server.slug}`, server]));
   const blocks = [
-    urls("/", true),
-    urls("/all/", true),
-    urls("/collections/", true),
-    urls("/skills/", true),
-    ...SKILLS.map((skill) => urls(`/skills/${skill.slug}/`, true)),
-    urls("/connect/", true),
-    urls("/submit/", true),
-    urls("/about/", true),
-    urls("/what-is-mcp/", true),
-    ...CATEGORIES.filter((item) => categoryIndexable(item.slug)).map((item) => urls(`/category/${item.slug}/`, true)),
-    ...COLLECTIONS.map((item) => urls(`/best/${item.slug}/`, true)),
-    ...GUIDES.map((item) => urls(`/use-with/${item.slug}/`, true)),
-    ...allListings()
+    urlEntry("/", true, contentDay),
+    urlEntry("/all/", true, contentDay),
+    urlEntry("/collections/", true, contentDay),
+    urlEntry("/skills/", true, latestDay(SKILLS.map(skillDay), today)),
+    ...SKILLS.map((skill) => urlEntry(`/skills/${skill.slug}/`, true, skillDay(skill))),
+    urlEntry("/connect/", true, contentDay),
+    urlEntry("/submit/", true, contentDay),
+    urlEntry("/about/", true, contentDay),
+    urlEntry("/what-is-mcp/", true, contentDay),
+    ...CATEGORIES.filter((item) => categoryIndexable(item.slug)).map((item) =>
+      urlEntry(`/category/${item.slug}/`, true, latestDay(listingsInCategory(item.slug).map(serverDay), today)),
+    ),
+    ...siteCollections().map((item) =>
+      urlEntry(
+        `/best/${item.slug}/`,
+        true,
+        latestDay(
+          [COLLECTIONS.find((entry) => entry.slug === item.slug)?.updated, ...item.members.map((member) => serverDay(byId.get(member.id) || {}))],
+          today,
+        ),
+      ),
+    ),
+    ...GUIDES.map((item) => urlEntry(`/use-with/${item.slug}/`, true, contentDay)),
+    ...listings
       .filter((server) => server.indexable)
-      .map((server) => urls(`/servers/${server.owner}/${server.slug}/`, server.hasZh)),
+      .map((server) => urlEntry(`/servers/${server.owner}/${server.slug}/`, server.hasZh, serverDay(server))),
   ];
-  const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${blocks.join("\n")}
-</urlset>
-`;
-  return new Response(body, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
+  return new Response(urlsetXml(blocks), { headers: { "Content-Type": "application/xml; charset=utf-8" } });
 };
