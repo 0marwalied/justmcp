@@ -1,6 +1,7 @@
 import { siteCollections } from "../../content/collections.ts";
 import { ALTERNATIVE_PAGES, MATCH_PAIRS } from "../../content/matchups.ts";
 import { GUIDES } from "../../content/guides.ts";
+import { forPages } from "../../content/for-pages.ts";
 import { SKILLS, SKILL_GROUPS } from "../../data/skills.ts";
 import { allListings, CATEGORIES, categoryBySlug, displayName, displaySummary } from "../load.ts";
 import { primaryInstallCommand } from "../install.ts";
@@ -279,6 +280,57 @@ export function ogCards(): OgCard[] {
         alt: zh ? "MCP 的其他选择 — JustMCP" : "MCP server alternatives on JustMCP",
       }),
     );
+  }
+
+  for (const locale of locales(true)) {
+    const zh = locale === "zh";
+    cards.push(
+      card({
+        page: withLocale(locale, "/best/"),
+        locale,
+        kind: "page",
+        title: zh ? "按任务找 MCP" : "MCP servers by task",
+        description: zh ? "任务页只收录对上该任务的条目。" : "Task pages group listings whose text matches that task.",
+        pills: [zh ? "MCP 服务" : "MCP Server"],
+        alt: zh ? "按任务找 MCP — JustMCP" : "MCP servers by task on JustMCP",
+      }),
+      card({
+        page: withLocale(locale, "/for/"),
+        locale,
+        kind: "page",
+        title: zh ? "按客户端和任务找 MCP" : "MCP servers by client and task",
+        description: zh ? "把客户端配置路径和任务条目放在同一页。" : "A client config path next to listings for one task.",
+        pills: [zh ? "MCP 服务" : "MCP Server"],
+        alt: zh ? "按客户端和任务 — JustMCP" : "MCP servers by client and task on JustMCP",
+      }),
+      card({
+        page: withLocale(locale, "/tools/mcp-config-generator/"),
+        locale,
+        kind: "page",
+        title: zh ? "MCP 配置生成器" : "MCP config generator",
+        description: zh ? "用条目里的安装字段生成客户端配置。" : "Format a client config from a listing's install fields.",
+        pills: [zh ? "MCP 服务" : "MCP Server"],
+        alt: zh ? "MCP 配置生成器 — JustMCP" : "MCP config generator on JustMCP",
+      }),
+    );
+  }
+
+  for (const page of forPages()) {
+    for (const locale of locales(true)) {
+      const zh = locale === "zh";
+      const title = zh ? page.title_zh : page.title_en;
+      cards.push(
+        card({
+          page: withLocale(locale, `/for/${page.client}/${page.task}/`),
+          locale,
+          kind: "page",
+          title,
+          description: zh ? page.lede_zh : page.lede_en,
+          pills: [zh ? "MCP 服务" : "MCP Server"],
+          alt: zh ? `${title} — JustMCP` : `${title} on JustMCP`,
+        }),
+      );
+    }
   }
 
   for (const guide of GUIDES) {

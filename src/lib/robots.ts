@@ -19,5 +19,5 @@ const AGENTS = [
 
 export function robotsTxt(origin = site.url): string {
   const groups = AGENTS.map((agent) => `User-agent: ${agent}\nAllow: /\n`).join("\n");
-  return `${groups}\nSitemap: ${origin}/sitemap.xml\nSitemap: ${origin}/sitemap-index.xml\n`;
+  return `${groups}\nSitemap: ${origin}/sitemap.xml\n`;
 }

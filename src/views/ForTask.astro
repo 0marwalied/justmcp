@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/Base.astro";
+import { FOR_CLIENTS, type ForPage } from "../content/for-pages.ts";
+import { siteCollections } from "../content/collections.ts";
+import { allListings, displayName, type Listing } from "../lib/load.ts";
+import { primaryInstallCommand } from "../lib/install.ts";
+import { compactJsonLd, faqJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
+import { collectionPath, guidePath, serverPath, withLocale } from "../lib/paths.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { metaDescription } from "../lib/titles.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  page: ForPage;
+}
+const { locale, page } = Astro.props;
+const zh = locale === "zh";
+const client = FOR_CLIENTS.find((item) => item.slug === page.client);
+if (!client) throw new Error(`Missing client ${page.client}`);
+const listings = allListings();
+const servers = page.ids.map((id) => {
+  const [owner, slug] = id.split("/");
+  const server = listings.find((item) => item.owner === owner && item.slug === slug);
+  if (!server) throw new Error(`Missing for-page server ${id}`);
+  return server;
+});
+if (servers.length < 3) throw new Error(`Thin for page ${page.client}/${page.task}`);
+const path = `/for/${page.client}/${page.task}/`;
+const heading = zh ? page.title_zh : page.title_en;
+const lede = zh ? page.lede_zh : page.lede_en;
+const faqs = [
+  {
+    q: zh ? "配置写在哪里？" : "Where does the client store the config?",
+    a: zh ? client.setup_zh : client.setup_en,
+  },
+  {
+    q: zh ? "这些服务器从哪来？" : "Where do these servers come from?",
+    a: zh ? "它们是本目录里对上该任务的条目。" : "They are the listings in this directory whose task matches this page.",
+  },
+  {
+    q: zh ? "功能实测了吗？" : "Was a tool call tested?",
+    a: zh ? "没有。安装命令来自条目，不是一次工具调用的结果。" : "No. The install line is copied from the listing. It is not the result of a tool call.",
+  },
+];
+---
+
+<Base
+  locale={locale}
+  title={`${heading} | JustMCP`}
+  description={metaDescription(lede)}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  jsonLd={compactJsonLd([
+    itemListJsonLd(heading, servers.map((server) => ({ name: displayName(server, locale), url: absolute(serverPath(locale, server)) }))),
+    faqJsonLd(faqs),
+  ])}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "客户端和任务" : "Client and task", href: withLocale(locale, "/for/") },
+    { name: heading, href: withLocale(locale, path) },
+  ]}
+>
+  <h1>{heading}</h1>
+  <p class="lede">{lede}</p>
+  <p><a href={guidePath(locale, client.slug)}>{zh ? `${client.label_zh} 的配置说明` : `${client.label_en} setup`}</a></p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{zh ? "服务器" : "Server"}</th>
+          <th>{zh ? "做什么" : "Delivers"}</th>
+          <th>{zh ? "传输" : "Transport"}</th>
+          <th>{zh ? "安装" : "Install"}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {servers.map((server: Listing) => (
+          <tr>
+            <td><a href={serverPath(locale, server)}>{displayName(server, locale)}</a></td>
+            <td>{zh && server.summary_zh ? server.summary_zh : server.summary_en}</td>
+            <td>{server.transport}</td>
+            <td><code>{primaryInstallCommand(server)}</code></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h2>{zh ? "问题" : "Questions"}</h2>
+  {faqs.map((item) => (
+    <div>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </div>
+  ))}
+  <p>
+    {siteCollections().some((item) => item.slug === page.task) && (
+      <a href={collectionPath(locale, page.task)}>{zh ? "任务页" : "Task page"}</a>
+    )}
+    {" · "}
+    <a href={withLocale(locale, `/tools/mcp-config-generator/`)}>{zh ? "配置生成器" : "Config generator"}</a>
+  </p>
+</Base>

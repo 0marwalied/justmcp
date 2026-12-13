@@ -1,0 +1,10 @@
+---
+import ForTask from "../../../views/ForTask.astro";
+import { forPages } from "../../../content/for-pages.ts";
+
+export function getStaticPaths() {
+  return forPages().map((page) => ({ params: { client: page.client, task: page.task }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<ForTask locale="en" page={page} />

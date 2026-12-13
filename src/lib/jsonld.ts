@@ -63,6 +63,10 @@ export function softwareAppJsonLd(input: {
   description: string;
   url: string;
   author: string;
+  codeRepository?: string;
+  license?: string;
+  dateModified?: string;
+  applicationCategory?: string;
 }): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -70,9 +74,12 @@ export function softwareAppJsonLd(input: {
     name: input.name,
     description: input.description,
     url: input.url,
-    applicationCategory: "DeveloperApplication",
+    applicationCategory: input.applicationCategory || "DeveloperApplication",
     installUrl: `${input.url}#install`,
     author: { "@type": "Organization", name: input.author },
+    ...(input.codeRepository ? { codeRepository: input.codeRepository } : {}),
+    ...(input.license ? { license: input.license } : {}),
+    ...(input.dateModified ? { dateModified: input.dateModified } : {}),
   };
 }
 

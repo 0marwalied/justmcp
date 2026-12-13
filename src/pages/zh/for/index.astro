@@ -1,0 +1,31 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { forPages, FOR_CLIENTS } from "../../../content/for-pages.ts";
+import { withLocale } from "../../../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../../../lib/seo.ts";
+
+const pages = forPages();
+---
+<Base
+  locale="zh"
+  title="按客户端和任务找 MCP | JustMCP"
+  description="把某个客户端的配置路径和该任务的条目放在同一页。"
+  canonical={canonicalFor("zh", "/for/")}
+  alternates={alternatesFor("/for/", true)}
+  alternateHref={switchHref("zh", "/for/", true)}
+  indexable={pages.length >= 3}
+  crumbs={[{ name: "JustMCP", href: "/zh/" }, { name: "客户端和任务", href: "/zh/for/" }]}
+>
+  <h1>按客户端和任务找 MCP</h1>
+  <p class="lede">每一页把一个客户端的配置路径和该任务的条目放在一起。</p>
+  {FOR_CLIENTS.map((client) => (
+    <section>
+      <h2>{client.label_zh}</h2>
+      <ul class="list">
+        {pages.filter((page) => page.client === client.slug).map((page) => (
+          <li><a href={withLocale("zh", `/for/${page.client}/${page.task}/`)}>{page.title_zh}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

@@ -3,8 +3,12 @@ import Base from "../layouts/Base.astro";
 import { ALTERNATIVE_PAGES, type AlternativePage } from "../content/matchups.ts";
 import { allListings, displayName, type Listing } from "../lib/load.ts";
 import { alternativePath, serverPath, withLocale } from "../lib/paths.ts";
-import { compactJsonLd } from "../lib/jsonld.ts";
-import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { compactJsonLd, faqJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
+import { alternatesFor, canonicalFor, switchHref, absolute } from "../lib/seo.ts";
+import { alternativesTitle, metaDescription } from "../lib/titles.ts";
+import { siteCollections } from "../content/collections.ts";
+import { collectionPath, comparePath } from "../lib/paths.ts";
+import { MATCH_PAIRS } from "../content/matchups.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -22,7 +26,8 @@ function load(id: string): Listing {
 }
 const focus = load(page.server);
 const others = page.also.map(load);
-const title = zh ? page.title_zh : page.title_en;
+const heading = zh ? page.title_zh : page.title_en;
+const title = alternativesTitle(displayName(focus, locale), locale);
 const why = zh ? page.why_zh : page.why_en;
 const path = `/alternatives/${page.slug}/`;
 const shown = [focus, ...others];
@@ -35,24 +40,43 @@ function price(server: Listing): string {
   if (server.license) return server.license;
   return zh ? "条目未写价格" : "Price not stated";
 }
+const altFaqs = [
+  {
+    q: zh ? "什么时候换？" : "When would you switch?",
+    a: why,
+  },
+  {
+    q: zh ? "密钥怎么写的？" : "What secrets do these listings name?",
+    a: shown.map((server) => `${displayName(server, "en")}: ${auth(server)}`).join(". "),
+  },
+  {
+    q: zh ? "功能实测了吗？" : "Was a tool call tested?",
+    a: zh ? "没有。页面只比较条目里写下的传输、密钥和许可。" : "No. This page compares transport, secrets, and license written on the listings.",
+  },
+];
+const taskLinks = siteCollections().filter((collection) => collection.members.some((member) => member.id === page.server || page.also.includes(member.id)));
+const pairLinks = MATCH_PAIRS.filter((pair) => pair.left === page.server || pair.right === page.server || page.also.includes(pair.left) || page.also.includes(pair.right));
 ---
 
 <Base
   locale={locale}
-  title={`${title} — JustMCP`}
-  description={why}
+  title={title}
+  description={metaDescription(why)}
   canonical={canonicalFor(locale, path)}
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
   indexable={true}
-  jsonLd={compactJsonLd([])}
+  jsonLd={compactJsonLd([
+    itemListJsonLd(heading, shown.map((server) => ({ name: displayName(server, locale), url: absolute(serverPath(locale, server)) }))),
+    faqJsonLd(altFaqs),
+  ])}
   crumbs={[
     { name: "JustMCP", href: zh ? "/zh/" : "/" },
     { name: zh ? "其他选择" : "Alternatives", href: withLocale(locale, "/alternatives/") },
     { name: title, href: alternativePath(locale, page.slug) },
   ]}
 >
-  <h1>{title}</h1>
+  <h1>{heading}</h1>
   <p class="lede">{why}</p>
   <p>
     <a href={serverPath(locale, focus)}>{displayName(focus, zh && focus.hasZh ? "zh" : "en")}</a>
@@ -82,4 +106,21 @@ function price(server: Listing): string {
     </table>
   </div>
   <p><a href={withLocale(locale, "/alternatives/")}>{zh ? "全部其他选择" : "All alternatives"}</a></p>
+  <h2>{zh ? "问题" : "Questions"}</h2>
+  {altFaqs.map((item) => (
+    <div>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </div>
+  ))}
+  <h2>{zh ? "相关" : "Related"}</h2>
+  <ul class="list">
+    {pairLinks.map((pair) => (
+      <li><a href={comparePath(locale, pair.slug)}>{zh ? pair.title_zh : pair.title_en}</a></li>
+    ))}
+    {taskLinks.map((collection) => (
+      <li><a href={collectionPath(locale, collection.slug)}>{zh ? collection.title_zh : collection.title_en}</a></li>
+    ))}
+    <li><a href={withLocale(locale, "/tools/mcp-config-generator/")}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a></li>
+  </ul>
 </Base>

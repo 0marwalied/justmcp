@@ -3,8 +3,10 @@ import Base from "../layouts/Base.astro";
 import { skillDocument } from "../data/skill-docs.ts";
 import { SKILLS, type Skill } from "../data/skills.ts";
 import { renderSkillMarkdown, skillTreeUrl } from "../lib/skill-md.ts";
-import { compactJsonLd, sourceCodeJsonLd } from "../lib/jsonld.ts";
-import { skillDetailPath, skillPath, withLocale } from "../lib/paths.ts";
+import { compactJsonLd, faqJsonLd, howToJsonLd, sourceCodeJsonLd } from "../lib/jsonld.ts";
+import { metaDescription, skillHeading, skillTitle } from "../lib/titles.ts";
+import { skillDetailPath, skillPath, withLocale, guidePath } from "../lib/paths.ts";
+import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
 
@@ -26,6 +28,20 @@ const related = SKILLS.filter((item) => item.repo === skill.repo && item.slug !=
 const command = skill.install_command || `npx skills add ${skillTreeUrl(skill.repo, skill.path)}`;
 const fileHref = (file: string) =>
   file.endsWith("/") ? `${skill.repo}/tree/main/${folder}/${file}` : `${linkBase}${file}`;
+const skillFaqs = [
+  {
+    q: zh ? "怎么安装？" : "How is it installed?",
+    a: command,
+  },
+  {
+    q: zh ? "协议是什么？" : "What license does the repository use?",
+    a: skill.license,
+  },
+  {
+    q: zh ? "它是 MCP 服务器吗？" : "Is this an MCP server?",
+    a: zh ? "不是。这是一份 SKILL.md，给能读取该文件的客户端使用。" : "No. This is a SKILL.md file for a client that reads that file.",
+  },
+];
 const jsonLd = compactJsonLd([
   sourceCodeJsonLd({
     name: skill.name,
@@ -35,13 +51,23 @@ const jsonLd = compactJsonLd([
     license: skill.license_url,
     author: skill.author,
   }),
+  faqJsonLd(skillFaqs),
+  howToJsonLd({
+    name: zh ? `安装 ${skill.name}` : `Install ${skill.name}`,
+    description: summary,
+    steps: [
+      { name: zh ? "复制安装命令" : "Copy the install command", text: command },
+      { name: zh ? "在客户端里运行" : "Run it in the client", text: zh ? "命令面向 Claude Code、Cursor 或 Codex。" : "The command targets Claude Code, Cursor, or Codex." },
+      { name: zh ? "核对 SKILL.md" : "Read SKILL.md", text: skill.source_url },
+    ],
+  }),
 ]);
 ---
 
 <Base
   locale={locale}
-  title={`${skill.name} — JustMCP`}
-  description={summary}
+  title={skillTitle(skill.name, locale)}
+  description={metaDescription(summary)}
   canonical={canonicalFor(locale, pagePath)}
   alternates={alternatesFor(pagePath, true)}
   alternateHref={switchHref(locale, pagePath, true)}
@@ -65,9 +91,16 @@ const jsonLd = compactJsonLd([
         <span class="logo-fallback">{skill.name.trim().charAt(0).toUpperCase()}</span>
       )}
     </span>
-    <h1>{skill.name}</h1>
+    <h1>{skillHeading(skill.name, locale)}</h1>
   </div>
   <p class="lede">{summary}</p>
+  <p>
+    <a href={withLocale(locale, "/tools/mcp-config-generator/")}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a>
+    {" · "}
+    {GUIDES.slice(0, 4).map((guide) => (
+      <a href={guidePath(locale, guide.slug)}>{zh ? guide.title_zh : guide.title_en}</a>
+    ))}
+  </p>
 
   <p class="install-label">{zh ? "安装" : "Install"}</p>
   <div class="install-line">

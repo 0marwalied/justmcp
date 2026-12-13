@@ -4,9 +4,12 @@ import { ALTERNATIVE_PAGES, type MatchPair } from "../content/matchups.ts";
 import { allListings, displayName, type Listing } from "../lib/load.ts";
 import { primaryInstallCommand } from "../lib/install.ts";
 import { alternativePath, comparePath, serverPath, withLocale } from "../lib/paths.ts";
-import { compactJsonLd } from "../lib/jsonld.ts";
-import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { compactJsonLd, faqJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
+import { alternatesFor, canonicalFor, switchHref, absolute } from "../lib/seo.ts";
 import { verificationFor, verificationLines } from "../lib/verification.ts";
+import { compareTitle, metaDescription } from "../lib/titles.ts";
+import { siteCollections } from "../content/collections.ts";
+import { collectionPath } from "../lib/paths.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -24,7 +27,8 @@ function load(id: string): Listing {
 }
 const left = load(pair.left);
 const right = load(pair.right);
-const title = zh ? pair.title_zh : pair.title_en;
+const title = compareTitle(displayName(left, locale), displayName(right, locale), locale);
+const heading = zh ? pair.title_zh : pair.title_en;
 const verdict = zh ? pair.verdict_zh : pair.verdict_en;
 const path = `/compare/${pair.slug}/`;
 
@@ -56,24 +60,44 @@ const rows = [
   },
 ];
 const altPage = ALTERNATIVE_PAGES.find((item) => item.server === pair.left || item.server === pair.right);
+const taskLinks = siteCollections().filter((collection) =>
+  collection.members.some((member) => member.id === pair.left || member.id === pair.right),
+);
+const compareFaqs = [
+  {
+    q: zh ? "传输有什么不同？" : "How do the transports differ?",
+    a: `${displayName(left, "en")}: ${left.transport}. ${displayName(right, "en")}: ${right.transport}.`,
+  },
+  {
+    q: zh ? "密钥怎么写的？" : "What secrets does each listing name?",
+    a: `${displayName(left, "en")}: ${auth(left)}. ${displayName(right, "en")}: ${auth(right)}.`,
+  },
+  {
+    q: zh ? "功能实测了吗？" : "Was a tool call tested for either server?",
+    a: zh ? "没有。核对记录只包含安装或连接，不包含工具调用。" : "No. The verification record covers install or connection, not a tool call.",
+  },
+];
 ---
 
 <Base
   locale={locale}
-  title={`${title} — JustMCP`}
-  description={verdict}
+  title={title}
+  description={metaDescription(verdict)}
   canonical={canonicalFor(locale, path)}
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
   indexable={true}
-  jsonLd={compactJsonLd([])}
+  jsonLd={compactJsonLd([
+    itemListJsonLd(heading, [left, right].map((server) => ({ name: displayName(server, locale), url: absolute(serverPath(locale, server)) }))),
+    faqJsonLd(compareFaqs),
+  ])}
   crumbs={[
     { name: "JustMCP", href: zh ? "/zh/" : "/" },
     { name: zh ? "对比" : "Compare", href: withLocale(locale, "/compare/") },
     { name: title, href: comparePath(locale, pair.slug) },
   ]}
 >
-  <h1>{title}</h1>
+  <h1>{heading}</h1>
   <p class="lede">{verdict}</p>
   <div class="table-wrap">
     <table>
@@ -115,4 +139,20 @@ const altPage = ALTERNATIVE_PAGES.find((item) => item.server === pair.left || it
     {altPage && " · "}
     <a href={withLocale(locale, "/compare/")}>{zh ? "全部对比" : "All comparisons"}</a>
   </p>
+  <h2>{zh ? "问题" : "Questions"}</h2>
+  {compareFaqs.map((item) => (
+    <div>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </div>
+  ))}
+  <h2>{zh ? "相关" : "Related"}</h2>
+  <ul class="list">
+    <li><a href={serverPath(locale, left)}>{displayName(left, locale)}</a></li>
+    <li><a href={serverPath(locale, right)}>{displayName(right, locale)}</a></li>
+    {taskLinks.map((collection) => (
+      <li><a href={collectionPath(locale, collection.slug)}>{zh ? collection.title_zh : collection.title_en}</a></li>
+    ))}
+    <li><a href={withLocale(locale, "/tools/mcp-config-generator/")}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a></li>
+  </ul>
 </Base>

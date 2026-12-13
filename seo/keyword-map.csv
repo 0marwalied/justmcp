@@ -1,0 +1,26 @@
+url,intent,evidence
+/tools/mcp-config-generator/,mcp config generator,listing install fields for nine clients
+/for/claude-code/web-search/,claude code web search,web-search collection members
+/for/cursor/web-search/,cursor web search,web-search collection members
+/for/codex/web-search/,codex web search,web-search collection members
+/for/claude-code/scraping/,claude code scraping,scraping collection members
+/for/cursor/scraping/,cursor scraping,scraping collection members
+/for/codex/scraping/,codex scraping,scraping collection members
+/for/claude-code/seo/,claude code seo,seo collection members
+/for/cursor/seo/,cursor seo,seo collection members
+/for/codex/seo/,codex seo,seo collection members
+/for/claude-code/databases/,claude code database,databases collection members
+/for/cursor/databases/,cursor database,databases collection members
+/for/codex/databases/,codex database,databases collection members
+/for/claude-code/keyword-research/,claude code keyword research,keyword-research collection members
+/for/cursor/keyword-research/,cursor keyword research,keyword-research collection members
+/for/codex/keyword-research/,codex keyword research,keyword-research collection members
+/for/claude-code/company-research/,claude code company research,company-research collection members
+/for/cursor/company-research/,cursor company research,company-research collection members
+/for/codex/company-research/,codex company research,company-research collection members
+/for/claude-code/academic-research/,claude code academic research,academic-research collection members
+/for/cursor/academic-research/,cursor academic research,academic-research collection members
+/for/codex/academic-research/,codex academic research,academic-research collection members
+/for/claude-code/documentation/,claude code documentation,context7 fetch and aws documentation listings
+/for/cursor/documentation/,cursor documentation,context7 fetch and aws documentation listings
+/for/codex/documentation/,codex documentation,context7 fetch and aws documentation listings

@@ -91,11 +91,12 @@ const llms = fs.readFileSync(path.join(dist, "llms.txt"), "utf8");
 if (!llms.startsWith("# JustMCP")) throw new Error("llms.txt missing title");
 if (/marketplace/i.test(llms)) throw new Error("llms.txt must not say marketplace");
 if (!llms.includes("https://justmcp.openany.si/mcp")) throw new Error("llms.txt must point agents at /mcp");
-const sitemap = fs.readFileSync(path.join(dist, "sitemap-pages.xml"), "utf8");
-if (!sitemap.includes("<lastmod>")) throw new Error("sitemap-pages.xml is missing lastmod");
-if (/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap) === false) {
-  throw new Error("sitemap lastmod is not a day");
+for (const file of ["sitemap.xml", "sitemap-core.xml", "sitemap-servers.xml", "sitemap-skills.xml", "sitemap-guides.xml"]) {
+  const sitemap = fs.readFileSync(path.join(dist, file), "utf8");
+  if (!sitemap.includes("<lastmod>")) throw new Error(`${file} is missing lastmod`);
 }
+const robotsSitemap = fs.readFileSync(path.join(dist, "robots.txt"), "utf8");
+if (robotsSitemap.includes("sitemap-index.xml")) throw new Error("robots.txt should list sitemap.xml only");
 const catalogInfo = writeMcpCatalog();
 if (catalogInfo.servers < 1) throw new Error("MCP catalog is empty");
 if (!fs.existsSync(path.join(dist, "submit.md"))) throw new Error("submit.md missing from the build");

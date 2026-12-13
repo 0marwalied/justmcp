@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import { forPages, FOR_CLIENTS } from "../../content/for-pages.ts";
+import { withLocale } from "../../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../../lib/seo.ts";
+
+const pages = forPages();
+---
+<Base
+  locale="en"
+  title="MCP servers by client and task | JustMCP"
+  description="Setup notes for a client next to the listings that match a task."
+  canonical={canonicalFor("en", "/for/")}
+  alternates={alternatesFor("/for/", true)}
+  alternateHref={switchHref("en", "/for/", true)}
+  indexable={pages.length >= 3}
+  crumbs={[{ name: "JustMCP", href: "/" }, { name: "Client and task", href: "/for/" }]}
+>
+  <h1>MCP servers by client and task</h1>
+  <p class="lede">Each page pairs one client's config path with listings whose task matches.</p>
+  {FOR_CLIENTS.map((client) => (
+    <section>
+      <h2>{client.label_en}</h2>
+      <ul class="list">
+        {pages.filter((page) => page.client === client.slug).map((page) => (
+          <li><a href={withLocale("en", `/for/${page.client}/${page.task}/`)}>{page.title_en}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

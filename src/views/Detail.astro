@@ -8,8 +8,11 @@ import Views from "../components/Views.astro";
 import { categoryBySlug, displayName, relatedListings, type Listing } from "../lib/load.ts";
 import { primaryInstallCommand } from "../lib/install.ts";
 import { alternativesFor, comparesFor } from "../content/matchups.ts";
-import { alternativePath, categoryPath, comparePath, guidePath, serverPath, withLocale } from "../lib/paths.ts";
-import { compactJsonLd, faqJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
+import { alternativePath, categoryPath, collectionPath, comparePath, guidePath, serverPath, skillPath, withLocale } from "../lib/paths.ts";
+import { compactJsonLd, faqJsonLd, howToJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
+import { metaDescription, serverAnswer, serverTitle } from "../lib/titles.ts";
+import { siteCollections } from "../content/collections.ts";
+import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { relativeTime } from "../lib/views.ts";
 import { badgeEligible, badgePath, embedMarkdown, verificationFor, verificationLines } from "../lib/verification.ts";
@@ -36,23 +39,51 @@ const crumbs = [
   { name: categoryName, href: categoryPath(locale, server.categories[0]) },
   { name, href: serverPath(locale, server) },
 ];
-const title = `${name} — JustMCP`;
+const title = serverTitle(name, locale);
+const answer = serverAnswer({ name, summary, transport: server.transport, secrets: (server.install.env ?? []).filter((item) => item.secret).map((item) => item.name), locale });
 const pageUrl = absolute(serverPath(locale, server));
+const listingFaqs = [
+  {
+    q: zh ? "怎么安装？" : "How is it installed?",
+    a: primaryInstallCommand(server),
+  },
+  {
+    q: zh ? "需要密钥吗？" : "Does the listing name a secret?",
+    a: (server.install.env ?? []).some((item) => item.secret)
+      ? (server.install.env ?? []).filter((item) => item.secret).map((item) => item.name).join(", ")
+      : zh
+        ? "条目没有列出密钥。"
+        : "The listing does not name a secret.",
+  },
+  {
+    q: zh ? "用什么传输？" : "What transport does the listing use?",
+    a: server.transport,
+  },
+  {
+    q: zh ? "功能实测了吗？" : "Was a tool call tested?",
+    a: zh ? "没有。安装核对和连接握手不等于调用工具。" : "No. An install check or a connection handshake is not a tool call.",
+  },
+];
 const jsonLd = compactJsonLd([
   softwareAppJsonLd({
     name,
     description: summary,
     url: pageUrl,
     author: server.owner,
+    codeRepository: server.repo,
+    license: server.license,
+    dateModified: (server.last_updated || server.registry_updated || server.added || "").slice(0, 10) || undefined,
   }),
-  faqJsonLd(
-    (server.faq ?? [])
-      .filter((item) => item?.q && item?.a)
-      .map((item) => ({
-        q: zh && item.q_zh ? item.q_zh : item.q,
-        a: zh && item.a_zh ? item.a_zh : item.a,
-      })),
-  ),
+  faqJsonLd(listingFaqs),
+  howToJsonLd({
+    name: zh ? `安装 ${name}` : `Install ${name}`,
+    description: answer,
+    steps: [
+      { name: zh ? "打开客户端配置" : "Open the client config", text: zh ? "按 /use-with/ 里的路径打开配置文件。" : "Open the config file named on the matching /use-with/ page." },
+      { name: zh ? "写入安装片段" : "Paste the install snippet", text: primaryInstallCommand(server) },
+      { name: zh ? "填写密钥占位符" : "Fill secret placeholders locally", text: zh ? "只在本机填写密钥，不要提交。" : "Replace placeholders on your machine. Do not commit secrets." },
+    ],
+  }),
 ]);
 const listingId = `${server.owner}/${server.slug}`;
 const updatedRaw = server.registry_updated || server.last_updated || server.added || "";
@@ -87,12 +118,14 @@ const authLabel = secretNames.length ? secretNames.join(", ") : zh ? "未列出�
 const priceLabel = server.license ? server.license : zh ? "条目未写价格" : "Price not stated on this listing";
 const compareLinks = comparesFor(listingId);
 const alternativeLinks = alternativesFor(listingId);
+const taskLinks = siteCollections().filter((collection) => collection.members.some((member) => member.id === listingId));
+const sameCategory = related.filter((item) => item.owner !== server.owner || item.slug !== server.slug).slice(0, 4);
 ---
 
 <Base
   locale={locale}
   title={title}
-  description={summary}
+  description={metaDescription(answer)}
   canonical={canonicalFor(locale, path)}
   alternates={alternatesFor(path, server.hasZh)}
   alternateHref={switchHref(locale, path, server.hasZh)}
@@ -111,7 +144,7 @@ const alternativeLinks = alternativesFor(listingId);
     />
     <h1>{name}</h1>
   </div>
-  <p class="lede">{summary}</p>
+  <p class="lede">{answer}</p>
   <div class="tags">
     {openAny && <span class="tag">{zh ? "OpenAny 出品" : "By OpenAny"}</span>}
     {server.source === "community" && <span class="tag plain">{zh ? "社区收录" : "Community listing"}</span>}
@@ -169,10 +202,9 @@ const alternativeLinks = alternativesFor(listingId);
   </div>
   {verification && (
     <p class="muted">
-      {verification.install_evidence}
-      {" "}
-      {verification.connection_evidence}
-      {verification.tools_evidence && !verification.tools_evidence.startsWith("Skipped:") ? ` ${verification.tools_evidence}` : ""}
+      {[verification.install_evidence, verification.connection_evidence, verification.tools_evidence]
+        .filter((line) => line && !line.startsWith("Skipped:"))
+        .join(" ")}
     </p>
   )}
   {showBadge && verification && (
@@ -198,7 +230,28 @@ const alternativeLinks = alternativesFor(listingId);
     </p>
   )}
 
-  <p class="install-label">{zh ? "安装" : "Install"}</p>
+  <h2>{zh ? "相关" : "Related"}</h2>
+  <ul class="list">
+    {sameCategory.map((item) => (
+      <li><a href={serverPath(locale, item)}>{displayName(item, locale)}</a></li>
+    ))}
+    {taskLinks.map((collection) => (
+      <li><a href={collectionPath(locale, collection.slug)}>{zh ? collection.title_zh : collection.title_en}</a></li>
+    ))}
+    {compareLinks.map((pair) => (
+      <li><a href={comparePath(locale, pair.slug)}>{zh ? pair.title_zh : pair.title_en}</a></li>
+    ))}
+    {alternativeLinks.map((item) => (
+      <li><a href={alternativePath(locale, item.slug)}>{zh ? item.title_zh : item.title_en}</a></li>
+    ))}
+    {GUIDES.map((guide) => (
+      <li><a href={guidePath(locale, guide.slug)}>{zh ? guide.title_zh : guide.title_en}</a></li>
+    ))}
+    <li><a href={skillPath(locale)}>{zh ? "Skills" : "Skills"}</a></li>
+    <li><a href={withLocale(locale, `/tools/mcp-config-generator/?server=${server.owner}/${server.slug}`)}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a></li>
+  </ul>
+
+  <p class="install-label" id="install">{zh ? "安装" : "Install"}</p>
   <div class="install-line">
     <code id={commandId}>{command}</code>
     <CopyButton target={commandId} zh={zh} />

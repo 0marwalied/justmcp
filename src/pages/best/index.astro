@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteCollections } from "../../content/collections.ts";
+import { collectionPath } from "../../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../../lib/seo.ts";
+
+const pages = siteCollections().filter((item) => item.members.length >= 3);
+---
+<Base
+  locale="en"
+  title="MCP servers by task | JustMCP"
+  description="Task pages group listings whose text matches that task."
+  canonical={canonicalFor("en", "/best/")}
+  alternates={alternatesFor("/best/", true)}
+  alternateHref={switchHref("en", "/best/", true)}
+  indexable={pages.length >= 3}
+  crumbs={[{ name: "JustMCP", href: "/" }, { name: "Task pages", href: "/best/" }]}
+>
+  <h1>MCP servers by task</h1>
+  <ul class="list">
+    {pages.map((page) => (
+      <li><a href={collectionPath("en", page.slug)}>{page.title_en}</a></li>
+    ))}
+  </ul>
+</Base>
