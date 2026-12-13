@@ -107,8 +107,8 @@ const entries: DirectoryEntry[] = allListings()
   });
 
 const chips = taskChipIds(entries.map((entry) => entry.tasks));
-const newestFirst = variant === "all";
-const directoryQuery = { view: newestFirst ? "all" : "", task: "", q: "" };
+const isAllPage = variant === "all";
+const directoryQuery = { view: "all", task: "", q: "" };
 const matchedEntries = applyDirectory(entries, directoryQuery);
 const firstPage = matchedEntries.slice(0, PAGE_SIZE);
 const hasMore = matchedEntries.length > firstPage.length;
@@ -118,7 +118,7 @@ const jsonLd = compactJsonLd([
   organizationJsonLd(),
   itemListJsonLd(
     zh ? "JustMCP 服务器" : "JustMCP servers",
-    (newestFirst ? firstPageSource(entries) : entries)
+    matchedEntries
       .filter((entry) => {
         const server = allListings().find((item) => item.owner === entry.owner && item.slug === entry.slug);
         return server?.indexable && server.status !== "deprecated";
@@ -129,10 +129,6 @@ const jsonLd = compactJsonLd([
       })),
   ),
 ]);
-
-function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
-  return applyDirectory(items, { view: "all", task: "", q: "" });
-}
 ---
 
 <Base
@@ -149,7 +145,7 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
   <section class="hero hero-home">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{zh ? "中立目录" : "A neutral directory"}</p>
     <h1>
-      {newestFirst ? (
+      {isAllPage ? (
         zh ? "全部 MCP" : "All MCP"
       ) : zh ? (
         <>按<span class="accent">任务</span>找 MCP</>
@@ -165,7 +161,7 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
     <div class="task-row" role="toolbar" aria-label={zh ? "按任务筛选" : "Filter by task"}>
       <a class="task-chip" href={allHref} aria-pressed="true">{zh ? "全部 MCP" : "All MCP"}</a>
       {chips.map((task, index) =>
-        newestFirst ? (
+        isAllPage ? (
           <a class="task-chip" data-task={task} href={`${home}?task=${encodeURIComponent(task)}`} hidden={index >= 8}>{taskLabel(task, zh)}</a>
         ) : (
           <button type="button" class="task-chip" data-task={task} aria-pressed="false" hidden={index >= 8}>{taskLabel(task, zh)}</button>
@@ -177,7 +173,7 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
 
   <section class="directory" id="directory" aria-label={zh ? "目录" : "Directory"}>
     <h2 class="visually-hidden" id="server-heading">{zh ? "MCP 服务器" : "MCP servers"}</h2>
-      <div id="server-grid" class="grid dir-cards" data-dates={newestFirst ? "1" : undefined} aria-labelledby="server-heading">
+      <div id="server-grid" class="grid dir-cards" data-dates="1" aria-labelledby="server-heading">
         {firstPage.map((entry) => (
           <McpCard
             id={entry.id}
@@ -190,8 +186,8 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
             installLabel={installLabel}
             logo={entry.logo}
             logoWebp={entry.logoWebp}
-            added={newestFirst ? entry.listed : ""}
-            when={newestFirst && entry.listed ? relativeTime(entry.listed, Date.now(), zh) : ""}
+            added={entry.added}
+            when={entry.added ? relativeTime(entry.added, Date.now(), zh) : ""}
           />
         ))}
       </div>
@@ -258,7 +254,8 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
     const installLabel = document.documentElement.lang.toLowerCase().startsWith("zh") ? "接入" : "Install";
     const emptyText = empty?.textContent || "";
     const showDates = grid?.dataset.dates === "1";
-    const state = { view: showDates ? "all" : "", task: "", q: "", shown: PAGE_SIZE };
+    const onAllPage = /\/all\/?$/.test(location.pathname);
+    const state = { view: "all", task: "", q: "", shown: PAGE_SIZE };
     const scrollKey = `justmcp-dir:${location.pathname}${location.search}`;
     const navEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const fromHistory = navEntry?.type === "back_forward";
@@ -322,11 +319,11 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
       const install = document.createElement("a");
       install.href = `${item.href}#install`;
       install.textContent = installLabel;
-      if (showDates && item.listed) {
+      if (showDates && item.added) {
         const time = document.createElement("time");
-        time.dataset.added = item.listed;
-        time.dateTime = item.listed;
-        time.textContent = relativeTime(item.listed, Date.now(), zhUi);
+        time.dataset.added = item.added;
+        time.dateTime = item.added;
+        time.textContent = relativeTime(item.added, Date.now(), zhUi);
         meta.append(views, time, details, install);
       } else {
         meta.append(views, details, install);
@@ -341,7 +338,7 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
           chip.setAttribute("aria-pressed", chip.dataset.task === state.task ? "true" : "false");
         }
         const allChip = chips.querySelector<HTMLAnchorElement>("a.task-chip:not([data-task])");
-        if (allChip && !showDates) allChip.setAttribute("aria-pressed", state.task ? "false" : "true");
+        if (allChip && !onAllPage) allChip.setAttribute("aria-pressed", state.task ? "false" : "true");
       }
       if (more) more.hidden = state.shown >= matches.length;
       if (loadingEl && state.shown >= matches.length) loadingEl.hidden = true;
@@ -419,18 +416,16 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
     }
 
     const params = new URLSearchParams(location.search);
-    if (!showDates && (params.get("view") || "") === "recent") {
-      const prefix = document.documentElement.lang.toLowerCase().startsWith("zh") ? "/zh" : "";
-      location.replace(`${prefix}/all/`);
-    }
-    if (!showDates) {
-      state.view = params.get("view") === "all" ? "all" : "";
-      state.task = params.get("task") || "";
-      state.q = params.get("q") || "";
-      if (state.view === "all" && !state.task && !state.q) {
+    if (!onAllPage) {
+      const urlView = params.get("view") || "";
+      const bareAll = urlView === "all" && !params.get("task") && !params.get("q");
+      if (urlView === "recent" || bareAll) {
         const prefix = document.documentElement.lang.toLowerCase().startsWith("zh") ? "/zh" : "";
         location.replace(`${prefix}/all/`);
       }
+      state.view = "all";
+      state.task = params.get("task") || "";
+      state.q = params.get("q") || "";
     }
     if (input && state.q) input.value = state.q;
 
