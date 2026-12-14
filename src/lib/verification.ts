@@ -28,8 +28,15 @@ export function badgePath(owner: string, slug: string): string {
   return `/badges/${owner}/${slug}.svg`;
 }
 
+export function badgePhrase(record: VerificationRecord | undefined): string {
+  if (record?.install_verified && record.connection_verified) return "Listed on JustMCP · install and connection checked";
+  if (record?.connection_verified && !record.install_verified) return "Listed on JustMCP · connection checked";
+  return "Listed on JustMCP · install checked";
+}
+
 export function embedMarkdown(owner: string, slug: string): string {
-  return `[![Verified on JustMCP](https://justmcp.openany.si/badges/${owner}/${slug}.svg)](https://justmcp.openany.si/servers/${owner}/${slug}/#verification)`;
+  const phrase = badgePhrase(verificationFor(`${owner}/${slug}`));
+  return `[![${phrase}](https://justmcp.openany.si/badges/${owner}/${slug}.svg)](https://justmcp.openany.si/servers/${owner}/${slug}/#verification)`;
 }
 
 export interface VerificationLine {

@@ -223,6 +223,15 @@ const jsonLd = compactJsonLd([
 
   <section class="section">
     <h2>{zh ? "从这里继续" : "Continue from here"}</h2>
+    <p>
+      {zh ? "如果要在已收录的服务器里做选择，先看" : "If you are choosing among listed servers, open "}
+      <a href={withLocale(locale, "/alternatives/")}>{zh ? "其他选择" : "the alternatives index"}</a>
+      {" · "}
+      <a href={withLocale(locale, "/alternatives/firecrawl/")}>{zh ? "Firecrawl 的其他选择" : "Firecrawl alternatives"}</a>
+      {" · "}
+      <a href={withLocale(locale, "/use-with/claude-code/")}>{zh ? "Claude Code 的配置" : "the Claude Code setup guide"}</a>
+      {zh ? "。" : "."}
+    </p>
     <ul class="list">
       <li><a href={withLocale(locale, "/best/")}>{zh ? "任务页" : "Task pages"}</a></li>
       <li><a href={withLocale(locale, "/compare/")}>{zh ? "对比" : "Compare"}</a></li>

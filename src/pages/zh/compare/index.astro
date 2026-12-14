@@ -27,5 +27,7 @@ const description = "把目录里的两台 MCP 服务器并排看。事实来自
       <li><a href={comparePath(locale, pair.slug)}>{pair.title_zh}</a> — {pair.verdict_zh}</li>
     ))}
   </ul>
-  <p><a href={withLocale(locale, "/alternatives/")}>其他选择</a></p>
+  <p>
+    同一目录里还有<a href={withLocale(locale, "/alternatives/")}>其他选择</a>、<a href={withLocale(locale, "/alternatives/firecrawl/")}>Firecrawl 的其他选择</a>，以及<a href={withLocale(locale, "/use-with/claude-code/")}>Claude Code 的配置</a>。
+  </p>
 </Base>

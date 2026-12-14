@@ -8,7 +8,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/mcp", "/mcp/"],
+    "run_worker_first": ["/api/*", "/mcp", "/mcp/", "/sitemap-pages.xml"],
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
   },

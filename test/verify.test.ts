@@ -54,8 +54,9 @@ test("badges exist only after install or connection verification", () => {
   assert.equal(badgeEligible(failed), false);
   assert.equal(badgeEligible(installed), true);
   const svg = badgeSvg(installed);
-  assert.match(svg, /Verified on JustMCP/);
-  assert.match(svg, /Install verified/);
+  assert.match(svg, /Listed on JustMCP/);
+  assert.match(svg, /install checked/);
+  assert.doesNotMatch(svg, /Verified on JustMCP/);
   assert.doesNotMatch(svg, /marketplace|市场|Function tested|function_tested/i);
   const summary = verificationSummary(installed);
   assert.equal(summary.checked, true);

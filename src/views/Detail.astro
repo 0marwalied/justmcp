@@ -15,7 +15,7 @@ import { siteCollections } from "../content/collections.ts";
 import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { relativeTime } from "../lib/views.ts";
-import { badgeEligible, badgePath, embedMarkdown, verificationFor, verificationLines } from "../lib/verification.ts";
+import { badgeEligible, badgePath, badgePhrase, embedMarkdown, verificationFor, verificationLines } from "../lib/verification.ts";
 import { site, type Locale } from "../site.config.ts";
 
 interface Props {
@@ -209,7 +209,7 @@ const sameCategory = related.filter((item) => item.owner !== server.owner || ite
   )}
   {showBadge && verification && (
     <div>
-      <p><img src={badgePath(server.owner, server.slug)} alt="Verified on JustMCP" height="36" /></p>
+      <p><img src={badgePath(server.owner, server.slug)} alt={badgePhrase(verification)} height="36" /></p>
       <p class="install-label">{zh ? "嵌入这段 Markdown" : "Embed"}</p>
       <div class="install-line">
         <code id={embedId}>{embed}</code>

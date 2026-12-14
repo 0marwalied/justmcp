@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import CodeBlock from "../components/CodeBlock.astro";
 import { GUIDES, type GuideDef } from "../content/guides.ts";
 import { collectionPath, guidePath, withLocale } from "../lib/paths.ts";
-import { compactJsonLd, faqJsonLd } from "../lib/jsonld.ts";
+import { compactJsonLd, faqJsonLd, howToJsonLd } from "../lib/jsonld.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { clientTitle } from "../lib/titles.ts";
 import { forPages } from "../content/for-pages.ts";
@@ -22,7 +22,36 @@ const relatedTasks = forPages().filter((page) => page.client === guide.slug);
 const lede = zh ? guide.lede_zh : guide.lede_en;
 const steps = zh ? guide.steps_zh : guide.steps_en;
 const faqs = zh ? guide.faq_zh : guide.faq_en;
-const jsonLd = compactJsonLd([faqJsonLd(faqs)]);
+const codexFaqs = zh
+  ? [
+      { q: "怎么把 MCP 服务器加到 Codex？", a: "运行 codex mcp add justmcp --url https://justmcp.openany.si/mcp。官方文档把 --url 用于 Streamable HTTP 服务器。" },
+      { q: "config.toml 在哪里？", a: "默认是 ~/.codex/config.toml。受信任的项目也可以用项目里的 .codex/config.toml。" },
+      { q: "怎么确认它连上了？", a: "运行 codex mcp list。在 codex TUI 里用 /mcp 看已启用的服务器。" },
+    ]
+  : [
+      { q: "How do I add an MCP server to Codex?", a: "Run codex mcp add justmcp --url https://justmcp.openany.si/mcp. The official docs use --url for a Streamable HTTP server." },
+      { q: "Where does config.toml live?", a: "The default file is ~/.codex/config.toml. A trusted project can also use .codex/config.toml." },
+      { q: "How do I verify it works?", a: "Run codex mcp list. In the codex TUI, /mcp shows the servers that are enabled." },
+    ];
+const jsonLd = compactJsonLd([
+  faqJsonLd(guide.slug === "codex" ? codexFaqs : faqs),
+  guide.slug === "codex"
+    ? howToJsonLd({
+        name: zh ? "把 JustMCP 加到 Codex" : "Add JustMCP to Codex",
+        description: zh
+          ? "用官方 CLI 或 config.toml 写入 JustMCP 的远程地址。"
+          : "Add the JustMCP remote URL with the official CLI or config.toml.",
+        steps: [
+          { name: zh ? "添加远程地址" : "Add the remote URL", text: "codex mcp add justmcp --url https://justmcp.openany.si/mcp" },
+          { name: zh ? "或写入 config.toml" : "Or edit config.toml", text: "[mcp_servers.justmcp]\\nurl = \"https://justmcp.openany.si/mcp\"" },
+          { name: zh ? "核对列表" : "Check the list", text: "codex mcp list" },
+        ],
+      })
+    : null,
+]);
+const codexCli = "codex mcp add justmcp --url https://justmcp.openany.si/mcp";
+const codexToml = `[mcp_servers.justmcp]
+url = "https://justmcp.openany.si/mcp"`;
 ---
 
 <Base
@@ -40,17 +69,62 @@ const jsonLd = compactJsonLd([faqJsonLd(faqs)]);
   ]}
 >
   <h1>{heading}</h1>
-  <p class="lede">{lede}</p>
-  <ol class="list">
-    {steps.map((step) => <li>{step}</li>)}
-  </ol>
-  <h2>{zh ? "配置片段" : "Config"}</h2>
-  <CodeBlock id={`guide-${guide.slug}-config`} code={guide.config} zh={zh} />
-  {guide.cli && <CodeBlock id={`guide-${guide.slug}-cli`} code={guide.cli} zh={zh} />}
-  <h2>{zh ? "验证" : "Check"}</h2>
-  <p>{zh ? guide.verify_zh : guide.verify_en}</p>
+  {guide.slug === "codex" ? (
+    <>
+      <p class="lede">
+        {zh
+          ? "把 JustMCP 的远程目录加进 Codex：第一条命令来自 OpenAI 的 MCP 文档（--url 表示 Streamable HTTP）。同一份文档把配置写在 ~/.codex/config.toml 的 [mcp_servers.<name>] 表里。"
+          : "Add JustMCP's remote directory to Codex with the command below. OpenAI's MCP docs use --url for a Streamable HTTP server, and they store that server in ~/.codex/config.toml under [mcp_servers.<name>]."}
+      </p>
+      <CodeBlock id="codex-cli" code={codexCli} zh={zh} />
+      <CodeBlock id="codex-toml" code={codexToml} zh={zh} />
+      <p>
+        {zh ? "来源：" : "Source: "}
+        <a href="https://learn.chatgpt.com/docs/extend/mcp">learn.chatgpt.com/docs/extend/mcp</a>
+      </p>
+      <h2>{zh ? "怎么把 MCP 服务器加到 Codex？" : "How do I add an MCP server to Codex?"}</h2>
+      <p>
+        {zh
+          ? "远程地址用 --url。本地 stdio 服务器仍用官方示例的形式：codex mcp add <名字> -- <命令>。JustMCP 目录端点是 HTTPS，所以用 --url，不要把这个地址塞进 stdio 的 -- 后面。"
+          : "A remote address uses --url. A local stdio server still uses the form in the official example: codex mcp add <name> -- <command>. The JustMCP directory endpoint is HTTPS, so use --url. Do not place that URL after -- as a stdio command."}
+      </p>
+      <h2>{zh ? "config.toml 在哪里？" : "Where does config.toml live?"}</h2>
+      <p>
+        {zh
+          ? "默认文件是 ~/.codex/config.toml。受信任的项目也可以用 .codex/config.toml。ChatGPT 桌面应用、Codex CLI 和 IDE 扩展共用这份配置。表名必须是 mcp_servers。"
+          : "The default file is ~/.codex/config.toml. A trusted project can also use .codex/config.toml. The ChatGPT desktop app, the Codex CLI, and the IDE extension share that file. The table name is mcp_servers."}
+      </p>
+      <h2>{zh ? "怎么确认它连上了？" : "How do I verify it works?"}</h2>
+      <p>
+        {zh
+          ? "运行 codex mcp list，看 justmcp 是否在列表里。在 codex TUI 里输入 /mcp，文档说这里显示已启用的服务器，以及哪些需要 OAuth。JustMCP 目录端点没有在条目里写密钥；官方文档写明，没有解析到凭证时 Codex 仍可以连接。"
+          : "Run codex mcp list and look for justmcp. In the codex TUI, /mcp lists enabled servers and which ones require OAuth, according to the same docs. The JustMCP directory listing does not name a secret. The docs say Codex can connect when no credential source resolves."}
+      </p>
+      <h2>{zh ? "服务器没出现怎么办？" : "What if the server does not show up?"}</h2>
+      <ul class="list">
+        <li>{zh ? "先跑 codex mcp --help，确认这台机器上的 CLI 认 --url。" : "Run codex mcp --help and confirm this CLI accepts --url."}</li>
+        <li>{zh ? "文档里的启动超时 startup_timeout_sec 默认是 10 秒。远程服务器可以在同一张表里加大这个值。" : "The docs set startup_timeout_sec to 10 seconds unless you change it. A remote server can raise that value in the same table."}</li>
+        <li>{zh ? "如果服务器要求 OAuth，文档让你再跑 codex mcp login <名字>。JustMCP 目录端点不走这一步。" : "If a server requires OAuth, the docs say to run codex mcp login <name>. The JustMCP directory endpoint does not use that step."}</li>
+        <li>{zh ? "项目文件 .codex/config.toml 只在受信任的项目里生效。" : "A project file .codex/config.toml applies only in a trusted project."}</li>
+      </ul>
+    </>
+  ) : (
+    <p class="lede">{lede}</p>
+  )}
+  {guide.slug !== "codex" && (
+    <>
+      <ol class="list">
+        {steps.map((step) => <li>{step}</li>)}
+      </ol>
+      <h2>{zh ? "配置片段" : "Config"}</h2>
+      <CodeBlock id={`guide-${guide.slug}-config`} code={guide.config} zh={zh} />
+      {guide.cli && <CodeBlock id={`guide-${guide.slug}-cli`} code={guide.cli} zh={zh} />}
+      <h2>{zh ? "验证" : "Check"}</h2>
+      <p>{zh ? guide.verify_zh : guide.verify_en}</p>
+    </>
+  )}
   <h2>{zh ? "常见问题" : "Questions"}</h2>
-  {faqs.map((item) => (
+  {(guide.slug === "codex" ? codexFaqs : faqs).map((item) => (
     <div>
       <h3>{item.q}</h3>
       <p>{item.a}</p>
@@ -61,6 +135,12 @@ const jsonLd = compactJsonLd([faqJsonLd(faqs)]);
     <a href={collectionPath(locale, "seo")}>{zh ? "看 SEO 任务" : "Browse SEO by task"}</a>
     {" · "}
     <a href={withLocale(locale, "/tools/mcp-config-generator/")}>{zh ? "配置生成器" : "Config generator"}</a>
+    {" · "}
+    <a href={withLocale(locale, "/alternatives/")}>{zh ? "其他选择" : "Alternatives"}</a>
+    {" · "}
+    <a href={withLocale(locale, "/alternatives/firecrawl/")}>{zh ? "Firecrawl 的其他选择" : "Firecrawl alternatives"}</a>
+    {" · "}
+    <a href={withLocale(locale, "/use-with/claude-code/")}>{zh ? "Claude Code 的配置" : "Claude Code setup"}</a>
   </p>
   {relatedTasks.length > 0 && (
     <ul class="list">

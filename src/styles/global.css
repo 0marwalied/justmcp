@@ -307,8 +307,27 @@ pre {
   font-size: 13px;
   line-height: 1.5;
 }
-.code-block { position: relative; }
-.code-block pre { margin: 0; padding: 16px 112px 16px 16px; }
+.code-block {
+  display: flex;
+  flex-direction: column;
+  background: #121519;
+  border-radius: var(--radius);
+}
+.code-block + .code-block { margin-top: 12px; }
+.code-block pre {
+  order: 2;
+  margin: 0;
+  padding: 0 16px 16px;
+  background: transparent;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.code-block .copy-code {
+  order: 1;
+  position: static;
+  align-self: flex-end;
+  margin: 8px 8px 4px;
+}
 .copy-code {
   position: absolute;
   top: 10px;
@@ -407,6 +426,23 @@ table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14p
 th, td { border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; padding: 10px 8px; }
 th { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 600; white-space: nowrap; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+@media (max-width: 720px) {
+  .facts-table, .facts-table tbody, .facts-table tr, .facts-table th, .facts-table td { display: block; width: auto; }
+  .facts-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .facts-table tr { border-bottom: 1px solid var(--line); padding: 8px 0 4px; }
+  .facts-table th, .facts-table td { border-bottom: 0; }
+  .facts-table td::before {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .facts-table td:first-of-type::before { content: "Firecrawl"; }
+  .facts-table td:last-of-type::before { content: "Tavily"; }
+}
 
 .site-footer {
   border-top: 1px solid var(--line);
