@@ -169,6 +169,12 @@ const jsonLd = compactJsonLd([
 
   <section class="directory" id="directory" aria-label={zh ? "目录" : "Directory"}>
     <h2 class="visually-hidden" id="server-heading">{zh ? "MCP 服务器" : "MCP servers"}</h2>
+      <p id="dir-note" class="dir-note" hidden></p>
+      <p id="dir-empty" class="dir-empty" hidden>{zh ? "没有符合的服务器。" : "No servers match."}</p>
+      <div id="dir-retry" class="dir-retry" hidden>
+        <div id="dir-chips" class="task-row"></div>
+        <p><a href="#categories">{zh ? "浏览分类" : "Browse categories"}</a></p>
+      </div>
       <div id="server-grid" class="grid dir-cards" data-dates="1" aria-labelledby="server-heading">
         {firstPage.map((entry) => (
           <McpCard
@@ -187,7 +193,6 @@ const jsonLd = compactJsonLd([
           />
         ))}
       </div>
-      <p id="dir-empty" class="dir-empty" hidden>{zh ? "没有符合的服务器。" : "No servers match."}</p>
       <div id="dir-sentinel" class="dir-sentinel" aria-hidden="true"></div>
       <p id="dir-loading" class="dir-loading" hidden>{zh ? "正在加载" : "Loading"}</p>
       <button type="button" id="dir-more" class="button secondary" hidden={!hasMore}>{zh ? "加载更多" : "Load more"}</button>
@@ -255,12 +260,16 @@ const jsonLd = compactJsonLd([
 
   <script id="home-directory" type="application/json" data-pagefind-ignore set:html={payload} />
   <script>
-    import { applyDirectory, PAGE_SIZE, type DirectoryEntry } from "../lib/directory.ts";
+    import { directorySearch, PAGE_SIZE, type DirectoryEntry, type DirectorySearch } from "../lib/directory.ts";
+    import { retryQueries, searchNotice } from "../lib/search-text.ts";
     import { relativeTime } from "../lib/views.ts";
 
     const directory = JSON.parse(document.querySelector("#home-directory")?.textContent || "[]") as DirectoryEntry[];
     const grid = document.querySelector<HTMLElement>("#server-grid");
     const empty = document.querySelector<HTMLElement>("#dir-empty");
+    const note = document.querySelector<HTMLElement>("#dir-note");
+    const retry = document.querySelector<HTMLElement>("#dir-retry");
+    const retryChips = document.querySelector<HTMLElement>("#dir-chips");
     const more = document.querySelector<HTMLButtonElement>("#dir-more");
     const sentinel = document.querySelector<HTMLElement>("#dir-sentinel");
     const loadingEl = document.querySelector<HTMLElement>("#dir-loading");
@@ -411,11 +420,46 @@ const jsonLd = compactJsonLd([
       }
     }
 
+    function currentSearch(): DirectorySearch {
+      return directorySearch(directory, state);
+    }
+
+    function runQuery(value: string) {
+      state.q = value;
+      state.shown = PAGE_SIZE;
+      if (input) input.value = value;
+      observer?.disconnect();
+      if (sentinel && observer) observer.observe(sentinel);
+      paint(false);
+      writeUrl();
+    }
+
+    function paintQuery(result: DirectorySearch) {
+      if (note) {
+        note.hidden = result.mode !== "any";
+        note.textContent = result.mode === "any" ? searchNotice(result.raw, result.phrase, zhUi) : "";
+      }
+      if (!retry || !retryChips) return;
+      retry.hidden = result.mode !== "none";
+      retryChips.replaceChildren();
+      if (result.mode !== "none") return;
+      for (const label of retryQueries(result.raw)) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "task-chip";
+        button.textContent = label;
+        button.addEventListener("click", () => runQuery(label));
+        retryChips.append(button);
+      }
+    }
+
     function paint(scroll: boolean) {
       if (!grid) return;
-      const matches = applyDirectory(directory, state);
+      const result = currentSearch();
+      const matches = result.items;
       grid.replaceChildren(...matches.slice(0, state.shown).map(card));
       syncChrome(matches);
+      paintQuery(result);
       window.justmcpRefresh?.();
       if (!scroll) return;
       const top = grid.getBoundingClientRect().top + window.scrollY - 72;
@@ -460,7 +504,7 @@ const jsonLd = compactJsonLd([
     let observer: IntersectionObserver | null = null;
 
     function loadMore() {
-      const matches = applyDirectory(directory, state);
+      const matches = currentSearch().items;
       if (paging || state.shown >= matches.length) {
         if (state.shown >= matches.length) {
           observer?.disconnect();
@@ -521,22 +565,12 @@ const jsonLd = compactJsonLd([
     });
 
     input?.addEventListener("input", () => {
-      state.q = input.value;
-      state.shown = PAGE_SIZE;
-      observer?.disconnect();
-      if (sentinel && observer) observer.observe(sentinel);
-      paint(false);
-      writeUrl();
+      runQuery(input.value);
     });
 
     form?.addEventListener("submit", (event) => {
       event.preventDefault();
-      state.q = input?.value || "";
-      state.shown = PAGE_SIZE;
-      observer?.disconnect();
-      if (sentinel && observer) observer.observe(sentinel);
-      paint(false);
-      writeUrl();
+      runQuery(input?.value || "");
     });
 
     more?.addEventListener("click", () => {

@@ -773,6 +773,10 @@ a.task-chip:hover { text-decoration: none; }
 .view-tabs a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 .dir-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .dir-empty { margin: 8px 0; color: var(--text); }
+.dir-note { margin: 0 0 16px; color: var(--text); }
+.dir-retry { margin: 0 0 16px; }
+.dir-retry .task-row { margin-top: 0; }
+.dir-retry p { margin-top: 12px; }
 #dir-more { margin-top: 16px; background: #fff; }
 .dir-sentinel { height: 1px; }
 .dir-loading { margin: 12px 0 0; color: var(--muted); font-size: 13px; font-weight: 400; }
