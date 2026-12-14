@@ -27,5 +27,7 @@ const description = "Side-by-side pages for two MCP servers that are both in thi
       <li><a href={comparePath(locale, pair.slug)}>{pair.title_en}</a> — {pair.verdict_en}</li>
     ))}
   </ul>
-  <p><a href={withLocale(locale, "/alternatives/")}>Alternatives</a></p>
+  <p>
+    The same directory also has <a href={withLocale(locale, "/alternatives/")}>an alternatives index</a>, a page of <a href={withLocale(locale, "/alternatives/firecrawl/")}>Firecrawl alternatives</a>, and a <a href={withLocale(locale, "/use-with/claude-code/")}>Claude Code setup guide</a>.
+  </p>
 </Base>

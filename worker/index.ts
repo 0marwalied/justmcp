@@ -12,6 +12,9 @@ export interface Env extends ViewsEnv {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/sitemap-pages.xml") {
+      return Response.redirect(new URL("/sitemap.xml", url.origin), 301);
+    }
     if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
       return handleMcp(request, catalog as McpCatalog);
     }

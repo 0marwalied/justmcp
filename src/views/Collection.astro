@@ -7,7 +7,7 @@ import { compactJsonLd, faqJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { collectionPath, guidePath, serverPath, withLocale } from "../lib/paths.ts";
 import { sortServers } from "../lib/rank.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
-import { badgeEligible, badgePath, verificationFor, verificationLines } from "../lib/verification.ts";
+import { badgeEligible, badgePath, badgePhrase, verificationFor, verificationLines } from "../lib/verification.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -68,6 +68,17 @@ function needsKey(server: Listing): string {
 >
   <h1>{title}</h1>
   <p class="lede">{lede}</p>
+  {collection.slug === "web-search" && (
+    <p>
+      {zh ? "联网搜索还可以对照" : "For web search, also read "}
+      <a href={withLocale(locale, "/alternatives/")}>{zh ? "其他选择" : "the alternatives index"}</a>
+      {" · "}
+      <a href={withLocale(locale, "/alternatives/firecrawl/")}>{zh ? "Firecrawl 的其他选择" : "Firecrawl alternatives"}</a>
+      {" · "}
+      <a href={withLocale(locale, "/use-with/claude-code/")}>{zh ? "Claude Code 的配置" : "the Claude Code setup guide"}</a>
+      {zh ? "。" : "."}
+    </p>
+  )}
   {(collection.decision_en || collection.decision_zh) && (
     <p>{zh ? collection.decision_zh || collection.decision_en : collection.decision_en}</p>
   )}
@@ -101,7 +112,7 @@ function needsKey(server: Listing): string {
                 const record = verificationFor(`${server.owner}/${server.slug}`);
                 return (
                   <>
-                    {badgeEligible(record) && <img src={badgePath(server.owner, server.slug)} alt="Verified on JustMCP" height="28" />}
+                    {badgeEligible(record) && <img src={badgePath(server.owner, server.slug)} alt={badgePhrase(record)} height="28" />}
                     {verificationLines(record, zh).map((line) => (
                       <div>{line.label}: {line.value}</div>
                     ))}

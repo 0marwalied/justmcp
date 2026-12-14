@@ -37,23 +37,23 @@ export function badgeEligible(record) {
 }
 
 export function badgeLabel(record) {
-  if (record.install_verified && record.connection_verified) return "Install and connection";
-  if (record.connection_verified) return "Connection verified";
-  return "Install verified";
+  if (record.install_verified && record.connection_verified) return "install and connection checked";
+  if (record.connection_verified && !record.install_verified) return "connection checked";
+  return "install checked";
 }
 
 export function badgeSvg(record) {
   const right = badgeLabel(record);
-  const width = Math.max(248, 128 + right.length * 7);
-  const label = `Verified on JustMCP: ${right}`;
+  const width = Math.max(360, 196 + right.length * 7);
+  const label = `Listed on JustMCP · ${right}`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="36" viewBox="0 0 ${width} 36" role="img" aria-label="${escapeXml(label)}">
   <title>${escapeXml(label)}</title>
   <rect width="${width}" height="36" rx="6" fill="#0F172A"/>
-  <rect width="118" height="36" rx="6" fill="#2563EB"/>
-  <rect x="108" width="12" height="36" fill="#2563EB"/>
-  <text x="12" y="23" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">JustMCP</text>
-  <text x="132" y="23" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">${escapeXml(right)}</text>
+  <rect width="188" height="36" rx="6" fill="#0047FF"/>
+  <rect x="176" width="14" height="36" fill="#0047FF"/>
+  <text x="12" y="23" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Listed on JustMCP</text>
+  <text x="200" y="23" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">${escapeXml(right)}</text>
 </svg>
 `;
 }

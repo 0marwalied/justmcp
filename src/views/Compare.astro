@@ -99,6 +99,62 @@ const compareFaqs = [
 >
   <h1>{heading}</h1>
   <p class="lede">{verdict}</p>
+  {pair.slug === "firecrawl-vs-tavily" && (
+    <>
+      <p>
+        {zh
+          ? "要抓取、搜索并解析页面时，看 Firecrawl 的 MCP 文档：无密钥时可用 Search、Scrape 和 Parse，登录或 API Key 才打开其余工具。只要搜索和提取、并在有 API Key 后再用 crawl、map、research 时，看 Tavily 的 MCP 文档。两边的定价页都写了每月 1000 额度、不需要信用卡的免费档。JustMCP 条目里的本地安装命令来自仓库 README，和厂商现在的远程 MCP 地址可以不同。"
+          : "Pick Firecrawl when you need scrape, search, and parse. Its MCP docs say keyless access covers Search, Scrape, and Parse, and that sign-in or an API key opens the rest of the tool surface. Pick Tavily when you need search and extract, and crawl, map, or research only after an API key. Both pricing pages publish a free monthly allowance of 1,000 credits and say no card is required. The local install line on the JustMCP listing comes from each repository README and can differ from the remote MCP address in the vendor docs."}
+      </p>
+      <div class="table-wrap">
+        <table class="facts-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Firecrawl</th>
+              <th>Tavily</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>{zh ? "MCP 文档里的能力" : "What the MCP docs name"}</th>
+              <td>{zh ? "无密钥：Search、Scrape、Parse。登录或 API Key 后才是完整工具面。" : "Keyless: Search, Scrape, and Parse. Sign-in or an API key reaches the rest of the tool surface."}</td>
+              <td>{zh ? "tavily_search、tavily_extract、tavily_crawl、tavily_map、tavily_research。无密钥只覆盖 Search 和 Extract。" : "tavily_search, tavily_extract, tavily_crawl, tavily_map, and tavily_research. Keyless access covers Search and Extract."}</td>
+            </tr>
+            <tr>
+              <th>{zh ? "怎么连" : "How the docs say to connect"}</th>
+              <td>{zh ? "OAuth 地址 https://mcp.firecrawl.dev/v2/mcp-oauth，或带 bearer token 的 https://mcp.firecrawl.dev/v2/mcp。" : "OAuth at https://mcp.firecrawl.dev/v2/mcp-oauth, or https://mcp.firecrawl.dev/v2/mcp with a bearer token."}</td>
+              <td>{zh ? "远程地址 https://mcp.tavily.com/mcp/。Codex 文档示例是 codex mcp add tavily --url，然后再 codex mcp login tavily。本地则是 npx -y tavily-mcp@latest 加 TAVILY_API_KEY。" : "Remote URL https://mcp.tavily.com/mcp/. The Codex example is codex mcp add tavily --url, then codex mcp login tavily. Local use is npx -y tavily-mcp@latest with TAVILY_API_KEY."}</td>
+            </tr>
+            <tr>
+              <th>{zh ? "免费档" : "Free allowance"}</th>
+              <td>{zh ? "定价页：每月 1,000 credits，不需要信用卡。页面把这档写成 500 次搜索或 1,000 页抓取。" : "Pricing page: 1,000 credits per month, no card. That page equates the free plan to 500 searches or 1,000 pages scraped."}</td>
+              <td>{zh ? "定价页的 Researcher 计划：每月 1,000 API credits，不需要信用卡。" : "Pricing page, Researcher plan: 1,000 API credits per month, no card required."}</td>
+            </tr>
+            <tr>
+              <th>{zh ? "一次调用怎么计" : "What one call costs"}</th>
+              <td>{zh ? "基础抓取 1 credit 一页。搜索每 10 条结果 2 credits。" : "A basic scrape is 1 credit per page. Search is 2 credits per 10 results."}</td>
+              <td>{zh ? "基础搜索 1 credit。高级搜索 2 credits。基础提取每 5 个成功 URL 1 credit。" : "Basic search is 1 credit. Advanced search is 2 credits. Basic extract is 1 credit per 5 successful URLs."}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        {zh ? "来源：" : "Sources: "}
+        <a href="https://docs.firecrawl.dev/mcp-server">Firecrawl MCP</a>
+        {" · "}
+        <a href="https://www.firecrawl.dev/pricing">Firecrawl pricing</a>
+        {" · "}
+        <a href="https://docs.tavily.com/documentation/mcp">Tavily MCP</a>
+        {" · "}
+        <a href="https://docs.tavily.com/documentation/keyless">Tavily keyless</a>
+        {" · "}
+        <a href="https://docs.tavily.com/documentation/api-credits">Tavily credits</a>
+        {" · "}
+        <a href="https://www.tavily.com/pricing">Tavily pricing</a>
+      </p>
+    </>
+  )}
   <div class="table-wrap">
     <table>
       <thead>
