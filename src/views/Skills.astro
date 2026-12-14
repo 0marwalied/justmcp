@@ -107,7 +107,12 @@ function haystack(skill: (typeof skills)[number]): string {
         </article>
       ))}
     </div>
+    <p id="skill-note" class="dir-note" hidden></p>
     <p id="skill-empty" class="dir-empty" hidden>{zh ? "没有符合的技能。" : "No skills match."}</p>
+    <div id="skill-retry" class="dir-retry" hidden>
+      <div id="skill-chips" class="task-row"></div>
+      <p><a href={zh ? "/zh/#categories" : "/#categories"}>{zh ? "浏览分类" : "Browse categories"}</a></p>
+    </div>
     <div id="skill-sentinel" class="dir-sentinel" aria-hidden="true"></div>
     <p id="skill-loading" class="dir-loading" hidden>{zh ? "正在加载" : "Loading"}</p>
     <button type="button" id="skill-more" class="button secondary" hidden>{zh ? "加载更多" : "Load more"}</button>
@@ -126,6 +131,7 @@ function haystack(skill: (typeof skills)[number]): string {
   <script>
     import { PAGE_SIZE } from "../lib/directory.ts";
     import { compareSkillsNewest } from "../lib/skill-order.ts";
+    import { matchByText, retryQueries, searchNotice } from "../lib/search-text.ts";
 
     const grid = document.querySelector<HTMLElement>("#skill-grid");
     const cards = [...document.querySelectorAll<HTMLElement>("[data-skill]")].sort((a, b) =>
@@ -139,6 +145,10 @@ function haystack(skill: (typeof skills)[number]): string {
     const form = document.querySelector<HTMLFormElement>("#skills-search");
     const tags = document.querySelector<HTMLElement>("#skill-tags");
     const empty = document.querySelector<HTMLElement>("#skill-empty");
+    const note = document.querySelector<HTMLElement>("#skill-note");
+    const retry = document.querySelector<HTMLElement>("#skill-retry");
+    const retryChips = document.querySelector<HTMLElement>("#skill-chips");
+    const zhUi = document.documentElement.lang.toLowerCase().startsWith("zh");
     const more = document.querySelector<HTMLButtonElement>("#skill-more");
     const loading = document.querySelector<HTMLElement>("#skill-loading");
     const sentinel = document.querySelector<HTMLElement>("#skill-sentinel");
@@ -169,31 +179,58 @@ function haystack(skill: (typeof skills)[number]): string {
       history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
     }
 
-    function matches(card: HTMLElement): boolean {
-      if (state.tag && card.dataset.tag !== state.tag) return false;
-      if (state.q && !(card.dataset.hay || "").includes(state.q.toLowerCase())) return false;
-      return true;
+    function searchCards() {
+      const pool = state.tag ? cards.filter((card) => card.dataset.tag === state.tag) : cards;
+      return matchByText(pool, (card) => card.dataset.hay || "", state.q);
     }
 
-    function hits(): HTMLElement[] {
-      return cards.filter(matches);
+    function runQuery(value: string) {
+      state.q = value;
+      state.shown = PAGE_SIZE;
+      if (input) input.value = value;
+      observer?.disconnect();
+      if (sentinel && observer) observer.observe(sentinel);
+      paint();
+      writeUrl();
     }
 
     let observer: IntersectionObserver | null = null;
     let paging = false;
 
     function paint() {
+      const result = searchCards();
+      const visible = new Set(result.items);
       let seen = 0;
-      for (const card of cards) {
-        if (!matches(card)) {
-          card.classList.add("is-extra");
-          continue;
-        }
+      for (const card of result.items) {
+        grid?.append(card);
         card.classList.toggle("is-extra", seen >= state.shown);
         seen += 1;
       }
-      const total = seen;
+      for (const card of cards) {
+        if (visible.has(card)) continue;
+        grid?.append(card);
+        card.classList.add("is-extra");
+      }
+      const total = result.items.length;
       if (empty) empty.hidden = total !== 0;
+      if (note) {
+        note.hidden = result.mode !== "any";
+        note.textContent = result.mode === "any" ? searchNotice(result.raw, result.phrase, zhUi) : "";
+      }
+      if (retry && retryChips) {
+        retry.hidden = result.mode !== "none";
+        retryChips.replaceChildren();
+        if (result.mode === "none") {
+          for (const label of retryQueries(result.raw)) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "task-chip";
+            button.textContent = label;
+            button.addEventListener("click", () => runQuery(label));
+            retryChips.append(button);
+          }
+        }
+      }
       if (more) more.hidden = state.shown >= total;
       if (loading && state.shown >= total) loading.hidden = true;
       for (const button of tags?.querySelectorAll<HTMLButtonElement>("[data-tag]") || []) {
@@ -204,7 +241,7 @@ function haystack(skill: (typeof skills)[number]): string {
     }
 
     function loadMore() {
-      const total = hits().length;
+      const total = searchCards().items.length;
       if (paging || state.shown >= total) {
         if (state.shown >= total) {
           observer?.disconnect();
@@ -221,7 +258,7 @@ function haystack(skill: (typeof skills)[number]): string {
         paging = false;
         if (loading) loading.hidden = true;
         remember();
-        if (state.shown < hits().length) requestAnimationFrame(fillIfNear);
+        if (state.shown < searchCards().items.length) requestAnimationFrame(fillIfNear);
       });
     }
 
@@ -266,20 +303,12 @@ function haystack(skill: (typeof skills)[number]): string {
     });
 
     input?.addEventListener("input", () => {
-      state.q = input.value.trim();
-      state.shown = PAGE_SIZE;
-      observer?.disconnect();
-      if (sentinel && observer) observer.observe(sentinel);
-      paint();
-      writeUrl();
+      runQuery(input.value.trim());
     });
 
     form?.addEventListener("submit", (event) => {
       event.preventDefault();
-      state.q = input?.value.trim() || "";
-      state.shown = PAGE_SIZE;
-      paint();
-      writeUrl();
+      runQuery(input?.value.trim() || "");
     });
 
     more?.addEventListener("click", () => loadMore());

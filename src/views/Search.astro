@@ -50,11 +50,24 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
     <input id="q" type="search" name="q" placeholder={zh ? "关键词、任务、作者" : "Keyword, task, or author"} />
     <button type="submit">{zh ? "搜索" : "Search"}</button>
   </form>
+  <p id="search-note" class="dir-note" hidden></p>
+  <p id="search-empty" class="dir-empty" hidden>{zh ? "没有符合的服务器。" : "No servers match."}</p>
+  <div id="search-retry" class="dir-retry" hidden>
+    <div id="search-chips" class="task-row"></div>
+    <p><a href={zh ? "/zh/#categories" : "/#categories"}>{zh ? "浏览分类" : "Browse categories"}</a></p>
+  </div>
   <div id="results"></div>
   <script id="directory" type="application/json" set:html={payload} />
   <script>
+    import { matchByText, retryQueries, searchNotice } from "../lib/search-text.ts";
+
     const input = document.querySelector<HTMLInputElement>("#q");
     const results = document.querySelector("#results");
+    const note = document.querySelector<HTMLElement>("#search-note");
+    const empty = document.querySelector<HTMLElement>("#search-empty");
+    const retry = document.querySelector<HTMLElement>("#search-retry");
+    const retryChips = document.querySelector<HTMLElement>("#search-chips");
+    const zhUi = document.documentElement.lang.toLowerCase().startsWith("zh");
     const directory = JSON.parse(document.querySelector("#directory")?.textContent || "[]") as {
       id: string;
       name: string;
@@ -126,12 +139,35 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
     }
 
     function render(query: string) {
-      if (!results) return;
-      const needle = query.trim().toLowerCase();
-      const hits = needle
-        ? directory.filter((item) => item.haystack.includes(needle) || item.name.toLowerCase().includes(needle)).slice(0, 40)
-        : [];
+      const result = matchByText(directory, (item) => `${item.haystack} ${item.name}`, query);
+      const hits = result.mode === "empty" ? [] : result.items.slice(0, 40);
       paint(hits);
+      if (note) {
+        note.hidden = result.mode !== "any";
+        note.textContent = result.mode === "any" ? searchNotice(result.raw, result.phrase, zhUi) : "";
+      }
+      if (empty) empty.hidden = result.mode !== "none";
+      if (retry && retryChips) {
+        retry.hidden = result.mode !== "none";
+        retryChips.replaceChildren();
+        if (result.mode === "none") {
+          for (const label of retryQueries(result.raw)) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "task-chip";
+            button.textContent = label;
+            button.addEventListener("click", () => {
+              if (input) input.value = label;
+              const url = new URL(location.href);
+              url.searchParams.set("q", label);
+              history.replaceState(null, "", url);
+              render(label);
+            });
+            retryChips.append(button);
+          }
+        }
+      }
+      return result;
     }
 
     async function tryPagefind(query: string) {
@@ -150,6 +186,9 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
           })
           .filter((item): item is (typeof directory)[number] => Boolean(item));
         if (!hits.length) return false;
+        if (note) note.hidden = true;
+        if (empty) empty.hidden = true;
+        if (retry) retry.hidden = true;
         paint(hits);
         return true;
       } catch {
@@ -159,7 +198,8 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
 
     async function run() {
       const query = input?.value || "";
-      render(query);
+      const result = render(query);
+      if (result.mode !== "none") return;
       const used = await Promise.race([
         tryPagefind(query),
         new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 1200)),

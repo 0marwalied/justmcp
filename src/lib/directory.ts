@@ -1,4 +1,5 @@
 import { compareListed, compareRecent } from "./recent.ts";
+import { matchByText, type TextSearchResult } from "./search-text.ts";
 
 /** How many cards the homepage paints before “Load more”. */
 export const PAGE_SIZE = 24;
@@ -62,6 +63,8 @@ export interface DirectoryQuery {
   q: string;
 }
 
+export interface DirectorySearch extends TextSearchResult<DirectoryEntry> {}
+
 export function taskLabel(task: string, zh: boolean): string {
   const row = TASK_LABELS[task];
   if (row) return zh ? row.zh : row.en;
@@ -102,24 +105,37 @@ function searchText(item: DirectoryEntry): string {
   return [item.name, item.summary, item.owner, item.slug, ...item.tasks, ...item.categories].join(" ").toLowerCase();
 }
 
-export function applyDirectory(items: readonly DirectoryEntry[], query: DirectoryQuery): DirectoryEntry[] {
+function byView(view: string) {
+  if (view === "all") return compareListed;
+  if (view === "recent") {
+    return (a: DirectoryEntry, b: DirectoryEntry) =>
+      compareRecent({ ...a, added: a.listed || a.added }, { ...b, added: b.listed || b.added });
+  }
+  return null;
+}
+
+/**
+ * Task chips and category or collection views still filter first.
+ * The text query then requires every kept token, or falls back to
+ * listings that match any token, ranked by how many tokens hit.
+ */
+export function directorySearch(items: readonly DirectoryEntry[], query: DirectoryQuery): DirectorySearch {
   const view = query.view.trim();
   const task = query.task.trim();
-  const q = query.q.trim().toLowerCase();
   const category = view.startsWith("cat:") ? view.slice(4) : "";
   const collection = view.startsWith("col:") ? view.slice(4) : "";
-  const filtered = items.filter((item) => {
+  const structural = items.filter((item) => {
     if (category && !item.categories.includes(category)) return false;
     if (collection && !item.collections.includes(collection)) return false;
     if (task && !item.tasks.includes(task)) return false;
-    if (q && !searchText(item).includes(q)) return false;
     return true;
   });
-  if (view === "all") return [...filtered].sort(compareListed);
-  if (view === "recent") {
-    return [...filtered].sort((a, b) =>
-      compareRecent({ ...a, added: a.listed || a.added }, { ...b, added: b.listed || b.added }),
-    );
-  }
-  return filtered;
+  const order = byView(view);
+  const searched = matchByText(structural, searchText, query.q, order ?? undefined);
+  if (searched.mode === "empty" && order) return { ...searched, items: [...searched.items].sort(order) };
+  return searched;
+}
+
+export function applyDirectory(items: readonly DirectoryEntry[], query: DirectoryQuery): DirectoryEntry[] {
+  return directorySearch(items, query).items;
 }
