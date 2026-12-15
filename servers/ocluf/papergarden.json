@@ -1,0 +1,19 @@
+{
+  "name": "papergarden",
+  "repo": "https://github.com/ocluf/papergarden-mcp",
+  "summary_en": "Look up make a children's picture book in a chat and order it as a printed hardcover.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://papergarden.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.papergarden/papergarden"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "BreakPass: WhatsApp, SMS and Call Alerts",
+  "repo": "https://github.com/breakpassai/breakpass-plugin",
+  "summary_en": "Look up your AI agents reach you with alerts by WhatsApp, SMS and call.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.breakpass.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.breakpass/whatsapp-sms-call-alerts"
+}

@@ -116,6 +116,7 @@ async function verifyRepo(owner, name) {
   const page = await getText(`https://github.com/${owner}/${name}`);
   if (page.status === 404) return { ok: false, reason: "not_found" };
   if (!page.ok) return { ok: false, reason: `page_${page.status}` };
+  if (/This repository was archived/i.test(page.text)) return { ok: false, reason: "archived" };
   const atom = await getText(`https://github.com/${owner}/${name}/commits.atom`);
   if (!atom.ok) return { ok: false, reason: "no_commits" };
   const updated = atom.text.match(/<updated>([^<]+)<\/updated>/);
@@ -138,6 +139,31 @@ async function verifyRepo(owner, name) {
   return { ok: true, pushed: new Date(pushed).toISOString().slice(0, 10) };
 }
 
+async function packageExists(kind, name) {
+  const url = kind === "npm"
+    ? `https://registry.npmjs.org/${name.replace("/", "%2F")}`
+    : `https://pypi.org/pypi/${encodeURIComponent(name)}/json`;
+  const response = await fetch(url, { method: "GET", signal: AbortSignal.timeout(15_000) });
+  return response.ok;
+}
+
+async function remoteReachable(url) {
+  if (!url.startsWith("https://") || /[{}\s]/.test(url)) return false;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12_000);
+  try {
+    const response = await fetch(url, { method: "HEAD", redirect: "follow", signal: controller.signal });
+    if ([200, 201, 204, 301, 302, 303, 307, 308, 401, 403, 405].includes(response.status)) return true;
+    if (response.status === 404) return false;
+    const get = await fetch(url, { method: "GET", redirect: "follow", signal: controller.signal });
+    return [200, 201, 204, 401, 403, 405].includes(get.status);
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function installOf(server) {
   const pkg = (server.packages || []).find((item) => item?.identifier);
   const remote = (server.remotes || []).find((item) => item?.url && String(item.url).startsWith("https://"));
@@ -151,8 +177,10 @@ function installOf(server) {
     return { transport: "stdio", install: { docker: pkg.identifier } };
   }
   if (remote?.url && !/[?&](utm_|api_key|token|key)=/i.test(remote.url)) {
+    const url = remote.url.split("?")[0];
+    if (!url.startsWith("https://") || /[{}\s]/.test(url)) return null;
     const type = remote.type === "sse" ? "sse" : "streamable-http";
-    return { transport: type, install: { url: remote.url.split("?")[0] } };
+    return { transport: type, install: { url } };
   }
   return null;
 }
@@ -252,6 +280,23 @@ async function worker() {
     }
     if (!check.ok) {
       skip(check.reason);
+      continue;
+    }
+    try {
+      if (chosen.install.url && !(await remoteReachable(chosen.install.url))) {
+        skip("remote");
+        continue;
+      }
+      if (chosen.install.npm && !(await packageExists("npm", chosen.install.npm))) {
+        skip("npm");
+        continue;
+      }
+      if (chosen.install.pypi && !(await packageExists("pypi", chosen.install.pypi))) {
+        skip("pypi");
+        continue;
+      }
+    } catch {
+      skip("network");
       continue;
     }
     const title = clamp(strip(server.title || parts.name), 60);

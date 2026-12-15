@@ -1,0 +1,20 @@
+{
+  "name": "Oryh",
+  "repo": "https://github.com/AIE-enginehub/Oryh",
+  "summary_en": "Manage aI-native ERP & CRM for agents: software keeps the ledger, agents run the workflow.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://oryh.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.oryh/oryh"
+}

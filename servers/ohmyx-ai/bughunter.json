@@ -1,0 +1,19 @@
+{
+  "name": "OhMyBug",
+  "repo": "https://github.com/OhMyX-AI/ohmybug-plugin",
+  "summary_en": "Look up code review for your coding agent's changes: a cloud bug hunt.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.ohmybug.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.ohmybug/bughunter"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Nitrino",
+  "repo": "https://github.com/nitrinoai/nitrino-mcp",
+  "summary_en": "Look up aI sales agent: finds B2B buyers, researches each one, writes from your accounts, books meetings.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://nitrino.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.nitrino/nitrino"
+}
