@@ -1,0 +1,46 @@
+{
+  "name": "Chrome DevTools MCP",
+  "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "summary_en": "Inspect a live Chrome tab: load a page, run JavaScript, and take a screenshot.",
+  "description_en": "The README publishes chrome-devtools-mcp for coding agents. The slim tool reference names navigate, evaluate, and screenshot. The process needs a current Chrome install. Usage statistics are on unless the process is started with --no-usage-statistics.",
+  "categories": [
+    "browser-automation"
+  ],
+  "tasks": [
+    "browser automation",
+    "page performance"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "chrome-devtools-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "chrome-devtools-mcp@latest"
+    ]
+  },
+  "tools": [
+    {
+      "name": "navigate",
+      "description": "Load a URL in the Chrome instance this server controls."
+    },
+    {
+      "name": "evaluate",
+      "description": "Run a JavaScript script on the current page."
+    },
+    {
+      "name": "screenshot",
+      "description": "Take a PNG screenshot of the current page."
+    }
+  ],
+  "limits_en": [
+    "The README says Google Chrome is the supported browser.",
+    "Usage statistics are collected unless --no-usage-statistics is set.",
+    "The slim tool reference lists three tools. The full reference lists more."
+  ],
+  "license": "BSD-3-Clause",
+  "registry_name": "io.github.ChromeDevTools/chrome-devtools-mcp",
+  "docs_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "status": "active",
+  "added": "2026-12-15"
+}

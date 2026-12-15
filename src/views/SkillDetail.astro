@@ -74,7 +74,7 @@ const jsonLd = compactJsonLd([
   canonical={canonicalFor(locale, pagePath)}
   alternates={alternatesFor(pagePath, true)}
   alternateHref={switchHref(locale, pagePath, true)}
-  indexable={true}
+  indexable={skill.indexable !== false}
   wide={true}
   jsonLd={jsonLd}
   crumbs={[

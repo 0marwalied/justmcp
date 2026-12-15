@@ -1,0 +1,45 @@
+{
+  "name": "Time",
+  "repo": "https://github.com/modelcontextprotocol/servers",
+  "subfolder": "src/time",
+  "summary_en": "Read the current time and convert it between IANA timezones.",
+  "description_en": "The reference time server returns the current time and converts clock times between IANA timezones. The README shows uvx mcp-server-time. The package on PyPI is mcp-server-time.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "current time",
+    "convert timezones"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-server-time",
+    "command": "uvx",
+    "args": [
+      "mcp-server-time"
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_current_time",
+      "description": "Get the current time in an IANA timezone or the server's local timezone."
+    },
+    {
+      "name": "convert_time",
+      "description": "Convert a 24-hour clock time from one IANA timezone to another."
+    },
+    {
+      "name": "get_time_ago",
+      "description": "Get the time a given number of days, hours, minutes, and seconds ago."
+    }
+  ],
+  "limits_en": [
+    "Timezone names are IANA names. This directory has not called the server."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.modelcontextprotocol/server-time",
+  "docs_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/time",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15"
+}

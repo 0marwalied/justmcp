@@ -1,6 +1,6 @@
 {
   "name": "Midplane",
-  "repo": "https://github.com/midplaneai/midplane",
+  "repo": "https://github.com/LLMrelevance/midplane",
   "summary_en": "Read a gateway between AI agents and Postgres: table access, masking at the source, approvals and audit.",
   "categories": [
     "databases-analytics"
@@ -29,5 +29,6 @@
   "thin": true,
   "status": "active",
   "added": "2026-11-18",
-  "subfolder": "apps/gateway"
+  "subfolder": "engine/packages/mcp-server",
+  "description_en": "The GitHub repository midplaneai/midplane no longer resolves. The public repository that contains the midplane package is LLMrelevance/midplane, under engine/packages/mcp-server."
 }

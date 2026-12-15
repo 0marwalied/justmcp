@@ -32,7 +32,9 @@ export function sitemapGroups(today = utcDay()) {
   const servers = listings
     .filter((server) => server.indexable)
     .map((server) => urlEntry(`/servers/${server.owner}/${server.slug}/`, server.hasZh, serverDay(server)));
-  const skills = SKILLS.map((skill) => urlEntry(`/skills/${skill.slug}/`, true, skillDay(skill)));
+  const skills = SKILLS.filter((skill) => skill.indexable !== false).map((skill) =>
+    urlEntry(`/skills/${skill.slug}/`, true, skillDay(skill)),
+  );
   const guides = [
     ...CATEGORIES.filter((item) => categoryIndexable(item.slug)).map((item) =>
       urlEntry(`/category/${item.slug}/`, true, latestDay(listingsInCategory(item.slug).map(serverDay), today)),

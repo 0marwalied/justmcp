@@ -153,6 +153,9 @@ function checkPullRequest(all) {
 }
 
 async function checkOnline(items) {
+  // Archived or missing repositories are marked deprecated and kept so the
+  // page can say so. They are not checked as if they were still maintained.
+  items = items.filter((item) => item.data?.status !== "deprecated");
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
   const headers = {
     accept: "application/vnd.github+json",
@@ -196,8 +199,12 @@ async function checkOnline(items) {
   });
 
   await mapPool([...registries].map((line) => JSON.parse(line)), 4, async (entry) => {
-    const ok = await registryExists(entry.name);
-    if (!ok) fail(`${entry.label}: registry_name not in the official MCP Registry: ${entry.name}`);
+    const result = await registryExists(entry.name);
+    if (result === "missing") {
+      fail(`${entry.label}: registry_name not in the official MCP Registry: ${entry.name}`);
+    } else if (result === "unknown") {
+      warn(`${entry.label}: official MCP Registry did not answer for ${entry.name}; registry check skipped`);
+    }
   });
 
   await mapPool(remotes, 4, async (remote) => {
@@ -257,7 +264,9 @@ async function pypiExists(name) {
 async function registryExists(name) {
   const url = `https://registry.modelcontextprotocol.io/v0/servers/${encodeURIComponent(name)}/versions/latest`;
   const response = await fetch(url);
-  return response.ok;
+  if (response.ok) return "ok";
+  if (response.status === 404) return "missing";
+  return "unknown";
 }
 
 async function remoteReachable(url) {
@@ -265,11 +274,13 @@ async function remoteReachable(url) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
   try {
+    const reachable = [200, 201, 204, 301, 302, 303, 307, 308, 401, 402, 403, 405];
     const response = await fetch(url, { method: "HEAD", redirect: "follow", signal: controller.signal });
-    if ([200, 201, 204, 301, 302, 303, 307, 308, 401, 403, 405].includes(response.status)) return true;
-    if (response.status === 404) return false;
+    if (reachable.includes(response.status)) return true;
+    // HEAD 404 is not final: some hosts answer GET with 401. 402 means the
+    // endpoint is there and expects payment.
     const get = await fetch(url, { method: "GET", redirect: "follow", signal: controller.signal });
-    return [200, 201, 204, 401, 403, 405].includes(get.status);
+    return reachable.includes(get.status);
   } catch {
     return false;
   } finally {

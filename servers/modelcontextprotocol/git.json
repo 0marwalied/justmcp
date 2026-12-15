@@ -1,0 +1,49 @@
+{
+  "name": "Git",
+  "repo": "https://github.com/modelcontextprotocol/servers",
+  "subfolder": "src/git",
+  "summary_en": "Read git status and diffs for a local repository.",
+  "description_en": "The reference git server reads and searches a local git repository. The README shows uvx mcp-server-git, and --repository when the process should open one repository. It says the tool list is still changing.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "git status",
+    "git diff"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-server-git",
+    "command": "uvx",
+    "args": [
+      "mcp-server-git"
+    ]
+  },
+  "tools": [
+    {
+      "name": "git_status",
+      "description": "Show the working tree status for a repository path."
+    },
+    {
+      "name": "git_diff_unstaged",
+      "description": "Show unstaged changes in the working tree."
+    },
+    {
+      "name": "git_diff_staged",
+      "description": "Show changes that are staged for commit."
+    },
+    {
+      "name": "git_diff",
+      "description": "Show differences between branches, commits, or a revision range."
+    }
+  ],
+  "limits_en": [
+    "repo_path is taken literally. A leading ~ is not expanded.",
+    "The README says the tool list is still changing."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.modelcontextprotocol/server-git",
+  "docs_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+  "status": "active",
+  "added": "2026-12-15"
+}
