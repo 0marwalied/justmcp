@@ -1,0 +1,19 @@
+{
+  "name": "Mindmetrics",
+  "repo": "https://github.com/MindmetricsHQ/mindmetrics-mcp",
+  "summary_en": "Look up unified ad and marketing data from 30+ platforms: query it, build reports, manage campaigns.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.mindmetrics.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.mindmetrics/mindmetrics"
+}

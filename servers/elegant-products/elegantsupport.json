@@ -1,0 +1,19 @@
+{
+  "name": "Elegant Support",
+  "repo": "https://github.com/Elegant-Products/elegantsupport",
+  "summary_en": "Open-source helpdesk your AI agents work in: search, read and reply to support conversations.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.elegantsupport.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.elegantsupport/elegantsupport"
+}

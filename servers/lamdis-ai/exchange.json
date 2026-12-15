@@ -1,0 +1,19 @@
+{
+  "name": "Lamdis Exchange",
+  "repo": "https://github.com/lamdis-ai/lamdis-protocol",
+  "summary_en": "Look up pay people nearby for physical work: find out if something is true, or have it done.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://exchange.lamdis.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.lamdis/exchange"
+}

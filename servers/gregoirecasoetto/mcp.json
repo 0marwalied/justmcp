@@ -1,0 +1,24 @@
+{
+  "name": "monnet-mcp",
+  "repo": "https://github.com/GregoireCasoetto/monnet-mcp",
+  "summary_en": "Look up model Context Protocol server for Monnet — motions, plans, and approvals for MCP-compatible clients.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@monnet/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@monnet/mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.monnet/mcp"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Aedis engineering checks",
+  "repo": "https://github.com/Alter-Ego-Eng/aedis-mcp",
+  "summary_en": "Look up structural and energy checks (Eurocodes, national rules) with clause-cited audit trails; DRAFTs.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.aego.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.aego/aedis"
+}

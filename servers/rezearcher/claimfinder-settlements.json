@@ -1,0 +1,19 @@
+{
+  "name": "ClaimFinder Settlements MCP Server",
+  "repo": "https://github.com/rezearcher/open-class-action-settlements",
+  "summary_en": "Look up keyless MCP: list, search & look up open US class-action settlements and claim deadlines.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://claimfinder-mcp.sigrunner.workers.dev/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.greyridgesignals/claimfinder-settlements"
+}

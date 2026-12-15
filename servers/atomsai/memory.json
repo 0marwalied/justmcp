@@ -1,0 +1,19 @@
+{
+  "name": "ContextDB Customer Memory",
+  "repo": "https://github.com/atomsai/contextdb-mcp-plugin",
+  "summary_en": "Sync persistent memory across chats: remember facts, assemble context, and verify before acting.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.contextdb.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.contextdb/memory"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "bolthub",
+  "repo": "https://github.com/signaltech-org/bolthub-sdk",
+  "summary_en": "Look up bolthub API directory, L402 gateways, and your other MCP servers, on one Lightning budget.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@bolthub/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@bolthub/mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.bolthub/mcp",
+  "subfolder": "packages/mcp"
+}

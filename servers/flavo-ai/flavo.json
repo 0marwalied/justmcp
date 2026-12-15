@@ -1,0 +1,19 @@
+{
+  "name": "Flavo",
+  "repo": "https://github.com/flavo-ai/mcp",
+  "summary_en": "Look up flavo designs your site the way a dedicated designer would: several finished designs to choose from.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://flavo.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.flavo/flavo"
+}

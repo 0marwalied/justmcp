@@ -1,0 +1,19 @@
+{
+  "name": "Business Contact Finder",
+  "repo": "https://github.com/modelcontextprotocol/registry",
+  "summary_en": "Check how to contact a business website, and whether that contact path actually works.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://business-contact-finder-mcp.ottobot2025.workers.dev/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "agency.ottobot/business-contact-finder"
+}

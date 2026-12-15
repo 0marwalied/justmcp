@@ -1,0 +1,19 @@
+{
+  "name": "Momentic",
+  "repo": "https://github.com/momentic-ai/skills",
+  "summary_en": "Deploy bug bash deployed apps and GitHub pull requests with Mo; follow sessions and review findings.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.momentic.ai"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.momentic/momentic"
+}

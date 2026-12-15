@@ -1,0 +1,19 @@
+{
+  "name": "Marvenn",
+  "repo": "https://github.com/marvenn-ai/marvenn-mcp",
+  "summary_en": "Manage AI outbound sales: run cold email campaigns and warm intros, work replies and approve outreach.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://marvenn.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.marvenn/marvenn"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Errata",
+  "repo": "https://github.com/formachines-ai/errata-mcp",
+  "summary_en": "Look up sandbox-verified fixes where AI models write outdated code for PyPI and npm libraries.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@formachines/errata-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@formachines/errata-mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.formachines/errata"
+}

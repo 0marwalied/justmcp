@@ -1,0 +1,19 @@
+{
+  "name": "GPTease",
+  "repo": "https://github.com/savasana-ai/gptease-mcp",
+  "summary_en": "Read-only creator business analytics: earnings, subscribers and top fans from GPTease Insights.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.gptease.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.gptease/gptease"
+}

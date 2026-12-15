@@ -1,0 +1,19 @@
+{
+  "name": "Guth",
+  "repo": "https://github.com/guthlabs/guth-mcp",
+  "summary_en": "Look up guth field guides, Commons research papers and datasets, daily AI news, and small utility tools.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://guthlabs.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.guthlabs/public-mcp"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Meerko",
+  "repo": "https://github.com/polynode-co/meerko",
+  "summary_en": "Find leads, verify work emails, send sequences from your own inbox and draft answers to replies.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.meerko.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.meerko/meerko",
+  "subfolder": "packages/mcp"
+}

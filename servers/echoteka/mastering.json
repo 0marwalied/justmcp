@@ -1,0 +1,19 @@
+{
+  "name": "Echoteka - audio mastering for AI songs",
+  "repo": "https://github.com/Echoteka/echoteka-mcp",
+  "summary_en": "Generate audio mastering for AI agents: LUFS analysis, Suno artifact cleanup, daily master.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://echoteka.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.echoteka/mastering"
+}

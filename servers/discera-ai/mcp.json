@@ -1,0 +1,19 @@
+{
+  "name": "Discera",
+  "repo": "https://github.com/discera-ai/discera-mcp",
+  "summary_en": "Look up competitor changes, battlecards and sales call findings from your Discera workspace, with sources.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.discera.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.discera/mcp"
+}

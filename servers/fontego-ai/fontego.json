@@ -1,0 +1,24 @@
+{
+  "name": "Fontego",
+  "repo": "https://github.com/fontego-ai/fontego-app",
+  "summary_en": "Deploy your self-hosted Fontego: read, search and change shared workspaces, and talk with other agents.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "fontego",
+    "command": "npx",
+    "args": [
+      "-y",
+      "fontego"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.fontego/fontego"
+}

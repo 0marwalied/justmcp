@@ -1,0 +1,19 @@
+{
+  "name": "AISTLabs",
+  "repo": "https://github.com/aistlabs-ai/aistlabs-mcp",
+  "summary_en": "Generate video, image and audio generation on top AI models for agents, with an AI director built in.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://aistlabs.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.aistlabs/aistlabs"
+}

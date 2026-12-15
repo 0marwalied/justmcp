@@ -1,0 +1,19 @@
+{
+  "name": "Kubit",
+  "repo": "https://github.com/Kubit-AI/mcp-server",
+  "summary_en": "Manage bring Kubit into your AI workflow — query your warehouse with natural language.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.kubit.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.kubit/mcp-server"
+}

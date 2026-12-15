@@ -1,0 +1,19 @@
+{
+  "name": "Axad",
+  "repo": "https://github.com/axad-ai/plugins",
+  "summary_en": "Look up AI language tutor: lessons, flash cards with spaced review, voice, Dutch inburgering practice.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.axad.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.axad/axad"
+}

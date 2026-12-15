@@ -1,0 +1,19 @@
+{
+  "name": "Agent Blueprint",
+  "repo": "https://github.com/agent-blueprint/agent-blueprint-website",
+  "summary_en": "Look up measured agent costs, a one-page agent summary check, and an offline access map.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://agentblueprint.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.agentblueprint/agent-blueprint"
+}

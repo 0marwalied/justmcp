@@ -1,0 +1,19 @@
+{
+  "name": "Fortunest",
+  "repo": "https://github.com/jstrunc/fortunest-mcp",
+  "summary_en": "Look up ask about your real portfolio: holdings, risk, tax lots and trades across brokers and exchanges.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.fortunest.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.fortunest/portfolio"
+}

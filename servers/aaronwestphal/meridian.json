@@ -1,0 +1,19 @@
+{
+  "name": "Meridian by Mountain Wave",
+  "repo": "https://github.com/aaronwestphal/meridian-mcp",
+  "summary_en": "Search 574.8M+ US & global public records across 17 verticals: FDA, USPTO, SEC, CMS, EPA, permits, courts.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://meridian.mountainwave.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.mountainwave.meridian/meridian"
+}

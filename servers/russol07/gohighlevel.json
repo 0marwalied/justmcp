@@ -1,0 +1,19 @@
+{
+  "name": "MakeBox for GoHighLevel",
+  "repo": "https://github.com/russol07/makebox-gohighlevel-plugin",
+  "summary_en": "Manage goHighLevel CRM: contacts, SMS, calendar, sales, workflows.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.makebox.ai/ghl/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.makebox.mcp/gohighlevel"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Elaichi",
+  "repo": "https://github.com/trutohq/elaichi-skills",
+  "summary_en": "Look up governed AI agents for the software your company already runs.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.elaichi.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.elaichi/mcp"
+}

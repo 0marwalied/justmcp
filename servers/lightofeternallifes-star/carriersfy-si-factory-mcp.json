@@ -1,0 +1,19 @@
+{
+  "name": "Carriersfy SI Factory MCP",
+  "repo": "https://github.com/lightofeternallifes-star/carriersfy-mcp",
+  "summary_en": "Look up ask your AI about your Digital Employee: status, voice minutes, leads and appointments.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.carriersfy.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.carriersfy/carriersfy-si-factory-mcp"
+}

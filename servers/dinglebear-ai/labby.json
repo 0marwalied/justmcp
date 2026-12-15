@@ -1,0 +1,24 @@
+{
+  "name": "Labby",
+  "repo": "https://github.com/dinglebear-ai/labby",
+  "summary_en": "Look up local-first MCP gateway and homelab control plane with CLI, HTTP API, and web UI.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@dinglebear/labby",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@dinglebear/labby"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.dinglebear/labby"
+}

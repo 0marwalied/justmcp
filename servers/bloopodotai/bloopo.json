@@ -1,0 +1,19 @@
+{
+  "name": "Bloopo — Creative MCP",
+  "repo": "https://github.com/BloopodotAI/bloopo-marketplace",
+  "summary_en": "Generate make ads from one sentence — finished video ads, UGC, product images, voiceover and brand kits.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.bloopo.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.bloopo/bloopo"
+}

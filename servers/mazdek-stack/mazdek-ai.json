@@ -1,0 +1,19 @@
+{
+  "name": "mazdek AI — Kurdish Language Tools",
+  "repo": "https://github.com/mazdek-stack/mazdek-ai-mcp",
+  "summary_en": "Look up kurdish-first AI tools: translation (250+ languages), spell check, grammar and Kurdish TTS.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.mazdek.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.mazdek/mazdek-ai"
+}

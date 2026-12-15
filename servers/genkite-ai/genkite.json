@@ -1,0 +1,19 @@
+{
+  "name": "GenKite",
+  "repo": "https://github.com/genkite-ai/genkite-mcp",
+  "summary_en": "Generate make AI videos, pictures and short films with Kling, Veo, Seedance and more, from your AI app.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.genkite.ai"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.genkite/genkite"
+}

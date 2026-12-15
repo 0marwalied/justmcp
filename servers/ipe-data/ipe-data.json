@@ -1,0 +1,19 @@
+{
+  "name": "Ipê Data",
+  "repo": "https://github.com/ipe-data/ipe-data-mcp",
+  "summary_en": "Look up brazilian listed companies (B3) from public filings: KPIs with source page, financials, funds, macro.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ipe.com.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.com.ipe/ipe-data"
+}

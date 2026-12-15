@@ -1,0 +1,19 @@
+{
+  "name": "Ahel",
+  "repo": "https://github.com/ahel-org/ahel",
+  "summary_en": "Look up data for your AI agent: company, people, SEO, social and EU registry data.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.ahel.ai"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.ahel/ahel"
+}

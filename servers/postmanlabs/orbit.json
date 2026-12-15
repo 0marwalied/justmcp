@@ -1,0 +1,19 @@
+{
+  "name": "Orbit",
+  "repo": "https://github.com/postmanlabs/orbit-mcp-server",
+  "summary_en": "Turn any task into the right API calls: discover, evaluate, and integrate public APIs.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.buildwithorbit.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.buildwithorbit/orbit"
+}

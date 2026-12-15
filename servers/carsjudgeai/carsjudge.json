@@ -1,0 +1,19 @@
+{
+  "name": "CarsJudge: used car checks",
+  "repo": "https://github.com/Carsjudgeai/carsjudge-mcp",
+  "summary_en": "Look up vIN decode, car from number plate, model problems and recalls, vehicle history (US, Canada, EU).",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://carsjudge.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.carsjudge/carsjudge"
+}

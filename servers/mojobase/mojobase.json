@@ -1,0 +1,19 @@
+{
+  "name": "Mojobase",
+  "repo": "https://github.com/mojobase/mcp-server",
+  "summary_en": "Manage one MCP server for your whole business: email, chat, calendar, tasks, files, customers and numbers.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.mojobase.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.mojobase/mojobase"
+}

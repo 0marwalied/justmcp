@@ -1,0 +1,19 @@
+{
+  "name": "DarkFunnels documentation",
+  "repo": "https://github.com/darkfunnels-ai/darkfunnels-mcp",
+  "summary_en": "Search and read the DarkFunnels docs: WhatsApp AI sales agents connected by QR, no Meta Cloud API.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://docs.darkfunnels.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.darkfunnels/docs"
+}

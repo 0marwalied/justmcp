@@ -1,0 +1,19 @@
+{
+  "name": "Chord",
+  "repo": "https://github.com/crookbond/chord-app",
+  "summary_en": "Manage your email, to-dos, lists and calendar.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://chordapp.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.chordapp/chord"
+}

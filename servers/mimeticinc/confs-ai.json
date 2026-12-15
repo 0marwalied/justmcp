@@ -1,0 +1,24 @@
+{
+  "name": "Confs.ai",
+  "repo": "https://github.com/mimeticinc/confs-ai-mcp",
+  "summary_en": "Search curated AI, tech, founder and investor events across 33 cities, get .ics invites, or submit.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "confs-ai",
+    "command": "npx",
+    "args": [
+      "-y",
+      "confs-ai"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.confs/confs-ai"
+}

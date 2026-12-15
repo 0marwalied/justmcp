@@ -1,0 +1,19 @@
+{
+  "name": "KinetiCAD CNC Parts",
+  "repo": "https://github.com/KinetiCAD/kineticad-mcp",
+  "summary_en": "Check, price and order CNC machined parts from your agent's CadQuery code or STEP file.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://get.kineticad.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.kineticad.get/cnc-parts"
+}

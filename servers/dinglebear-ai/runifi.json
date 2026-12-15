@@ -1,0 +1,24 @@
+{
+  "name": "UniFi RMCP",
+  "repo": "https://github.com/dinglebear-ai/runifi",
+  "summary_en": "Look up rust MCP server and CLI for UniFi Network controller operations.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@dinglebear/runifi",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@dinglebear/runifi"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.dinglebear/runifi"
+}

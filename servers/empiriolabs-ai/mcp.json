@@ -1,0 +1,19 @@
+{
+  "name": "EmpirioLabs AI",
+  "repo": "https://github.com/EmpirioLabs-AI/mcp",
+  "summary_en": "Look up every EmpirioLabs model and platform feature as tools: chat, media, search, jobs, GPU Cloud, agents.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.empiriolabs.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.empiriolabs/mcp"
+}

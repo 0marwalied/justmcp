@@ -1,0 +1,19 @@
+{
+  "name": "MarketSensor",
+  "repo": "https://github.com/stanleysheng1987-tech/marketsensor-mcp",
+  "summary_en": "Query uS stock and ETF research, market breadth and published reports with your MarketSensor account.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://marketsensor.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.marketsensor/research"
+}

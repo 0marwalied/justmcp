@@ -1,0 +1,19 @@
+{
+  "name": "imarda.ai",
+  "repo": "https://github.com/imarda-ai/mcp",
+  "summary_en": "Query land research data for Turkey: price per m², city growth direction, investments, state land sales.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://imarda.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.imarda/imarda"
+}

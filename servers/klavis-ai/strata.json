@@ -1,0 +1,19 @@
+{
+  "name": "klavis",
+  "repo": "https://github.com/Klavis-AI/klavis",
+  "summary_en": "Look up MCP server for progressive tool usage at any scale (see.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://strata.klavis.ai/mcp/"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.klavis/strata"
+}

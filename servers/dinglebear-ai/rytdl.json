@@ -1,0 +1,24 @@
+{
+  "name": "YTDL RMCP",
+  "repo": "https://github.com/dinglebear-ai/rytdl",
+  "summary_en": "Manage yt-dlp search, download, metadata, delivery, and Plex workflows over MCP and CLI.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@dinglebear/rytdl",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@dinglebear/rytdl"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.dinglebear/rytdl"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "BaziChart",
+  "repo": "https://github.com/bazichart/bazichart-mcp",
+  "summary_en": "Look up baZi (Four Pillars) and Zi Wei Dou Shu chart calculation with true solar time.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.bazichart.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.bazichart/bazichart-mcp"
+}
