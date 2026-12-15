@@ -13,9 +13,7 @@
       "/mcp",
       "/mcp/",
       "/sitemap-pages.xml",
-      "/servers/midplaneai/*",
-      "/servers/midplaneai/gateway",
-      "/servers/midplaneai/gateway/"
+      "/servers/midplaneai/*"
     ],
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
