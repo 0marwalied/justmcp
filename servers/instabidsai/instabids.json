@@ -1,0 +1,19 @@
+{
+  "name": "InstaBids",
+  "repo": "https://github.com/Instabidsai/instabids-claude-plugin",
+  "summary_en": "Look up start home-repair requests and read anonymised contractor bids.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://instabids.ai/api/agent/public-mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.instabids/instabids"
+}

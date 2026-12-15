@@ -1,0 +1,19 @@
+{
+  "name": "Hustlin",
+  "repo": "https://github.com/uxgency/hustlin-claude-plugin",
+  "summary_en": "Look up growth team for new products: plan, approve and measure growth for what you just built.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://hustlin.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.hustlin/hustlin"
+}

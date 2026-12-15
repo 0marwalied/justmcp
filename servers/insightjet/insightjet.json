@@ -1,0 +1,19 @@
+{
+  "name": "InsightJet",
+  "repo": "https://github.com/InsightJet/insightjet-mcp",
+  "summary_en": "Find UI bugs, verify fixes and run tests on your web app from your AI coding agent.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://insightjet.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.insightjet/insightjet"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Tailscale RMCP",
+  "repo": "https://github.com/dinglebear-ai/rtailscale",
+  "summary_en": "Control tailscale device, route, DNS, key, user, and ACL management over MCP and CLI.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@dinglebear/rtailscale",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@dinglebear/rtailscale"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.dinglebear/rtailscale"
+}

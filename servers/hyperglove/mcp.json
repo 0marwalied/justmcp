@@ -1,0 +1,19 @@
+{
+  "name": "Hyperglove",
+  "repo": "https://github.com/hyperglove/hyperglove-mcp-client",
+  "summary_en": "Look up pre-merge GitHub PR verification, anti-tamper checks & deterministic verdicts for coding agents.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.hyperglove.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.hyperglove/mcp"
+}

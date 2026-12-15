@@ -1,0 +1,19 @@
+{
+  "name": "Connie",
+  "repo": "https://github.com/conigma-team/connie",
+  "summary_en": "Search and update Records and Lists, import and export CSVs, and run enrichment in Connie.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.connie.ai"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.connie/connie"
+}

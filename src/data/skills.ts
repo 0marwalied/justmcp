@@ -20,6 +20,8 @@ export interface Skill {
   logo_source?: string;
   /** Day this skill was added to the JustMCP catalog, YYYY-MM-DD. */
   added: string;
+  /** False keeps the page up and out of the sitemap. Omitted means indexable. */
+  indexable?: boolean;
   /** Repository push date, when we have one. */
   updated?: string;
 }

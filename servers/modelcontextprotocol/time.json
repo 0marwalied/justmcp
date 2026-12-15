@@ -39,6 +39,7 @@
   "license": "MIT",
   "registry_name": "io.github.modelcontextprotocol/server-time",
   "docs_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/time",
+  "thin": true,
   "status": "active",
   "added": "2026-12-15"
 }

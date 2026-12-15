@@ -1,0 +1,19 @@
+{
+  "name": "NanoSite",
+  "repo": "https://github.com/nanosite-ai/site-builder-mcp",
+  "summary_en": "Build, edit and publish websites and online stores, and run store products and orders.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://nanosite.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.nanosite/nanosite"
+}

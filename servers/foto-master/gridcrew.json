@@ -1,0 +1,19 @@
+{
+  "name": "GridCrew",
+  "repo": "https://github.com/Foto-Master/gridcrew-plugin",
+  "summary_en": "Look up collaborative work boards, typed items, subitems, and discussions for teams via GridCrew.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://gridcrew.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.gridcrew/gridcrew"
+}

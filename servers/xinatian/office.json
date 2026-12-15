@@ -1,0 +1,25 @@
+{
+  "name": "MR Office",
+  "repo": "https://github.com/XinaTian/MROffice",
+  "summary_en": "Create, open and edit documents, spreadsheets and PDFs in MR Office's editor, inline in chat.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "mroffice-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "mroffice-mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.mroffice/office",
+  "subfolder": "apps/mcp"
+}

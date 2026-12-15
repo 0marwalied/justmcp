@@ -1,0 +1,19 @@
+{
+  "name": "Joxo",
+  "repo": "https://github.com/JoxoAI/joxo",
+  "summary_en": "Manage one shared project for a team's coding agents: decisions, a task board and handoffs.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://joxo.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.joxo/joxo"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Forkmate",
+  "repo": "https://github.com/shawnazar/forkmate-mcp",
+  "summary_en": "Look up log what you ate and recall your calorie/macro diary by talking to your AI assistant.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.forkmate.ai/"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.forkmate/forkmate"
+}

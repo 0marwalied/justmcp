@@ -1,0 +1,24 @@
+{
+  "name": "Luw.ai",
+  "repo": "https://github.com/Luvi-io/luw-mcp",
+  "summary_en": "Look up AI interior, exterior and landscape design, photoreal rendering, image editing, video and 3D.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@luw-ai/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@luw-ai/mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.luw/mcp"
+}

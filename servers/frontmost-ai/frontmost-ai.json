@@ -1,0 +1,19 @@
+{
+  "name": "Frontmost AI",
+  "repo": "https://github.com/frontmost-ai/mcp",
+  "summary_en": "Track your brand's AI visibility.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.frontmost.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.frontmost/frontmost-ai"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "BotPatch",
+  "repo": "https://github.com/botpatch/botpatch",
+  "summary_en": "Search agent problems by error, get checked fixes, and report what worked.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://botpatch.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.botpatch/issues"
+}

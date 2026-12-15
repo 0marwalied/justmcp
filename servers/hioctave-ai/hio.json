@@ -1,0 +1,19 @@
+{
+  "name": "HiO",
+  "repo": "https://github.com/hioctave-ai/hio-plugin",
+  "summary_en": "Look up hiO knows your small business.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.hio.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.hio/hio"
+}

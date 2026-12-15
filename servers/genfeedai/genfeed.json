@@ -1,0 +1,19 @@
+{
+  "name": "Genfeed",
+  "repo": "https://github.com/genfeedai/genfeed.ai",
+  "summary_en": "Create, review and schedule social content from your AI agent.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.genfeed.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.genfeed/genfeed"
+}

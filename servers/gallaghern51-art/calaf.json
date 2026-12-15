@@ -1,0 +1,19 @@
+{
+  "name": "Calaf",
+  "repo": "https://github.com/gallaghern51-art/calaf-mcp",
+  "summary_en": "Look up connect your Calaf recruiting book: validate and import seeds; people only enter via in-app review.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://calaf.ai/api/mcp-account"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.calaf/calaf"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Tares",
+  "repo": "https://github.com/glassflow/tares",
+  "summary_en": "Look up always-on AI agents: a software factory for Claude Code, or an AI SRE that watches your systems.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "tares",
+    "command": "uvx",
+    "args": [
+      "tares"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.glassflow/tares"
+}

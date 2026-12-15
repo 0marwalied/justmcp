@@ -199,8 +199,12 @@ async function checkOnline(items) {
   });
 
   await mapPool([...registries].map((line) => JSON.parse(line)), 4, async (entry) => {
-    const ok = await registryExists(entry.name);
-    if (!ok) fail(`${entry.label}: registry_name not in the official MCP Registry: ${entry.name}`);
+    const result = await registryExists(entry.name);
+    if (result === "missing") {
+      fail(`${entry.label}: registry_name not in the official MCP Registry: ${entry.name}`);
+    } else if (result === "unknown") {
+      warn(`${entry.label}: official MCP Registry did not answer for ${entry.name}; registry check skipped`);
+    }
   });
 
   await mapPool(remotes, 4, async (remote) => {
@@ -260,7 +264,9 @@ async function pypiExists(name) {
 async function registryExists(name) {
   const url = `https://registry.modelcontextprotocol.io/v0/servers/${encodeURIComponent(name)}/versions/latest`;
   const response = await fetch(url);
-  return response.ok;
+  if (response.ok) return "ok";
+  if (response.status === 404) return "missing";
+  return "unknown";
 }
 
 async function remoteReachable(url) {

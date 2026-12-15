@@ -1,0 +1,19 @@
+{
+  "name": "Pain Spotter",
+  "repo": "https://github.com/archoor/painspotter-mcp",
+  "summary_en": "Look up aI-analyzed startup opportunities from Reddit, HN, Product Hunt, Stack Exchange and GitHub.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://painspotter.ai/mcp/"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.painspotter/painspotter"
+}

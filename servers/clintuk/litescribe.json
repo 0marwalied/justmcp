@@ -1,0 +1,19 @@
+{
+  "name": "LiteScribe",
+  "repo": "https://github.com/ClintUK/litescribe-mcp",
+  "summary_en": "Search, read and act on your LiteScribe recordings: transcripts, summaries, action items, quotes.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.litescribe.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.litescribe/litescribe"
+}

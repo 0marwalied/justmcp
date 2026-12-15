@@ -1,0 +1,19 @@
+{
+  "name": "Brainlets",
+  "repo": "https://github.com/brainlets-ai/brainlets-plugin",
+  "summary_en": "Build, run and debug small AI agents that each live at their own URL.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://brainlets.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.brainlets/brainlets"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Lithtrix — Identity, Memory & Trust for AI Agents",
+  "repo": "https://github.com/lithtrix/lithtrix-mcp",
+  "summary_en": "Sync identity, memory, trust, and swarm primitives for AI agents.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "lithtrix-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "lithtrix-mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.lithtrix/lithtrix-mcp"
+}

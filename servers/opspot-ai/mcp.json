@@ -1,0 +1,19 @@
+{
+  "name": "BetSlip Doctor",
+  "repo": "https://github.com/opspot-ai/betslipdoctor-mcp",
+  "summary_en": "Read, grade, and track a subscriber's betslips with preserved truth and no wager placement.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.betslipdoctor.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.betslipdoctor/mcp"
+}

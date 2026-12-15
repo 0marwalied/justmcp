@@ -1,0 +1,19 @@
+{
+  "name": "OrgGen AI",
+  "repo": "https://github.com/OrgGen-AI/orggen-mcp",
+  "summary_en": "Look up project steering for IT teams: one source of truth people and AI agents share asynchronously.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.orggen.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.orggen/orggen"
+}

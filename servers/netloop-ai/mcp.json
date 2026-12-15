@@ -1,0 +1,19 @@
+{
+  "name": "netloop.ai",
+  "repo": "https://github.com/netloop-ai/netloop-mcp-server",
+  "summary_en": "Control network devices (switches, routers, firewalls) via plain-language queries; read-only by default.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.netloop.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.netloop/mcp"
+}

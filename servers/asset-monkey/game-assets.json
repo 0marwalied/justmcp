@@ -1,0 +1,19 @@
+{
+  "name": "AssetMonkey",
+  "repo": "https://github.com/asset-monkey/assetmonkey-mcp",
+  "summary_en": "Look up game assets from words: 3D models, rigged animated characters, icons, sounds, music, PBR materials.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://assetmonkey.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.assetmonkey/game-assets"
+}

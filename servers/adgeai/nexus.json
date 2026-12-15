@@ -1,0 +1,19 @@
+{
+  "name": "AdgeAI",
+  "repo": "https://github.com/AdgeAi/adge-mcp-skills",
+  "summary_en": "Look up adge Nexus creative intelligence: competitor and own-brand ad insights, personas and scripts.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.adge.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.adge/nexus"
+}

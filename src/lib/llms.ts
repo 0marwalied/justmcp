@@ -102,7 +102,11 @@ ${members}
     })
     .join("\n");
   const skills = SKILLS.map((skill) =>
-    link(skill.name, absolute(`/skills/${skill.slug}/`), `${skill.summary_en} Source: ${skill.source_url}. License: ${skill.license}.`),
+    link(
+      skill.name,
+      absolute(`/skills/${skill.slug}/`),
+      `${skill.summary_en} Source: ${skill.source_url}. License: ${skill.license}.${skill.indexable === false ? " Not indexed." : ""}`,
+    ),
   ).join("\n");
   return `${head}
 ## Collection detail

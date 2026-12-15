@@ -1,0 +1,19 @@
+{
+  "name": "OpenStays Property Passports",
+  "repo": "https://github.com/OSAINOW/openstays-mcp",
+  "summary_en": "Search short-term rentals worldwide and book directly with the owner.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://openstays.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.openstays/property-passports"
+}

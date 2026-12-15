@@ -1,0 +1,19 @@
+{
+  "name": "Dreamlit",
+  "repo": "https://github.com/dreamlit-ai/dreamlit-mcp",
+  "summary_en": "Create, test, publish, and manage Dreamlit notification workflows from AI clients.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.dreamlit.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.dreamlit/mcp"
+}

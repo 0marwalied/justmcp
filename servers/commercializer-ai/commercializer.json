@@ -1,0 +1,19 @@
+{
+  "name": "Commercializer",
+  "repo": "https://github.com/Commercializer-ai/commercializer-mcp",
+  "summary_en": "Control commercial strategy for medical device and life-science companies, read from the governed registers.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://commercializer.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.commercializer/commercializer"
+}

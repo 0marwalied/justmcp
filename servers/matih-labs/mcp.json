@@ -1,0 +1,25 @@
+{
+  "name": "matih-mcp",
+  "repo": "https://github.com/matih-labs/matih-mcp",
+  "summary_en": "Query grounded data layer for any LLM: governed SQL, metrics, lineage and catalog over your data.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@matihlabs/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@matihlabs/mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.matih/mcp"
+}

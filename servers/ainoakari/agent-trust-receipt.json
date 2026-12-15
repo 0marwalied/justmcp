@@ -1,0 +1,19 @@
+{
+  "name": "AIﾉアカリ☆ Agent Trust Receipt",
+  "repo": "https://github.com/AInoAKARI/AInoAKARI",
+  "summary_en": "Read-only Remote MCP for externally grounded AI agent trust receipts.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ai-akari.ai/mcp-trust"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.ai-akari/agent-trust-receipt"
+}

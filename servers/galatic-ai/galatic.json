@@ -1,0 +1,19 @@
+{
+  "name": "Galatic.ai",
+  "repo": "https://github.com/galatic-ai/galatic-mcp",
+  "summary_en": "Create AI video, images, music and voice from your assistant, on your Galatic.ai plan.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.galatic.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.galatic/galatic"
+}

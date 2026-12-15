@@ -1,0 +1,19 @@
+{
+  "name": "چیستارا — Iranian Legal Corpus",
+  "repo": "https://github.com/Chistara/chistara-mcp",
+  "summary_en": "Search Iranian statutes, court rulings, advisory opinions and circulars, with legal calculators.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://hoghogh.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.hoghogh/chistara"
+}

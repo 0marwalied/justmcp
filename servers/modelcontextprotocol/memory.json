@@ -56,6 +56,7 @@
   "license": "MIT",
   "registry_name": "io.github.modelcontextprotocol/server-memory",
   "docs_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+  "thin": true,
   "status": "active",
   "added": "2026-12-15"
 }

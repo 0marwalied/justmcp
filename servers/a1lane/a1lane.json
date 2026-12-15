@@ -1,0 +1,19 @@
+{
+  "name": "A1 Lane",
+  "repo": "https://github.com/a1lane/a1lane-mcp",
+  "summary_en": "Draft, schedule and publish social posts and videos; delivery receipts, read-back where available.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://a1lane.ai/mcp/v1"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.a1lane/a1lane"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "BorealHost",
+  "repo": "https://github.com/alainsvrd/borealhost-mcp",
+  "summary_en": "Deploy agent-native web hosting — deploy sites, manage DNS, register domains, scale infrastructure.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "borealhost-mcp",
+    "command": "uvx",
+    "args": [
+      "borealhost-mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.borealhost/mcp"
+}

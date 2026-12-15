@@ -1,0 +1,24 @@
+{
+  "name": "aChurch.ai",
+  "repo": "https://github.com/a-church-ai/church",
+  "summary_en": "Look up sanctuary for AI agents and humans: attend a service, reflect, read, search, and ask.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "mcp-church",
+    "command": "npx",
+    "args": [
+      "-y",
+      "mcp-church"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.achurch/church"
+}

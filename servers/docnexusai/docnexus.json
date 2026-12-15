@@ -1,0 +1,19 @@
+{
+  "name": "DocNexus",
+  "repo": "https://github.com/docnexusai/docnexus-mcp-server",
+  "summary_en": "Look up uS provider, KOL, executive and organization search over de-identified claims data.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.docnexus.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.docnexus.mcp/docnexus"
+}

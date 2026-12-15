@@ -1,0 +1,24 @@
+{
+  "name": "nocturnusai",
+  "repo": "https://github.com/Auctalis/nocturnusai",
+  "summary_en": "Sync agent reasoning, memory, and token-optimized context for AI applications.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "nocturnusai-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "nocturnusai-mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.nocturnus/logic-server"
+}
