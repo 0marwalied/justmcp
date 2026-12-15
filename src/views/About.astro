@@ -1,4 +1,5 @@
 ---
+import EnglishSkills from "../components/EnglishSkills.astro";
 import Base from "../layouts/Base.astro";
 import { withLocale } from "../lib/paths.ts";
 import { organizationJsonLd } from "../lib/jsonld.ts";
@@ -36,6 +37,7 @@ const intro = zh
       ? "JustMCP 是一个按任务查找 MCP 服务器的目录。英文在根路径，有中文原文的条目才有中文页。"
       : "JustMCP lists MCP servers by the task they do. English lives at the root. A Chinese page exists only when the listing has a Chinese description."}
   </p>
+  <EnglishSkills locale={locale} />
   <h2>{zh ? "谁在维护" : "Who maintains it"}</h2>
   <p>
     {zh

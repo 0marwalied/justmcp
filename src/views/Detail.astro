@@ -10,7 +10,7 @@ import { primaryInstallCommand } from "../lib/install.ts";
 import { alternativesFor, comparesFor } from "../content/matchups.ts";
 import { alternativePath, categoryPath, collectionPath, comparePath, guidePath, serverPath, skillPath, withLocale } from "../lib/paths.ts";
 import { compactJsonLd, faqJsonLd, howToJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
-import { metaDescription, serverAnswer, serverTitle } from "../lib/titles.ts";
+import { fetchLead, metaDescription, serverAnswer, serverTitle } from "../lib/titles.ts";
 import { siteCollections } from "../content/collections.ts";
 import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
@@ -39,8 +39,15 @@ const crumbs = [
   { name: categoryName, href: categoryPath(locale, server.categories[0]) },
   { name, href: serverPath(locale, server) },
 ];
-const title = serverTitle(name, locale);
-const answer = serverAnswer({ name, summary, transport: server.transport, secrets: (server.install.env ?? []).filter((item) => item.secret).map((item) => item.name), locale });
+const listingText = [server.summary_en, server.description_en, server.summary_zh, server.description_zh].filter(Boolean).join(" ");
+const title = serverTitle(name, locale, listingText);
+const command = primaryInstallCommand(server);
+const fetchPage = !zh && server.owner === "modelcontextprotocol" && server.slug === "fetch";
+const fetchSource = (server.docs_url?.startsWith("https://") ? server.docs_url : server.repo) || "";
+const fetchText = fetchPage ? fetchLead({ summary, command, pypi: server.install.pypi }) : "";
+const answer = fetchPage
+  ? fetchText
+  : serverAnswer({ name, summary, transport: server.transport, secrets: (server.install.env ?? []).filter((item) => item.secret).map((item) => item.name), locale });
 const pageUrl = absolute(serverPath(locale, server));
 const listingFaqs = [
   {
@@ -89,7 +96,6 @@ const listingId = `${server.owner}/${server.slug}`;
 const updatedRaw = server.registry_updated || server.last_updated || server.added || "";
 const updatedDay = updatedRaw.slice(0, 10);
 const listed = updatedRaw ? relativeTime(updatedRaw, Date.now(), zh) : "";
-const command = primaryInstallCommand(server);
 const commandId = `install-${server.owner}-${server.slug}`;
 const remote = Boolean(server.install.url && !server.install.command);
 const packages = [server.install.npm, server.install.pypi, server.install.docker].filter(Boolean);
@@ -144,7 +150,14 @@ const sameCategory = related.filter((item) => item.owner !== server.owner || ite
     />
     <h1>{name}</h1>
   </div>
-  <p class="lede">{answer}</p>
+  {fetchPage ? (
+    <p class="lede">
+      {fetchText}{" "}
+      Source: <a href={fetchSource}>{fetchSource.replace(/^https:\/\//, "")}</a>
+    </p>
+  ) : (
+    <p class="lede">{answer}</p>
+  )}
   <div class="tags">
     {openAny && <span class="tag">{zh ? "OpenAny 出品" : "By OpenAny"}</span>}
     {server.source === "community" && <span class="tag plain">{zh ? "社区收录" : "Community listing"}</span>}

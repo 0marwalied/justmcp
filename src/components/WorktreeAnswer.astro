@@ -1,0 +1,27 @@
+---
+import { GIT_WORKTREE_DOCS, worktreeAnswer } from "../content/git-worktree.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = worktreeAnswer(locale);
+---
+
+<section>
+  <h2>{copy.heading}</h2>
+  <p>
+    {copy.intro}
+    {" "}
+    <a href={GIT_WORKTREE_DOCS}>git-scm.com/docs/git-worktree</a>
+  </p>
+  {copy.commands.map((item) => (
+    <div>
+      <h3><code>{item.command}</code></h3>
+      <p>{item.text}</p>
+    </div>
+  ))}
+  <h3>{copy.errorHeading}</h3>
+  <p>{copy.error}</p>
+</section>

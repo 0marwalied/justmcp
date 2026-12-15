@@ -18,21 +18,79 @@ function clipName(name: string, budget: number): string {
   return clean.slice(0, Math.max(1, budget)).trim();
 }
 
-export function serverTitle(name: string, locale: "en" | "zh"): string {
-  const clean = name.replace(/\s+/g, " ").trim();
+/** Collapse a suffix that is already repeated, such as "MCP MCP". */
+function collapseRepeatedMcp(name: string): string {
+  let clean = name.replace(/\s+/g, " ").trim();
+  let previous = "";
+  while (clean && clean !== previous) {
+    previous = clean;
+    clean = clean
+      .replace(/(\s+MCP Server)\s+MCP Server$/i, "$1")
+      .replace(/((?:\s+|-)MCP)\s+MCP$/i, "$1")
+      .trim();
+  }
+  return clean;
+}
+
+/**
+ * Use "Stack Overflow" in an English title only when the listing text already
+ * writes it that way. The stored name may say "Stackoverflow".
+ */
+function stackOverflowName(name: string, listingText: string): string {
+  if (!/\bStack Overflow\b/.test(listingText)) return name;
+  return name.replace(/\bStackoverflow\b/g, "Stack Overflow");
+}
+
+function fitMcpTail(stem: string): string {
+  const suffix = ` MCP${BRAND}`;
+  if (`${stem}${suffix}`.length <= 60) return `${stem}${suffix}`;
+  const budget = 60 - suffix.length - 1;
+  let cut = stem.slice(0, Math.max(1, budget));
+  const space = cut.lastIndexOf(" ");
+  if (space >= 18) cut = cut.slice(0, space);
+  const text = `${cut.trim()}…${suffix}`;
+  return text.length <= 60 ? text : `${text.slice(0, 59).trim()}…`;
+}
+
+function titleLabels(name: string): { server: string; short: string; stem: string } {
+  const clean = collapseRepeatedMcp(name);
+  if (/(?:^|[\s-])MCP Server$/i.test(clean) || /(?:^|[\s-])MCP-Server$/i.test(clean)) {
+    return { server: clean, short: clean.replace(/(?:\s+Server|-Server)$/i, ""), stem: clean.replace(/(?:\s+MCP Server|-MCP-Server)$/i, "") || "MCP" };
+  }
+  if (/(?:^|[\s-])MCP$/i.test(clean)) {
+    return { server: `${clean} Server`, short: clean, stem: clean.replace(/(?:\s+MCP|-MCP)$/i, "") || "MCP" };
+  }
+  return { server: `${clean} MCP Server`, short: `${clean} MCP`, stem: clean || "MCP" };
+}
+
+export function serverTitle(name: string, locale: "en" | "zh", listingText = ""): string {
+  const labeledName = stackOverflowName(name, locale === "en" ? listingText : "");
+  const labels = titleLabels(labeledName);
+  const endedWithMcp = /(?:^|[\s-])MCP(?:\s+Server|-Server)?$/i.test(collapseRepeatedMcp(labeledName));
+  const clipped = endedWithMcp
+    ? fitMcpTail(labels.stem)
+    : `${clipName(labels.stem, 60 - " MCP | JustMCP".length)} MCP${BRAND}`;
   if (locale === "zh") {
     return fitTitle([
-      `${clean} MCP Server：安装配置、工具与认证${BRAND}`,
-      `${clean} MCP：安装与认证${BRAND}`,
-      `${clipName(clean, 60 - " MCP | JustMCP".length)} MCP${BRAND}`,
+      `${labels.server}：安装配置、工具与认证${BRAND}`,
+      `${labels.short}：安装与认证${BRAND}`,
+      clipped,
     ]);
   }
   return fitTitle([
-    `${clean} MCP Server: Setup, Tools & Auth${BRAND}`,
-    `${clean} MCP: Setup & Auth${BRAND}`,
-    `${clean} MCP Server${BRAND}`,
-    `${clipName(clean, 60 - " MCP | JustMCP".length)} MCP${BRAND}`,
+    `${labels.server}: Setup, Tools & Auth${BRAND}`,
+    `${labels.short}: Setup & Auth${BRAND}`,
+    `${labels.server}${BRAND}`,
+    clipped,
   ]);
+}
+
+/** First paragraph for the Fetch listing, using only fields that listing already has. */
+export function fetchLead(input: { summary: string; command: string; pypi?: string }): string {
+  const summary = input.summary.replace(/\s+/g, " ").trim();
+  const command = input.command.replace(/\s+/g, " ").trim();
+  const pkg = input.pypi ? ` The PyPI package is ${input.pypi}.` : "";
+  return `Fetch MCP Server. ${summary} Run ${command}.${pkg}`;
 }
 
 export function skillTitle(name: string, locale: "en" | "zh"): string {
@@ -48,6 +106,34 @@ export function skillTitle(name: string, locale: "en" | "zh"): string {
     `${clean} Agent Skill (SKILL.md)${BRAND}`,
     `${clipName(clean, 60 - " Skill (SKILL.md) | JustMCP".length)} Skill (SKILL.md)${BRAND}`,
   ]);
+}
+
+/**
+ * Chinese titles for the two skill pages that receive English-query traffic.
+ * The Chinese tail is a phrase already present in that skill's summary_zh.
+ */
+const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string) => string }> = {
+  "react-best-practices": {
+    title: `React Best Practices：React 与 Next.js 性能约定${BRAND}`,
+    describe: (summary) => `React Best Practices. ${summary}`,
+  },
+  "using-git-worktrees": {
+    title: `Using Git Worktrees：单独的 git worktree${BRAND}`,
+    describe: (summary) =>
+      `Using Git Worktrees. git worktree add, git worktree list, git worktree remove, git worktree prune. ${summary}`,
+  },
+};
+
+export function skillPageTitle(slug: string, name: string, locale: "en" | "zh"): string {
+  const row = locale === "zh" ? ZH_SKILL_QUERY[slug] : undefined;
+  if (row) return fitTitle([row.title]);
+  return skillTitle(name, locale);
+}
+
+export function skillPageDescription(slug: string, summary: string, locale: "en" | "zh"): string {
+  const row = locale === "zh" ? ZH_SKILL_QUERY[slug] : undefined;
+  if (row) return metaDescription(row.describe(summary));
+  return metaDescription(summary);
 }
 
 export function skillHeading(name: string, locale: "en" | "zh"): string {

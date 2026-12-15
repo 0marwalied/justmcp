@@ -1,4 +1,5 @@
 ---
+import EnglishSkills from "../components/EnglishSkills.astro";
 import Base from "../layouts/Base.astro";
 import ServerCard from "../components/ServerCard.astro";
 import { siteCollections } from "../content/collections.ts";
@@ -50,6 +51,7 @@ const jsonLd = compactJsonLd([
 >
   <h1>{name}</h1>
   <p class="lede">{blurb}</p>
+  <EnglishSkills locale={locale} />
   <p class="muted">{zh ? "默认按信息完整度，再按收录时间。" : "Ordered by completeness, then by the date listed."}</p>
   <div class="grid cards">
     {listings.map((server) => <ServerCard server={server} locale={locale} />)}
