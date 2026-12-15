@@ -71,11 +71,7 @@ url = "https://justmcp.openany.si/mcp"`;
   <h1>{heading}</h1>
   {guide.slug === "codex" ? (
     <>
-      <p class="lede">
-        {zh
-          ? "把 JustMCP 的远程目录加进 Codex：第一条命令来自 OpenAI 的 MCP 文档（--url 表示 Streamable HTTP）。同一份文档把配置写在 ~/.codex/config.toml 的 [mcp_servers.<name>] 表里。"
-          : "Add JustMCP's remote directory to Codex with the command below. OpenAI's MCP docs use --url for a Streamable HTTP server, and they store that server in ~/.codex/config.toml under [mcp_servers.<name>]."}
-      </p>
+      <p class="lede">{lede}</p>
       <CodeBlock id="codex-cli" code={codexCli} zh={zh} />
       <CodeBlock id="codex-toml" code={codexToml} zh={zh} />
       <p>

@@ -1,0 +1,27 @@
+---
+import { skillBySlug } from "../data/skills.ts";
+import { skillDetailPath, skillPath } from "../lib/paths.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const featured = ["react-best-practices", "using-git-worktrees", "browser-testing-with-devtools"]
+  .map((slug) => {
+    const skill = skillBySlug(slug);
+    return skill ? { href: skillDetailPath("en", skill.slug), name: skill.name } : null;
+  })
+  .filter((item): item is { href: string; name: string } => item !== null);
+---
+
+<section class="home-links" aria-label={zh ? "英文技能页" : "English skill pages"}>
+  <h2>{zh ? "英文技能页" : "English skill pages"}</h2>
+  <nav>
+    {featured.map((item) => (
+      <a href={item.href}>{item.name}</a>
+    ))}
+    <a href={skillPath("en")}>Skills</a>
+  </nav>
+</section>

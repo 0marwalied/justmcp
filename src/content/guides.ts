@@ -106,10 +106,12 @@ export const GUIDES: GuideDef[] = [
   },
   {
     slug: "codex",
-    title_en: "Use an MCP server with Codex",
-    title_zh: "在 Codex 里接入 MCP",
-    lede_en: "Codex registers a local stdio server with codex mcp add. Claude Code uses the same command shape with claude mcp add.",
-    lede_zh: "Codex 用 codex mcp add 注册本地 stdio 服务器。Claude Code 用同样的形式：claude mcp add。",
+    title_en: "Add an MCP server to Codex",
+    title_zh: "把 MCP 服务器加到 Codex",
+    lede_en:
+      "Add an MCP server to Codex with codex mcp add. OpenAI's MCP docs use --url for Streamable HTTP. Local stdio uses codex mcp add <name> -- <command>.",
+    lede_zh:
+      "把 MCP 服务器加到 Codex，运行 codex mcp add。OpenAI 的 MCP 文档里，Streamable HTTP 用 --url，本地 stdio 用 codex mcp add <名字> -- <命令>。",
     steps_en: [
       "Install the CLI and Node.js 22 or newer for npx servers.",
       "Export any required secret in the shell first.",

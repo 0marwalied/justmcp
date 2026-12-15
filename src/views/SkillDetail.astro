@@ -4,7 +4,9 @@ import { skillDocument } from "../data/skill-docs.ts";
 import { SKILLS, type Skill } from "../data/skills.ts";
 import { renderSkillMarkdown, skillTreeUrl } from "../lib/skill-md.ts";
 import { compactJsonLd, faqJsonLd, howToJsonLd, sourceCodeJsonLd } from "../lib/jsonld.ts";
-import { metaDescription, skillHeading, skillTitle } from "../lib/titles.ts";
+import WorktreeAnswer from "../components/WorktreeAnswer.astro";
+import { worktreeFaqs } from "../content/git-worktree.ts";
+import { skillHeading, skillPageDescription, skillPageTitle } from "../lib/titles.ts";
 import { skillDetailPath, skillPath, withLocale, guidePath } from "../lib/paths.ts";
 import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
@@ -41,6 +43,7 @@ const skillFaqs = [
     q: zh ? "它是 MCP 服务器吗？" : "Is this an MCP server?",
     a: zh ? "不是。这是一份 SKILL.md，给能读取该文件的客户端使用。" : "No. This is a SKILL.md file for a client that reads that file.",
   },
+  ...(skill.slug === "using-git-worktrees" ? worktreeFaqs(locale) : []),
 ];
 const jsonLd = compactJsonLd([
   sourceCodeJsonLd({
@@ -66,8 +69,8 @@ const jsonLd = compactJsonLd([
 
 <Base
   locale={locale}
-  title={skillTitle(skill.name, locale)}
-  description={metaDescription(summary)}
+  title={skillPageTitle(skill.slug, skill.name, locale)}
+  description={skillPageDescription(skill.slug, summary, locale)}
   canonical={canonicalFor(locale, pagePath)}
   alternates={alternatesFor(pagePath, true)}
   alternateHref={switchHref(locale, pagePath, true)}
@@ -93,7 +96,11 @@ const jsonLd = compactJsonLd([
     </span>
     <h1>{skillHeading(skill.name, locale)}</h1>
   </div>
+  {zh && (
+    <p><a href={skillDetailPath("en", skill.slug)}>English version</a></p>
+  )}
   <p class="lede">{summary}</p>
+  {skill.slug === "using-git-worktrees" && <WorktreeAnswer locale={locale} />}
   <p>
     <a href={withLocale(locale, "/tools/mcp-config-generator/")}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a>
     {GUIDES.slice(0, 4).map((guide) => (
