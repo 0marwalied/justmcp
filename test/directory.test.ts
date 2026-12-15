@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { applyDirectory, taskChipIds, type DirectoryEntry } from "../src/lib/directory.ts";
+import { allListings, listedServerCount } from "../src/lib/load.ts";
 
 function entry(partial: Partial<DirectoryEntry> & Pick<DirectoryEntry, "id" | "tasks">): DirectoryEntry {
   const [owner, slug] = partial.id.split("/");
@@ -111,4 +112,14 @@ test("default All MCP order is newest catalog added date, then slug", () => {
 test("an unknown sidebar value does not drop listings", () => {
   const items = [entry({ id: "acme/one", tasks: ["web search"] })];
   assert.equal(applyDirectory(items, { view: "nope", task: "", q: "" }).length, 1);
+});
+
+test("listed server count is the unique non-deprecated catalog", () => {
+  const ids = new Set(
+    allListings()
+      .filter((server) => server.status !== "deprecated")
+      .map((server) => `${server.owner}/${server.slug}`),
+  );
+  assert.equal(listedServerCount(), ids.size);
+  assert.ok(ids.size > 0);
 });

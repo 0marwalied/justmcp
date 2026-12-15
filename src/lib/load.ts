@@ -142,6 +142,16 @@ export function allListings(): Listing[] {
   return cache;
 }
 
+/** Unique non-deprecated servers in the same catalog `/all` renders. */
+export function listedServerCount(): number {
+  const ids = new Set<string>();
+  for (const item of allListings()) {
+    if (item.status === "deprecated") continue;
+    ids.add(`${item.owner}/${item.slug}`);
+  }
+  return ids.size;
+}
+
 export function categoryBySlug(slug: string): Category | undefined {
   return CATEGORIES.find((item) => item.slug === slug);
 }
