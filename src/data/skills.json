@@ -8313,8 +8313,7 @@
     ],
     "install_command": "npx skills add https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng",
     "updated": "2026-12-13T12:40:03Z",
-    "added": "2026-12-15",
-    "indexable": false
+    "added": "2026-12-15"
   },
   {
     "slug": "animate",
@@ -8334,8 +8333,7 @@
     ],
     "install_command": "npx skills add https://github.com/emilkowalski/skills/tree/main/skills/animate",
     "updated": "2026-12-13T12:40:03Z",
-    "added": "2026-12-15",
-    "indexable": false
+    "added": "2026-12-15"
   },
   {
     "slug": "azure-advisor",
@@ -8355,8 +8353,7 @@
     ],
     "install_command": "npx skills add https://github.com/microsoft/azure-skills/tree/main/.github/plugins/azure-advisor/skills/azure-advisor",
     "updated": "2026-12-10T18:47:29Z",
-    "added": "2026-12-15",
-    "indexable": false
+    "added": "2026-12-15"
   },
   {
     "slug": "ai-seo",
@@ -8397,5 +8394,68 @@
     "install_command": "npx skills add https://github.com/vercel-labs/agent-browser/tree/main/skill-data/core",
     "updated": "2026-12-15T02:25:39Z",
     "added": "2026-12-15"
+  },
+  {
+    "slug": "find-skills",
+    "name": "Find skills",
+    "group": "practice",
+    "summary_en": "Find an installable agent skill for a task, or see if one exists.",
+    "summary_zh": "查找可安装的 Agent skill，或确认某个任务有没有现成的。",
+    "author": "vercel-labs",
+    "repo": "https://github.com/vercel-labs/skills",
+    "path": "skills/find-skills/SKILL.md",
+    "source_url": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/vercel-labs/skills/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/find-skills\ngit clone --depth 1 https://github.com/vercel-labs/skills.git /tmp/vercel-skills\ncp -R /tmp/vercel-skills/skills/find-skills ~/.claude/skills/find-skills\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
+    "updated": "2026-12-15T00:00:00Z",
+    "added": "2026-12-15",
+    "indexable": false
+  },
+  {
+    "slug": "gsap-core",
+    "name": "GSAP core",
+    "group": "design",
+    "summary_en": "Write a GSAP tween, including ease, stagger, and reduced motion.",
+    "summary_zh": "用 GSAP 写补间，包括缓动、错开和减弱动效。",
+    "author": "greensock",
+    "repo": "https://github.com/greensock/gsap-skills",
+    "path": "skills/gsap-core/SKILL.md",
+    "source_url": "https://github.com/greensock/gsap-skills/blob/main/skills/gsap-core/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/greensock/gsap-skills/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/gsap-core\ngit clone --depth 1 https://github.com/greensock/gsap-skills.git /tmp/gsap-skills\ncp -R /tmp/gsap-skills/skills/gsap-core ~/.claude/skills/gsap-core\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/greensock/gsap-skills/tree/main/skills/gsap-core",
+    "updated": "2026-07-29T00:00:00Z",
+    "added": "2026-12-15",
+    "indexable": false
+  },
+  {
+    "slug": "shadcn",
+    "name": "shadcn/ui",
+    "group": "design",
+    "summary_en": "Add, search, and debug shadcn/ui components in a project with components.json.",
+    "summary_zh": "在带 components.json 的项目里添加、搜索和排查 shadcn/ui 组件。",
+    "author": "shadcn-ui",
+    "repo": "https://github.com/shadcn-ui/ui",
+    "path": "skills/shadcn/SKILL.md",
+    "source_url": "https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/shadcn-ui/ui/blob/main/LICENSE.md",
+    "install": "mkdir -p ~/.claude/skills/shadcn\ngit clone --depth 1 https://github.com/shadcn-ui/ui.git /tmp/shadcn-ui\ncp -R /tmp/shadcn-ui/skills/shadcn ~/.claude/skills/shadcn\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/shadcn-ui/ui/tree/main/skills/shadcn",
+    "updated": "2026-12-10T00:00:00Z",
+    "added": "2026-12-15",
+    "indexable": false
   }
 ]
