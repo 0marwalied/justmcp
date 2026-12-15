@@ -12,6 +12,7 @@ import {
   categoryBySlug,
   displayName,
   displaySummary,
+  listedServerCount,
 } from "../lib/load.ts";
 import { allMcpPath, categoryPath, collectionPath, serverPath, withLocale } from "../lib/paths.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
@@ -102,6 +103,7 @@ const entries: DirectoryEntry[] = allListings()
   });
 
 const chips = taskChipIds(entries.map((entry) => entry.tasks));
+const listedCount = listedServerCount();
 const isAllPage = variant === "all";
 const directoryQuery = { view: "all", task: "", q: "" };
 const matchedEntries = applyDirectory(entries, directoryQuery);
@@ -139,16 +141,27 @@ const jsonLd = compactJsonLd([
   jsonLd={jsonLd}
 >
   <section class="hero hero-home">
-    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{zh ? "中立目录" : "A neutral directory"}</p>
-    <h1>
-      {isAllPage ? (
-        zh ? "全部 MCP" : "All MCP"
-      ) : zh ? (
-        <>按<span class="accent">任务</span>找 MCP</>
-      ) : (
-        <>Find an MCP <span class="accent">by the task</span></>
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{zh ? "中立目录" : "A neutral directory"}</p>
+        <h1>
+          {isAllPage ? (
+            zh ? "全部 MCP" : "All MCP"
+          ) : zh ? (
+            <>按<span class="accent">任务</span>找 MCP</>
+          ) : (
+            <>Find an MCP <span class="accent">by the task</span></>
+          )}
+        </h1>
+      </div>
+      {!isAllPage && (
+        <a class="hero-stat" href={allHref}>
+          <span class="hero-stat-rule" aria-hidden="true"></span>
+          <span class="hero-stat-num">{listedCount}</span>
+          <span class="hero-stat-label">{zh ? "已收录 MCP" : "MCP servers listed"}</span>
+        </a>
       )}
-    </h1>
+    </div>
     <form class="search" action={withLocale(locale, "/search/")} method="get" role="search">
       <label class="visually-hidden" for="home-q">{zh ? "搜索" : "Search"}</label>
       <input id="home-q" type="search" name="q" placeholder={zh ? "搜索名称、任务或作者" : "Search name, task, or author"} autocomplete="off" />
