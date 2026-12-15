@@ -1,0 +1,36 @@
+{
+  "name": "Figma MCP",
+  "repo": "https://github.com/figma/mcp-server-guide",
+  "summary_en": "Read a Figma file and write to the canvas through Figma's hosted MCP server.",
+  "description_en": "Figma's public guide documents the hosted MCP server. It names generate_image and upload_assets, and says some read tools are rate limited by plan and seat. This directory has not called the server.",
+  "categories": [
+    "productivity",
+    "developer-tools"
+  ],
+  "tasks": [
+    "figma design",
+    "design to code"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.figma.com/mcp"
+  },
+  "tools": [
+    {
+      "name": "generate_image",
+      "description": "Generate a placeholder image in a Figma file when no source image is available."
+    },
+    {
+      "name": "upload_assets",
+      "description": "Upload an image asset into a Figma file."
+    }
+  ],
+  "limits_en": [
+    "The guide says read tools are rate limited. Starter and some seats are capped per month.",
+    "This directory has not called the server."
+  ],
+  "registry_name": "com.figma.mcp/mcp",
+  "docs_url": "https://developers.figma.com/docs/figma-mcp-server/",
+  "status": "active",
+  "added": "2026-12-15"
+}

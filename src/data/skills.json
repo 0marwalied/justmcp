@@ -6764,5 +6764,145 @@
     "logo_source": "https://github.com/anthropics.png?size=128",
     "updated": "2026-12-04T17:29:03Z",
     "added": "2026-12-10"
+  },
+  {
+    "slug": "impeccable",
+    "name": "Impeccable",
+    "group": "design",
+    "summary_en": "Design, critique, or polish a frontend, including pages and components.",
+    "summary_zh": "设计、检查或打磨前端页面和组件。",
+    "author": "pbakaus",
+    "repo": "https://github.com/pbakaus/impeccable",
+    "path": ".claude/skills/impeccable/SKILL.md",
+    "source_url": "https://github.com/pbakaus/impeccable/blob/main/.claude/skills/impeccable/SKILL.md",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/pbakaus/impeccable/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/impeccable\ngit clone --depth 1 https://github.com/pbakaus/impeccable.git /tmp/impeccable\ncp -R /tmp/impeccable/.claude/skills/impeccable ~/.claude/skills/impeccable\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/pbakaus/impeccable/tree/main/.claude/skills/impeccable",
+    "updated": "2026-12-15T08:11:34Z",
+    "added": "2026-12-15"
+  },
+  {
+    "slug": "humanizer",
+    "name": "Humanizer",
+    "group": "documents",
+    "summary_en": "Rewrite generated-sounding prose so the meaning stays and the voice changes.",
+    "summary_zh": "改写读起来像生成文本的文章，保留原来的意思。",
+    "author": "blader",
+    "repo": "https://github.com/blader/humanizer",
+    "path": "skills/humanizer/SKILL.md",
+    "source_url": "https://github.com/blader/humanizer/blob/main/skills/humanizer/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/blader/humanizer/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/humanizer\ngit clone --depth 1 https://github.com/blader/humanizer.git /tmp/humanizer\ncp -R /tmp/humanizer/skills/humanizer ~/.claude/skills/humanizer\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/blader/humanizer/tree/main/skills/humanizer",
+    "updated": "2026-12-13T07:49:04Z",
+    "added": "2026-12-15"
+  },
+  {
+    "slug": "emil-design-eng",
+    "name": "Design engineering",
+    "group": "design",
+    "summary_en": "Choose interaction details when building or reviewing a UI component.",
+    "summary_zh": "做或审查界面组件时，补上按压、悬停和过渡这些细节。",
+    "author": "emilkowalski",
+    "repo": "https://github.com/emilkowalski/skills",
+    "path": "skills/emil-design-eng/SKILL.md",
+    "source_url": "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/emilkowalski/skills/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/emil-design-eng\ngit clone --depth 1 https://github.com/emilkowalski/skills.git /tmp/emilkowalski-skills\ncp -R /tmp/emilkowalski-skills/skills/emil-design-eng ~/.claude/skills/emil-design-eng\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng",
+    "updated": "2026-12-13T12:40:03Z",
+    "added": "2026-12-15"
+  },
+  {
+    "slug": "animate",
+    "name": "Animate",
+    "group": "design",
+    "summary_en": "Decide whether something should move, then write the animation.",
+    "summary_zh": "先决定要不要动、用什么曲线，再把动画写出来。",
+    "author": "emilkowalski",
+    "repo": "https://github.com/emilkowalski/skills",
+    "path": "skills/animate/SKILL.md",
+    "source_url": "https://github.com/emilkowalski/skills/blob/main/skills/animate/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/emilkowalski/skills/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/animate\ngit clone --depth 1 https://github.com/emilkowalski/skills.git /tmp/emilkowalski-skills\ncp -R /tmp/emilkowalski-skills/skills/animate ~/.claude/skills/animate\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/emilkowalski/skills/tree/main/skills/animate",
+    "updated": "2026-12-13T12:40:03Z",
+    "added": "2026-12-15"
+  },
+  {
+    "slug": "azure-advisor",
+    "name": "Azure Advisor",
+    "group": "development",
+    "summary_en": "Read Azure Advisor recommendations and decide which ones to handle.",
+    "summary_zh": "查看 Azure Advisor 的建议，并判断哪些值得处理。",
+    "author": "microsoft",
+    "repo": "https://github.com/microsoft/azure-skills",
+    "path": ".github/plugins/azure-advisor/skills/azure-advisor/SKILL.md",
+    "source_url": "https://github.com/microsoft/azure-skills/blob/main/.github/plugins/azure-advisor/skills/azure-advisor/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/microsoft/azure-skills/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/azure-advisor\ngit clone --depth 1 https://github.com/microsoft/azure-skills.git /tmp/azure-skills\ncp -R /tmp/azure-skills/.github/plugins/azure-advisor/skills/azure-advisor ~/.claude/skills/azure-advisor\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/microsoft/azure-skills/tree/main/.github/plugins/azure-advisor/skills/azure-advisor",
+    "updated": "2026-12-10T18:47:29Z",
+    "added": "2026-12-15"
+  },
+  {
+    "slug": "ai-seo",
+    "name": "AI search visibility",
+    "group": "documents",
+    "summary_en": "Check whether a site is easy for AI answers to cite, and what to change.",
+    "summary_zh": "检查网站是否容易被 AI 回答引用，以及可以改什么。",
+    "author": "coreyhaines31",
+    "repo": "https://github.com/coreyhaines31/marketingskills",
+    "path": "skills/ai-seo/SKILL.md",
+    "source_url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/ai-seo\ngit clone --depth 1 https://github.com/coreyhaines31/marketingskills.git /tmp/marketingskills\ncp -R /tmp/marketingskills/skills/ai-seo ~/.claude/skills/ai-seo\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo",
+    "updated": "2026-12-14T19:10:48Z",
+    "added": "2026-12-15"
+  },
+  {
+    "slug": "agent-browser",
+    "name": "Agent browser",
+    "group": "development",
+    "summary_en": "Open a page, click, and snapshot it with the agent-browser command.",
+    "summary_zh": "用 agent-browser 打开页面、点击，并截取页面快照。",
+    "author": "vercel-labs",
+    "repo": "https://github.com/vercel-labs/agent-browser",
+    "path": "skill-data/core/SKILL.md",
+    "source_url": "https://github.com/vercel-labs/agent-browser/blob/main/skill-data/core/SKILL.md",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/vercel-labs/agent-browser/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/agent-browser\ngit clone --depth 1 https://github.com/vercel-labs/agent-browser.git /tmp/agent-browser\ncp -R /tmp/agent-browser/skill-data/core ~/.claude/skills/agent-browser\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/vercel-labs/agent-browser/tree/main/skill-data/core",
+    "updated": "2026-12-15T02:25:39Z",
+    "added": "2026-12-15"
   }
 ]

@@ -1,0 +1,36 @@
+{
+  "name": "Sequential Thinking",
+  "repo": "https://github.com/modelcontextprotocol/servers",
+  "subfolder": "src/sequentialthinking",
+  "summary_en": "Break a problem into numbered thoughts the client can revise.",
+  "description_en": "The reference sequential thinking server exposes one tool, sequentialthinking. The README says the thought history lasts for the client's connection. The npm package is @modelcontextprotocol/server-sequential-thinking.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "step through a problem"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@modelcontextprotocol/server-sequential-thinking",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-sequential-thinking"
+    ]
+  },
+  "tools": [
+    {
+      "name": "sequentialthinking",
+      "description": "Record one thinking step, including revisions and branches."
+    }
+  ],
+  "limits_en": [
+    "The thought history lasts as long as the client connection."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.modelcontextprotocol/server-sequential-thinking",
+  "docs_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+  "status": "active",
+  "added": "2026-12-15"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Browser Use",
+  "repo": "https://github.com/browser-use/browser-use",
+  "summary_en": "Drive a browser from the browser-use Python package over MCP.",
+  "description_en": "The README says browser-use --mcp serves the same Python package as an MCP server. pip install browser-use is the documented install. A Browser Use key is used when the run uses their hosted model or cloud browser.",
+  "categories": [
+    "browser-automation"
+  ],
+  "tasks": [
+    "browser automation"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "browser-use",
+    "command": "browser-use",
+    "args": [
+      "--mcp"
+    ]
+  },
+  "limits_en": [
+    "The README documents a cloud browser and a local browser. This directory has not called either.",
+    "A hosted model or cloud browser uses a Browser Use key."
+  ],
+  "license": "MIT",
+  "registry_name": "com.browser-use/browser-use",
+  "docs_url": "https://github.com/browser-use/browser-use",
+  "status": "active",
+  "added": "2026-12-15"
+}

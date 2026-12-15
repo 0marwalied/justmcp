@@ -1,0 +1,50 @@
+{
+  "name": "Notion MCP",
+  "repo": "https://github.com/makenotion/notion-mcp-server",
+  "summary_en": "Query and edit Notion pages from the self-hosted Notion MCP server.",
+  "description_en": "The README says Notion's hosted MCP server is the one they support, and that this repository is a separate self-hosted server they no longer maintain. The package is still @notionhq/notion-mcp-server. The recommended local setup reads NOTION_TOKEN.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "notion pages"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@notionhq/notion-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@notionhq/notion-mcp-server"
+    ],
+    "env": [
+      {
+        "name": "NOTION_TOKEN",
+        "secret": true,
+        "description": "Notion integration token named in the README for the local server."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "query-data-source",
+      "description": "Query a Notion data source with filters and sorts."
+    },
+    {
+      "name": "retrieve-a-data-source",
+      "description": "Read the schema and metadata for a data source."
+    },
+    {
+      "name": "move-page",
+      "description": "Move a page under a different parent."
+    }
+  ],
+  "limits_en": [
+    "The README says this local repository is no longer the supported Notion MCP server.",
+    "The README lists 22 tools. Three are named here."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/makenotion/notion-mcp-server",
+  "status": "active",
+  "added": "2026-12-15"
+}

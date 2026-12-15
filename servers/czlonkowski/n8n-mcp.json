@@ -1,0 +1,59 @@
+{
+  "name": "n8n MCP",
+  "repo": "https://github.com/czlonkowski/n8n-mcp",
+  "summary_en": "Look up n8n nodes and edit workflows on an n8n instance.",
+  "description_en": "The README describes a server that can validate and edit workflows on an n8n instance, and can also answer node questions from a bundled database without a live instance. Instance tools need N8N_API_URL and N8N_API_KEY.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "n8n workflows"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "n8n-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "n8n-mcp"
+    ],
+    "env": [
+      {
+        "name": "N8N_API_URL",
+        "secret": false,
+        "description": "Base URL of the n8n instance. Required for tools that call that instance."
+      },
+      {
+        "name": "N8N_API_KEY",
+        "secret": true,
+        "description": "n8n API key for tools that read or change workflows on the instance."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "validate_workflow",
+      "description": "Check a workflow for unknown nodes, missing fields, and broken connections."
+    },
+    {
+      "name": "n8n_validate_workflow",
+      "description": "Validate a workflow that is already on the n8n instance."
+    },
+    {
+      "name": "n8n_test_workflow",
+      "description": "Run a workflow through its trigger or through n8n's own MCP server."
+    },
+    {
+      "name": "n8n_health_check",
+      "description": "Check that the n8n API is reachable and which features it exposes."
+    }
+  ],
+  "limits_en": [
+    "Writes can change a live workflow. The README says to try important edits on a copy first.",
+    "Some tools need N8N_MCP_ACCESS_TOKEN in addition to the API key."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/czlonkowski/n8n-mcp",
+  "status": "active",
+  "added": "2026-12-15"
+}

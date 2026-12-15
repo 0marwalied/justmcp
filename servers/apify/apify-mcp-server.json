@@ -1,20 +1,26 @@
 {
-  "name": "Apify",
+  "name": "Apify MCP",
   "repo": "https://github.com/apify/apify-mcp-server",
-  "summary_en": "Extract data from any website with thousands of scrapers, crawlers, and automations on Apify Store ⚡.",
+  "summary_en": "Call Apify Actors from Apify's hosted MCP endpoint.",
+  "description_en": "The README recommends the hosted endpoint, which signs in with OAuth or a bearer token. It also documents a local process, npx @apify/actors-mcp-server, which reads APIFY_TOKEN. Actors still run on Apify in both modes.",
   "categories": [
     "search-scraping"
   ],
   "tasks": [
-    "web search",
-    "page extraction"
+    "web scraping",
+    "run actors"
   ],
   "transport": "streamable-http",
   "install": {
     "url": "https://mcp.apify.com/"
   },
+  "limits_en": [
+    "The hosted endpoint uses OAuth or a bearer token. This directory has not called it.",
+    "Actor runs and their stored results stay on the Apify platform."
+  ],
+  "license": "MIT",
   "registry_name": "com.apify/apify-mcp-server",
-  "thin": true,
+  "docs_url": "https://github.com/apify/apify-mcp-server",
   "status": "active",
   "added": "2026-12-07"
 }

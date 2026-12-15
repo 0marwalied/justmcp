@@ -2,7 +2,7 @@
   "name": "Browserbase MCP",
   "repo": "https://github.com/browserbase/mcp-server-browserbase",
   "summary_en": "Connect an MCP client to the hosted Browserbase MCP server.",
-  "description_en": "The README recommends the hosted Browserbase MCP server and also documents a self-hosted package for the same browser tools.",
+  "description_en": "The GitHub repository is archived. Its README still names a hosted Browserbase URL and a self-hosted package for the same browser tools.",
   "categories": [
     "browser-automation"
   ],
@@ -18,6 +18,6 @@
   ],
   "license": "Apache-2.0",
   "docs_url": "https://github.com/browserbase/mcp-server-browserbase",
-  "status": "active",
+  "status": "deprecated",
   "added": "2026-12-12"
 }

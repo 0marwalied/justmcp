@@ -1,0 +1,61 @@
+{
+  "name": "Memory",
+  "repo": "https://github.com/modelcontextprotocol/servers",
+  "subfolder": "src/memory",
+  "summary_en": "Store and search a local knowledge graph of entities and relations.",
+  "description_en": "The reference memory server keeps a local knowledge graph. The README names create_entities, create_relations, add_observations, search_nodes, and read_graph. The file path can be set with MEMORY_FILE_PATH. The npm package is @modelcontextprotocol/server-memory.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "remember facts"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@modelcontextprotocol/server-memory",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-memory"
+    ],
+    "env": [
+      {
+        "name": "MEMORY_FILE_PATH",
+        "secret": false,
+        "required": false,
+        "description": "Optional path of the JSONL graph file. The README default is memory.jsonl in the server directory."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "create_entities",
+      "description": "Create entities in the local knowledge graph."
+    },
+    {
+      "name": "create_relations",
+      "description": "Create relations between existing entities."
+    },
+    {
+      "name": "add_observations",
+      "description": "Add notes to an entity that already exists."
+    },
+    {
+      "name": "search_nodes",
+      "description": "Search entity names, types, and observation text."
+    },
+    {
+      "name": "read_graph",
+      "description": "Read the stored graph, with optional type and observation limits."
+    }
+  ],
+  "limits_en": [
+    "The graph is a local file. This directory has not run the server.",
+    "MEMORY_MAX_ENTITIES, MEMORY_MAX_RELATIONS, and MEMORY_MAX_FILE_BYTES are optional caps."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.modelcontextprotocol/server-memory",
+  "docs_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+  "status": "active",
+  "added": "2026-12-15"
+}

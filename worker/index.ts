@@ -15,6 +15,9 @@ export default {
     if (url.pathname === "/sitemap-pages.xml") {
       return Response.redirect(new URL("/sitemap.xml", url.origin), 301);
     }
+    if (url.pathname === "/servers/midplaneai/gateway" || url.pathname === "/servers/midplaneai/gateway/") {
+      return Response.redirect(new URL("/servers/llmrelevance/gateway/", url.origin), 301);
+    }
     if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
       return handleMcp(request, catalog as McpCatalog);
     }

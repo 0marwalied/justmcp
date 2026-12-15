@@ -1,0 +1,49 @@
+{
+  "name": "Filesystem",
+  "repo": "https://github.com/modelcontextprotocol/servers",
+  "subfolder": "src/filesystem",
+  "summary_en": "Read and write files inside directories passed on the command line.",
+  "description_en": "The reference filesystem server from modelcontextprotocol/servers. It serves the directories named when the process starts. --read-only drops the write tools. The npm package is @modelcontextprotocol/server-filesystem.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "read and write files"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@modelcontextprotocol/server-filesystem",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-filesystem"
+    ]
+  },
+  "tools": [
+    {
+      "name": "write_file",
+      "description": "Write a file inside an allowed directory."
+    },
+    {
+      "name": "edit_file",
+      "description": "Edit a file inside an allowed directory."
+    },
+    {
+      "name": "list_allowed_directories",
+      "description": "List the directories this process is allowed to touch."
+    },
+    {
+      "name": "move_file",
+      "description": "Move a file or directory inside the allowed set."
+    }
+  ],
+  "limits_en": [
+    "The process needs at least one allowed directory path after the package name.",
+    "With --read-only, write tools are not registered."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.modelcontextprotocol/server-filesystem",
+  "docs_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+  "status": "active",
+  "added": "2026-12-15"
+}
