@@ -1,0 +1,19 @@
+{
+  "name": "Lianex — Australian price comparison",
+  "repo": "https://github.com/lianex-ai/lianex-mcp",
+  "summary_en": "Look up cache-only read tools over Lianex's shopping catalogue.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.lianex.ai/api/public/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.lianex/lianex"
+}

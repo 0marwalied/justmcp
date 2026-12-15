@@ -1,0 +1,24 @@
+{
+  "name": "doublespeed — Xcode as an API",
+  "repo": "https://github.com/doublespeed-main/mcp",
+  "summary_en": "Build, test and run iOS apps on a remote Mac from any machine.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@doublespeed/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@doublespeed/mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.doublespeed/mcp"
+}

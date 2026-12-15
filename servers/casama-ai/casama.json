@@ -1,0 +1,25 @@
+{
+  "name": "Casama",
+  "repo": "https://github.com/casama-ai/casama",
+  "summary_en": "Search Casama's docs and API reference, no sign-in.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@casama/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@casama/mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.casama/casama",
+  "subfolder": "packages/mcp"
+}

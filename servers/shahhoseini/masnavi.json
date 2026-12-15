@@ -1,0 +1,19 @@
+{
+  "name": "masnavi-mcp",
+  "repo": "https://github.com/shahhoseini/masnavi-mcp",
+  "summary_en": "Look up rumi's complete Masnavi (25,635 beyts) — search, quote, verify and explain.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://masnavi.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.masnavi/masnavi"
+}

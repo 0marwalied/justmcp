@@ -1,0 +1,19 @@
+{
+  "name": "Nimbase",
+  "repo": "https://github.com/nimbase-hq/nimbase",
+  "summary_en": "Look up registry for your team's agent skills: find, use, save and share them from any agent.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://skills.nimbase.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.nimbase/nimbase"
+}

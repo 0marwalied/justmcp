@@ -1,0 +1,19 @@
+{
+  "name": "Fireflies.ai",
+  "repo": "https://github.com/firefliesai/fireflies-plugin",
+  "summary_en": "Search and analyze meeting transcripts, summaries, soundbites and analytics from Fireflies.ai.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.fireflies.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.fireflies/fireflies"
+}

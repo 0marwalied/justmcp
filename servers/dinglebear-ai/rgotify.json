@@ -1,0 +1,24 @@
+{
+  "name": "Gotify RMCP",
+  "repo": "https://github.com/dinglebear-ai/rgotify",
+  "summary_en": "Look up gotify notifications and app, client, and message management over MCP and CLI.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@dinglebear/rgotify",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@dinglebear/rgotify"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.dinglebear/rgotify"
+}

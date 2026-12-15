@@ -1,0 +1,19 @@
+{
+  "name": "basethread-mcp",
+  "repo": "https://github.com/navbuildz/basethread-mcp",
+  "summary_en": "Look up one shared context your team's AI tools read & write over MCP.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.basethread.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.basethread/basethread"
+}

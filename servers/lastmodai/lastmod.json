@@ -1,0 +1,19 @@
+{
+  "name": "Lastmod",
+  "repo": "https://github.com/lastmodai/plugins",
+  "summary_en": "Manage proof layer for SEO and AI visibility: opportunities, tasks, results.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.lastmod.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.lastmod/lastmod"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Data Dubai — Dubai real estate statistics",
+  "repo": "https://github.com/datadubai/dubai-real-estate-dld",
+  "summary_en": "Query dubai property prices, AED/sqft, sales, rents, yields and projects from DLD registered transactions.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.datadubai.ae/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ae.datadubai/dubai-real-estate"
+}

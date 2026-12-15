@@ -1,0 +1,19 @@
+{
+  "name": "Klipa",
+  "repo": "https://github.com/klipa-ai/klipa-mcp",
+  "summary_en": "Generate edit videos from your AI assistant: AI clips, animated subtitles, transcription, translation.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.klipa.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.klipa/klipa"
+}

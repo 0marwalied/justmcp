@@ -1,0 +1,19 @@
+{
+  "name": "NativePort Rooms",
+  "repo": "https://github.com/nativeport/nativeport-rooms-mcp",
+  "summary_en": "Look up your AI in your team's NativePort rooms: read, write, follow a conversation, prepare a decision.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://rooms.nativeport.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.nativeport/rooms"
+}

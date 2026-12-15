@@ -1,0 +1,19 @@
+{
+  "name": "NetConverter Network Migration",
+  "repo": "https://github.com/valeronlabs/netconverter-skills",
+  "summary_en": "Look up plan, migrate and validate firewall, router and switch configurations with NetConverter.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.netconverter.ai/mcp/v1/"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.netconverter/network-migration"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "tandem",
+  "repo": "https://github.com/frumu-ai/tandem",
+  "summary_en": "Look up remote MCP server for Tandem docs, install guides, SDKs, workflows, and agent setup help.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://tandem.ac/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ac.tandem/docs-mcp"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Soma",
+  "repo": "https://github.com/dinglebear-ai/soma",
+  "summary_en": "Look up rMCP runtime for provider-backed agents with CLI, REST, HTTP MCP, plugins, and scaffold support.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "docker": "ghcr.io/dinglebear-ai/soma:0.10.0"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.dinglebear/soma"
+}

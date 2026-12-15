@@ -1,0 +1,19 @@
+{
+  "name": "AgentPublish",
+  "repo": "https://github.com/tmoreton/agentpublish",
+  "summary_en": "Query email reports to your verified address and check delivery receipts over MCP.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://agentpublish.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.agentpublish/agentpublish"
+}

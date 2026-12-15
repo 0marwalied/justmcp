@@ -1,0 +1,19 @@
+{
+  "name": "Artil — Email, SMS & Messaging for AI Agents",
+  "repo": "https://github.com/artilai/mcp",
+  "summary_en": "Manage give AI agents own email inbox, SMS numbers, and workspace accounts to receive and send messages.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.artil.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.artil/artil"
+}

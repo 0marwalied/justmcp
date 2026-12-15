@@ -1,0 +1,19 @@
+{
+  "name": "PatentReply",
+  "repo": "https://github.com/patentreply/patentreply-mcp",
+  "summary_en": "Search uSPTO prosecution record for your AI.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.patentreply.ai/mcp/v2"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.patentreply/patentreply"
+}

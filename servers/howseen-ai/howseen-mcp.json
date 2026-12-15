@@ -1,0 +1,19 @@
+{
+  "name": "Howseen",
+  "repo": "https://github.com/howseen-ai/howseen-mcp",
+  "summary_en": "Look up how ChatGPT, Gemini, Perplexity and Google AI name your brand, cite sources and rank rivals.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.howseen.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.howseen/howseen-mcp"
+}

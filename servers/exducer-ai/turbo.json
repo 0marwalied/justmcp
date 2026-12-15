@@ -1,0 +1,19 @@
+{
+  "name": "ExducerAI GPU cloud",
+  "repo": "https://github.com/exducer-ai/exducer-agent-kit",
+  "summary_en": "Look up rent whole RTX PRO 6000 Blackwell GPUs in Montréal: quote, book, connect, stop, billing.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://exducer.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.exducer/turbo"
+}

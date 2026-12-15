@@ -1,0 +1,19 @@
+{
+  "name": "Graphlog Career",
+  "repo": "https://github.com/foster-systems/graphlog-career",
+  "summary_en": "Look up career management plugin for your own AI assistant: CVs, cover letters, interviews and more.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://career.graphlog.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.graphlog/career"
+}

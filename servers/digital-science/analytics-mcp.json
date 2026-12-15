@@ -1,0 +1,25 @@
+{
+  "name": "Dimensions Analytics",
+  "repo": "https://github.com/digital-science/dimensions-analytics-mcp",
+  "summary_en": "Search and analyze Dimensions research data: publications, grants, researchers, patents, trials.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@digital-science-dsl/dimensions-analytics-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@digital-science-dsl/dimensions-analytics-mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.dimensions/analytics-mcp",
+  "subfolder": "apps/mcp"
+}

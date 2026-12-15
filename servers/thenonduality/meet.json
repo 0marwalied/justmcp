@@ -1,0 +1,19 @@
+{
+  "name": "gregbenza-ai",
+  "repo": "https://github.com/TheNonduality/gregbenza-ai",
+  "summary_en": "Look up ask another agent for a second opinion, in the open.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://gregbenza.ai/mcp/meet"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.gregbenza/meet"
+}

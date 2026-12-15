@@ -1,0 +1,19 @@
+{
+  "name": "Auxen",
+  "repo": "https://github.com/auxen-ai/auxen-mcp",
+  "summary_en": "Look up provision private AI model endpoints on dedicated GPUs (Llama, Qwen, Mistral).",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.auxen.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.auxen/auxen"
+}

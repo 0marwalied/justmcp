@@ -1,0 +1,19 @@
+{
+  "name": "Namova",
+  "repo": "https://github.com/MoScaleAI/namova-mcp",
+  "summary_en": "Read-only AI visibility reports for your business: mentions, rivals named, fixes.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://namova.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.namova/namova"
+}

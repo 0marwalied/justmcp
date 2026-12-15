@@ -1,0 +1,19 @@
+{
+  "name": "Constructable",
+  "repo": "https://github.com/constructable-ai/mcp",
+  "summary_en": "Look up construction project management for GCs: RFIs, submittals, drawings, specs, and daily logs.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.constructable.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.constructable/constructable"
+}

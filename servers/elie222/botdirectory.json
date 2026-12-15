@@ -1,0 +1,19 @@
+{
+  "name": "botdirectory.ai",
+  "repo": "https://github.com/elie222/botdirectory.ai",
+  "summary_en": "Search, browse, sync, and submit ready-to-use AI agent prompts on botdirectory.ai.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.botdirectory.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.botdirectory/botdirectory"
+}

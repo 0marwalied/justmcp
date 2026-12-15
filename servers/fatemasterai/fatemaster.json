@@ -1,0 +1,19 @@
+{
+  "name": "FateMaster: BaZi & Zi Wei Dou Shu charts",
+  "repo": "https://github.com/fatemasterai/fatemaster-skill",
+  "summary_en": "Look up accurate Chinese astrology charts: BaZi (Four Pillars), Zi Wei Dou Shu and two-person compatibility.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.fatemaster.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.fatemaster/fatemaster"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Hopper Guides",
+  "repo": "https://github.com/hopperlabs-ai-opensource/hopper-guides",
+  "summary_en": "Open guides for building things agents use.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.guides.hopperlabs.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.hopperlabs/guides"
+}

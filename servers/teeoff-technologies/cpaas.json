@@ -1,0 +1,19 @@
+{
+  "name": "CatchMyCall",
+  "repo": "https://github.com/teeoff-technologies/catchmycall-mcp",
+  "summary_en": "Search place calls, send WhatsApp messages, and read call records, contacts, leads and campaigns.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.catchmycall.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.catchmycall/cpaas"
+}

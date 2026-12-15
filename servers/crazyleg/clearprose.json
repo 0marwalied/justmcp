@@ -1,0 +1,19 @@
+{
+  "name": "ClearProse Fact-Locked Prose Rewriter & AI Detector",
+  "repo": "https://github.com/crazyleg/clearprose-mcp",
+  "summary_en": "Look up paragraph AI and synonym-spinner detection plus 5-pass fact-locked prose rewriting (.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://clearprose.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.clearprose/clearprose"
+}

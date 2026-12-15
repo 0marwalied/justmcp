@@ -1,0 +1,19 @@
+{
+  "name": "AI Manga & Anime Generator - Mangii MCP",
+  "repo": "https://github.com/AAAIStudio/mangii-mcp",
+  "summary_en": "Create multi-panel manga stories with Mangii styles, continuity, and API credits.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.mangii.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.mangii/manga"
+}

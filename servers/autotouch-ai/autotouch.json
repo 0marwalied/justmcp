@@ -1,0 +1,19 @@
+{
+  "name": "Autotouch AI",
+  "repo": "https://github.com/Autotouch-AI/autotouch-mcp",
+  "summary_en": "Manage AI sales engagement: research accounts, find contacts, run sequences and tasks from your AI client.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.autotouch.ai/api/connected-apps/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.autotouch/autotouch"
+}

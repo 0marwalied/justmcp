@@ -1,0 +1,24 @@
+{
+  "name": "mocopo",
+  "repo": "https://github.com/jyswee/mocopo",
+  "summary_en": "Look up one remote MCP connection: 39,500+ ranked MCP servers, agent delegation, hosted tool gateway.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "mocopo",
+    "command": "npx",
+    "args": [
+      "-y",
+      "mocopo"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.mocopo/mocopo"
+}

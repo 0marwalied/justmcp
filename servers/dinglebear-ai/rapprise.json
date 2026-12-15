@@ -1,0 +1,24 @@
+{
+  "name": "Apprise RMCP",
+  "repo": "https://github.com/dinglebear-ai/rapprise",
+  "summary_en": "Look up apprise notifications over MCP and CLI with authenticated stdio and HTTP transports.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@dinglebear/rapprise",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@dinglebear/rapprise"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.dinglebear/rapprise"
+}

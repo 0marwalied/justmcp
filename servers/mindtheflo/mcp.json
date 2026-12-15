@@ -1,0 +1,19 @@
+{
+  "name": "notis-skills",
+  "repo": "https://github.com/mindtheflo/notis-skills",
+  "summary_en": "Sync connect AI agents to Notis memory, skills, automations and 1,700+ apps.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.notis.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.notis/mcp"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "CueHuman",
+  "repo": "https://github.com/cuehuman/mcp-server",
+  "summary_en": "Look up ask a human for a decision, a file or form data from an AI agent, and get the answer back.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@cuehuman/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@cuehuman/mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.cuehuman/mcp"
+}

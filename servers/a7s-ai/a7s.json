@@ -1,0 +1,19 @@
+{
+  "name": "A7s Analytics",
+  "repo": "https://github.com/A7s-AI/a7s",
+  "summary_en": "Query web & AI traffic analytics, revenue attribution, GSC SEO radars, and 41 MCP tools for AI agents.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://a7s.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.a7s/a7s"
+}

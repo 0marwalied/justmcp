@@ -1,0 +1,19 @@
+{
+  "name": "Eden Gen",
+  "repo": "https://github.com/Eden-Makers/eden-gen-plugins",
+  "summary_en": "Generate images, video and audio with a price estimate and project budget controls.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://edengen.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.edengen/eden-gen"
+}

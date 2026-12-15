@@ -1,0 +1,19 @@
+{
+  "name": "HeyYumi",
+  "repo": "https://github.com/hmp-dev/heyyumi-mcp",
+  "summary_en": "Find, recommend and book Korean restaurants, cafes and bars (Seoul, Jeju), from verified data.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.heyyumi.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.heyyumi/heyyumi"
+}

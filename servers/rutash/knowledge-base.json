@@ -1,0 +1,19 @@
+{
+  "name": "brainattic",
+  "repo": "https://github.com/rutash/brainattic-mcp",
+  "summary_en": "Look up knowledge base your AI reads and writes, under your rules — over MCP, EU-hosted.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.brainattic.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.brainattic/knowledge-base"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "BenchGecko",
+  "repo": "https://github.com/BenchGecko/datasets",
+  "summary_en": "Query AI model prices per provider, benchmarks, own AI behavior tests and AI economy data, with sources.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://benchgecko.ai/api/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.benchgecko/benchgecko"
+}

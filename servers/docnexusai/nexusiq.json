@@ -1,0 +1,19 @@
+{
+  "name": "DocNexus NexusIQ",
+  "repo": "https://github.com/docnexusai/docnexus-nexusiq-mcp-server",
+  "summary_en": "Look up ask US healthcare claims questions in plain English; get answers with SQL, or reports and decks.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.docnexus.ai/nexusiq/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.docnexus.mcp/nexusiq"
+}

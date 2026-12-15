@@ -1,0 +1,19 @@
+{
+  "name": "oddsockets",
+  "repo": "https://github.com/jyswee/oddsockets",
+  "summary_en": "Look up agent-first real-time messaging over MCP: self-provision channels, publish, history, presence.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.oddsockets.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.oddsockets/remote-mcp"
+}

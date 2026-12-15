@@ -1,0 +1,19 @@
+{
+  "name": "METAG.AI Film Studio",
+  "repo": "https://github.com/metagai/metag-mcp",
+  "summary_en": "Generate quote-first AI film studio: storyboards, keyframe drafts, Shot-1 reels, and 48 kHz 4-stem audio.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.metag.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.metag/metag"
+}

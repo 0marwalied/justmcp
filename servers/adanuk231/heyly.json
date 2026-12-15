@@ -1,0 +1,19 @@
+{
+  "name": "Heyly (Real Phone MCP)",
+  "repo": "https://github.com/adanuk231/heyly-mcp",
+  "summary_en": "Manage AI phone copilot: manage numbers, live calls, transcripts, CRM, memory, and WhatsApp.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.heyly.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.heyly.api/heyly"
+}

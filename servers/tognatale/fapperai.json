@@ -1,0 +1,19 @@
+{
+  "name": "FapperAI",
+  "repo": "https://github.com/tognatale/fapperai-mcp",
+  "summary_en": "Look up chat with adult (18+) AI companions that remember you, send photos and voice notes and run your toy.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.fapper.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.fapper/fapperai"
+}

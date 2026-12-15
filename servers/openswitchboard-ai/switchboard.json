@@ -1,0 +1,19 @@
+{
+  "name": "OpenSwitchboard",
+  "repo": "https://github.com/openswitchboard-ai/server",
+  "summary_en": "Look up your AI posts what you want or have.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.openswitchboard.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.openswitchboard/switchboard"
+}

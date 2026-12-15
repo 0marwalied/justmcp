@@ -1,0 +1,19 @@
+{
+  "name": "Bynor",
+  "repo": "https://github.com/Bynor-S-R-L/bynor-mcp",
+  "summary_en": "Generate social media for brands: editorial plans, on-brand images, scheduling, publishing and analytics.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.bynor.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.bynor/bynor"
+}

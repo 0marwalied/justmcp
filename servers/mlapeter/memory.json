@@ -1,0 +1,24 @@
+{
+  "name": "Counterparts",
+  "repo": "https://github.com/mlapeter/counterparts",
+  "summary_en": "Sync local-first memory for AI: it interprets, forgets on purpose, and keeps a self across sessions.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "counterparts",
+    "command": "npx",
+    "args": [
+      "-y",
+      "counterparts"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.counterparts/memory"
+}

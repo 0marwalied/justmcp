@@ -1,0 +1,19 @@
+{
+  "name": "GrackerAI",
+  "repo": "https://github.com/grackerai/gracker-mcp",
+  "summary_en": "Look up see how ChatGPT, Perplexity, Gemini and Google AI Overviews mention and cite your brand.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://portal.gracker.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.gracker/mcp"
+}

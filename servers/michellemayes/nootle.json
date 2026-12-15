@@ -1,0 +1,19 @@
+{
+  "name": "Nootle",
+  "repo": "https://github.com/michellemayes/nootle",
+  "summary_en": "Read the meetings you share from Nootle, the open-source AI meeting recorder for Mac.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://nootle.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.nootle/nootle"
+}

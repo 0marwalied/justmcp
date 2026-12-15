@@ -1,0 +1,23 @@
+{
+  "name": "Cartesia",
+  "repo": "https://github.com/cartesia-ai/cartesia-mcp",
+  "summary_en": "Look up cartesia voice AI: text-to-speech, speech-to-text, voice cloning, and voice management.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "cartesia-mcp",
+    "command": "uvx",
+    "args": [
+      "cartesia-mcp"
+    ]
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.cartesia/mcp"
+}
