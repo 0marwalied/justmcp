@@ -28,6 +28,42 @@ function stripFrontmatter(markdown: string): string {
   return markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
 }
 
+function cleanOutlineHeading(raw: string): string {
+  return raw
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[`*_]/g, "")
+    .replace(/^\d+\.\s+/, "")
+    .replace(/\s*\((?:critical|high|medium(?:-high)?|low(?:-medium)?)\)\s*$/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * First headings from a SKILL.md, for the "What this skill covers" list.
+ * Numbering and priority markers such as "(CRITICAL)" are removed.
+ * "Full Compiled Document" style headings are left out. Body counts are not copied.
+ */
+export function skillOutline(markdown: string): string[] {
+  const source = stripFrontmatter(markdown).replace(/\r\n/g, "\n");
+  const found: { level: number; text: string }[] = [];
+  let fence = false;
+  for (const line of source.split("\n")) {
+    if (/^```/.test(line)) {
+      fence = !fence;
+      continue;
+    }
+    if (fence) continue;
+    const match = line.match(/^(#{2,3})\s+(.+?)\s*$/);
+    if (!match) continue;
+    const text = cleanOutlineHeading(match[2] || "");
+    if (!text || /full compiled document/i.test(text)) continue;
+    found.push({ level: match[1].length, text });
+  }
+  const h3 = found.filter((item) => item.level === 3);
+  const chosen = h3.length >= 8 ? h3 : found;
+  return chosen.slice(0, 8).map((item) => item.text);
+}
+
 /** Render a SKILL.md body. HTML from the file is escaped. Relative links point at the source tree. */
 export function renderSkillMarkdown(markdown: string, linkBase: string): string {
   const base = linkBase.endsWith("/") ? linkBase : `${linkBase}/`;

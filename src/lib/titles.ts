@@ -52,7 +52,7 @@ function fitMcpTail(stem: string): string {
   return text.length <= 60 ? text : `${text.slice(0, 59).trim()}…`;
 }
 
-function titleLabels(name: string): { server: string; short: string; stem: string } {
+export function titleLabels(name: string): { server: string; short: string; stem: string } {
   const clean = collapseRepeatedMcp(name);
   if (/(?:^|[\s-])MCP Server$/i.test(clean) || /(?:^|[\s-])MCP-Server$/i.test(clean)) {
     return { server: clean, short: clean.replace(/(?:\s+Server|-Server)$/i, ""), stem: clean.replace(/(?:\s+MCP Server|-MCP-Server)$/i, "") || "MCP" };
@@ -61,6 +61,70 @@ function titleLabels(name: string): { server: string; short: string; stem: strin
     return { server: `${clean} Server`, short: clean, stem: clean.replace(/(?:\s+MCP|-MCP)$/i, "") || "MCP" };
   }
   return { server: `${clean} MCP Server`, short: `${clean} MCP`, stem: clean || "MCP" };
+}
+
+const ACRONYMS = new Set(["UI", "API", "PDF", "MCP", "CLI", "SDK", "AWS", "GKE"]);
+
+/** Title-case tokens such as "Ui" become "UI". All-lowercase brand spellings stay. */
+export function fixSkillAcronyms(name: string): string {
+  return name.replace(/\b[A-Za-z]{2,3}\b/g, (word) => {
+    const upper = word.toUpperCase();
+    if (!ACRONYMS.has(upper) || word === word.toLowerCase()) return word;
+    return upper;
+  });
+}
+
+export function serverHeading(name: string, listingText = ""): string {
+  return titleLabels(stackOverflowName(name, listingText)).server;
+}
+
+/** Visible H1. Fetch and Stack Overflow use the query phrase already in the listing. */
+export function serverPageHeading(owner: string, slug: string, name: string, listingText = ""): string {
+  if (owner === "modelcontextprotocol" && slug === "fetch") return "Fetch MCP Server (mcp-server-fetch)";
+  if (owner === "siopenany" && slug === "stackoverflow-question-research-mcp") {
+    return "Stack Overflow Question Research MCP";
+  }
+  return serverHeading(name, listingText);
+}
+
+const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }> = {
+  "stripe/agent-toolkit": {
+    titles: [
+      `Stripe MCP Server (mcp.stripe.com): Setup & OAuth${BRAND}`,
+      `Stripe MCP Server: Hosted Setup & OAuth${BRAND}`,
+    ],
+    description:
+      "Connect an MCP client to Stripe's hosted MCP server at mcp.stripe.com (OAuth). The old agent toolkit packages are deprecated per the stripe/ai README.",
+  },
+  "siopenany/stackoverflow-question-research-mcp": {
+    titles: [
+      `Stack Overflow MCP Server: Search Questions by Tag${BRAND}`,
+      `Stack Overflow MCP: Search Questions by Tag${BRAND}`,
+    ],
+    description:
+      "An MCP server that searches Stack Overflow questions by tag for sourced technical research. stdio, with setup for Claude Code, Cursor, Codex and more.",
+  },
+  "tavily-ai/tavily-mcp": {
+    titles: [`Tavily MCP Server (tavily-mcp): Setup & API Key${BRAND}`],
+    description:
+      "Tavily MCP server (tavily-mcp): web search and page extraction for agents. Needs TAVILY_API_KEY. Setup for Claude Code, Cursor, Codex, VS Code and more.",
+  },
+  "modelcontextprotocol/fetch": {
+    titles: [`Fetch MCP Server (mcp-server-fetch): Setup${BRAND}`],
+  },
+};
+
+export function serverPageTitle(owner: string, slug: string, name: string, locale: "en" | "zh", listingText = ""): string {
+  if (locale === "en") {
+    const row = EN_QUERY_TITLES[`${owner}/${slug}`];
+    if (row) return fitTitle(row.titles);
+  }
+  return serverTitle(name, locale, listingText);
+}
+
+export function serverPageDescription(owner: string, slug: string, locale: "en" | "zh"): string | undefined {
+  if (locale !== "en") return undefined;
+  return EN_QUERY_TITLES[`${owner}/${slug}`]?.description;
 }
 
 export function serverTitle(name: string, locale: "en" | "zh", listingText = ""): string {
@@ -94,7 +158,7 @@ export function fetchLead(input: { summary: string; command: string; pypi?: stri
 }
 
 export function skillTitle(name: string, locale: "en" | "zh"): string {
-  const clean = name.replace(/\s+/g, " ").trim();
+  const clean = fixSkillAcronyms(name.replace(/\s+/g, " ").trim());
   if (locale === "zh") {
     return fitTitle([
       `${clean} Agent Skill（SKILL.md）安装与用法${BRAND}`,
@@ -103,8 +167,9 @@ export function skillTitle(name: string, locale: "en" | "zh"): string {
     ]);
   }
   return fitTitle([
-    `${clean} Agent Skill (SKILL.md)${BRAND}`,
-    `${clipName(clean, 60 - " Skill (SKILL.md) | JustMCP".length)} Skill (SKILL.md)${BRAND}`,
+    `${clean} Agent Skill: Install & Use${BRAND}`,
+    `${clean} Agent Skill${BRAND}`,
+    `${clipName(clean, 60 - " Skill | JustMCP".length)} Skill${BRAND}`,
   ]);
 }
 
@@ -115,7 +180,8 @@ export function skillTitle(name: string, locale: "en" | "zh"): string {
 const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string) => string }> = {
   "react-best-practices": {
     title: `React Best Practices：React 与 Next.js 性能约定${BRAND}`,
-    describe: (summary) => `React Best Practices. ${summary}`,
+    describe: (summary) =>
+      `React Best Practices (Vercel): React and Next.js performance rules ranked by impact. ${summary}`,
   },
   "using-git-worktrees": {
     title: `Using Git Worktrees：单独的 git worktree${BRAND}`,
@@ -124,22 +190,95 @@ const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string
   },
 };
 
+const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> = {
+  "react-best-practices": {
+    titles: [
+      `React Best Practices Agent Skill for React & Next.js${BRAND}`,
+      `React Best Practices Skill (Vercel)${BRAND}`,
+    ],
+    description:
+      "Vercel's React Best Practices as an Agent Skill: React and Next.js performance rules ranked by impact, from eliminating waterfalls to bundle size.",
+  },
+  "using-git-worktrees": {
+    titles: [
+      `Git Worktree Commands & Agent Skill (Using Git Worktrees)${BRAND}`,
+      `Git Worktree: add, list, remove (Agent Skill)${BRAND}`,
+    ],
+    description:
+      "git worktree add, list, remove and prune explained, plus the 'already used by worktree' error. An Agent Skill that keeps the main checkout untouched.",
+  },
+  "frameworks-on-cloudflare": {
+    titles: [`Frameworks on Cloudflare Workers Agent Skill${BRAND}`],
+    description: "",
+  },
+};
+
+const EN_SKILL_HEADING: Record<string, string> = {
+  "react-best-practices": "React Best Practices (Vercel Agent Skill)",
+  "using-git-worktrees": "Git worktree: Using Git Worktrees skill",
+};
+
 export function skillPageTitle(slug: string, name: string, locale: "en" | "zh"): string {
+  if (locale === "en") {
+    const row = EN_SKILL_QUERY[slug];
+    if (row) return fitTitle(row.titles);
+  }
   const row = locale === "zh" ? ZH_SKILL_QUERY[slug] : undefined;
   if (row) return fitTitle([row.title]);
   return skillTitle(name, locale);
 }
 
 export function skillPageDescription(slug: string, summary: string, locale: "en" | "zh"): string {
+  if (locale === "en") {
+    const row = EN_SKILL_QUERY[slug];
+    if (row?.description) return metaDescription(row.description);
+  }
   const row = locale === "zh" ? ZH_SKILL_QUERY[slug] : undefined;
   if (row) return metaDescription(row.describe(summary));
   return metaDescription(summary);
 }
 
+/** English document title with the brand suffix removed, for the zh language switch. */
+export function skillTitlePlain(slug: string, name: string): string {
+  return skillPageTitle(slug, name, "en").replace(/\s*\|\s*JustMCP\s*$/, "");
+}
+
 export function skillHeading(name: string, locale: "en" | "zh"): string {
-  const clean = name.replace(/\s+/g, " ").trim();
+  const clean = fixSkillAcronyms(name.replace(/\s+/g, " ").trim());
   if (locale === "zh") return `${clean} Agent Skill（SKILL.md）`;
   return clean;
+}
+
+export function skillPageHeading(slug: string, name: string, locale: "en" | "zh"): string {
+  if (locale === "en" && EN_SKILL_HEADING[slug]) return EN_SKILL_HEADING[slug];
+  return skillHeading(name, locale);
+}
+
+export function skillIntro(input: {
+  name: string;
+  author: string;
+  license: string;
+  summary: string;
+  locale: "en" | "zh";
+}): string {
+  const name = fixSkillAcronyms(input.name.replace(/\s+/g, " ").trim());
+  const summary = input.summary.replace(/\s+/g, " ").trim().replace(/[.。]+$/, "");
+  if (input.locale === "zh") {
+    return `${name} 是来自 ${input.author} 的 Agent Skill（一份 SKILL.md 目录），许可为 ${input.license}。${summary}。用下面的命令安装。它不是 MCP 服务器。`;
+  }
+  return `${name} is an Agent Skill (a SKILL.md folder) from ${input.author}, licensed ${input.license}. ${summary}. Install it with the command below. It is not an MCP server.`;
+}
+
+export function homeTitle(locale: "en" | "zh"): string {
+  if (locale === "zh") return "JustMCP：按任务找 MCP 服务器";
+  return "JustMCP (Just MCP): Find an MCP Server by Task";
+}
+
+export function categoryPageTitle(slug: string, name: string, locale: "en" | "zh"): string {
+  if (locale === "en" && slug === "leads-companies-jobs") {
+    return fitTitle([`Company, Lead & Job Research MCP Servers${BRAND}`]);
+  }
+  return `${name} — JustMCP`;
 }
 
 function plainName(name: string): string {
@@ -259,6 +398,6 @@ export function serverAnswer(input: {
     input.locale === "zh"
       ? "本站写了 Claude Desktop、Claude Code、Cursor、Codex、VS Code、Windsurf、Cline、Kiro 和 TRAE 的配置。"
       : "JustMCP has setup guides for Claude Desktop, Claude Code, Cursor, Codex, VS Code, Windsurf, Cline, Kiro, and TRAE.";
-  if (input.locale === "zh") return `${input.name}：${summary}。${transport}${auth}${clients}`;
-  return `${input.name}: ${summary}. ${transport} ${auth} ${clients}`;
+  if (input.locale === "zh") return `${summary}。${clients}${transport}${auth}`;
+  return `${summary}. ${clients} ${transport} ${auth}`;
 }

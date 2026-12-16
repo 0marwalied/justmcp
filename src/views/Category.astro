@@ -7,6 +7,7 @@ import { categoryIndexable, displayName, listingsInCategory, type Category } fro
 import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { categoryPath, collectionPath, serverPath } from "../lib/paths.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { categoryPageTitle } from "../lib/titles.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -19,6 +20,12 @@ const path = categoryPath("en", category.slug);
 const listings = listingsInCategory(category.slug);
 const name = zh ? category.name_zh : category.name_en;
 const blurb = zh ? category.blurb_zh : category.blurb_en;
+const blurbSentence = /[.。]$/.test(blurb) ? blurb : `${blurb}${zh ? "。" : "."}`;
+const lede =
+  category.slug === "leads-companies-jobs"
+    ? `${blurbSentence} ${zh ? `分类名称是${name}。` : `The category name is ${name}.`}`
+    : blurb;
+const stripe = listings.find((server) => server.owner === "stripe" && server.slug === "agent-toolkit" && server.indexable);
 const related = siteCollections().filter((collection) =>
   collection.members.some((member) => listings.some((item) => `${item.owner}/${item.slug}` === member.id)),
 );
@@ -37,7 +44,7 @@ const jsonLd = compactJsonLd([
 
 <Base
   locale={locale}
-  title={`${name} — JustMCP`}
+  title={categoryPageTitle(category.slug, name, locale)}
   description={blurb}
   canonical={canonicalFor(locale, path)}
   alternates={alternatesFor(path, true)}
@@ -50,7 +57,14 @@ const jsonLd = compactJsonLd([
   ]}
 >
   <h1>{name}</h1>
-  <p class="lede">{blurb}</p>
+  <p class="lede">{lede}</p>
+  {category.slug === "finance-crypto" && stripe && (
+    <p>
+      <a href={serverPath(locale, stripe)}>{displayName(stripe, locale)}</a>
+      {zh ? "：" : ": "}
+      {zh && stripe.summary_zh ? stripe.summary_zh : stripe.summary_en}
+    </p>
+  )}
   <EnglishSkills locale={locale} />
   <p class="muted">{zh ? "默认按信息完整度，再按收录时间。" : "Ordered by completeness, then by the date listed."}</p>
   <div class="grid cards">

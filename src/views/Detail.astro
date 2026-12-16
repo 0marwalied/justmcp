@@ -8,9 +8,10 @@ import Views from "../components/Views.astro";
 import { categoryBySlug, displayName, relatedListings, type Listing } from "../lib/load.ts";
 import { primaryInstallCommand } from "../lib/install.ts";
 import { alternativesFor, comparesFor } from "../content/matchups.ts";
-import { alternativePath, categoryPath, collectionPath, comparePath, guidePath, serverPath, skillPath, withLocale } from "../lib/paths.ts";
+import { alternativePath, categoryPath, collectionPath, comparePath, guidePath, serverPath, skillDetailPath, skillPath, withLocale } from "../lib/paths.ts";
+import { relatedSkillsForListing } from "../content/skill-mcp-links.ts";
 import { compactJsonLd, faqJsonLd, howToJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
-import { fetchLead, metaDescription, serverAnswer, serverTitle } from "../lib/titles.ts";
+import { fetchLead, metaDescription, serverAnswer, serverPageDescription, serverPageHeading, serverPageTitle } from "../lib/titles.ts";
 import { siteCollections } from "../content/collections.ts";
 import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
@@ -40,14 +41,16 @@ const crumbs = [
   { name, href: serverPath(locale, server) },
 ];
 const listingText = [server.summary_en, server.description_en, server.summary_zh, server.description_zh].filter(Boolean).join(" ");
-const title = serverTitle(name, locale, listingText);
+const title = serverPageTitle(server.owner, server.slug, name, locale, listingText);
+const heading = serverPageHeading(server.owner, server.slug, name, listingText);
 const command = primaryInstallCommand(server);
 const fetchPage = !zh && server.owner === "modelcontextprotocol" && server.slug === "fetch";
 const fetchSource = (server.docs_url?.startsWith("https://") ? server.docs_url : server.repo) || "";
 const fetchText = fetchPage ? fetchLead({ summary, command, pypi: server.install.pypi }) : "";
+const queryDescription = serverPageDescription(server.owner, server.slug, locale);
 const answer = fetchPage
   ? fetchText
-  : serverAnswer({ name, summary, transport: server.transport, secrets: (server.install.env ?? []).filter((item) => item.secret).map((item) => item.name), locale });
+  : queryDescription || serverAnswer({ name, summary, transport: server.transport, secrets: (server.install.env ?? []).filter((item) => item.secret).map((item) => item.name), locale });
 const pageUrl = absolute(serverPath(locale, server));
 const listingFaqs = [
   {
@@ -71,6 +74,38 @@ const listingFaqs = [
     a: zh ? "没有。安装核对和连接握手不等于调用工具。" : "No. An install check or a connection handshake is not a tool call.",
   },
 ];
+const fetchFaqs =
+  server.owner === "modelcontextprotocol" && server.slug === "fetch"
+    ? [
+        {
+          q: zh ? "这是官方的 Fetch MCP 服务器吗？" : "Is this the official Fetch MCP server?",
+          a: zh
+            ? "它在 modelcontextprotocol/servers 仓库里。本条目的 repo 字段就是这个仓库。"
+            : "It is in the modelcontextprotocol/servers repo, which this listing's repo field confirms.",
+        },
+        {
+          q: zh ? "怎么运行？" : "How do I run it?",
+          a: command,
+        },
+      ]
+    : [];
+const tavilyFaqs =
+  server.owner === "tavily-ai" && server.slug === "tavily-mcp"
+    ? [
+        {
+          q: zh ? "tavily-mcp 是什么？" : "What is tavily-mcp?",
+          a: zh
+            ? "tavily-mcp 是 Tavily MCP 服务器的 npm 包名。它搜索网页并提取页面内容。"
+            : "tavily-mcp is the npm package for the Tavily MCP server. It searches the web and extracts page content.",
+        },
+        {
+          q: zh ? "Tavily MCP 需要哪个密钥？" : "Which key does Tavily MCP need?",
+          a: "TAVILY_API_KEY",
+        },
+      ]
+    : [];
+const extraFaqs = [...fetchFaqs, ...tavilyFaqs];
+const relatedSkills = relatedSkillsForListing(server);
 const jsonLd = compactJsonLd([
   softwareAppJsonLd({
     name,
@@ -81,7 +116,7 @@ const jsonLd = compactJsonLd([
     license: server.license,
     dateModified: (server.last_updated || server.registry_updated || server.added || "").slice(0, 10) || undefined,
   }),
-  faqJsonLd(listingFaqs),
+  faqJsonLd([...listingFaqs, ...extraFaqs]),
   howToJsonLd({
     name: zh ? `安装 ${name}` : `Install ${name}`,
     description: answer,
@@ -148,7 +183,7 @@ const sameCategory = related.filter((item) => item.owner !== server.owner || ite
       webp={server.logo_webp}
       localOnly={server.source === "community"}
     />
-    <h1>{name}</h1>
+    <h1>{heading}</h1>
   </div>
   {fetchPage ? (
     <p class="lede">
@@ -266,6 +301,9 @@ const sameCategory = related.filter((item) => item.owner !== server.owner || ite
     {GUIDES.map((guide) => (
       <li><a href={guidePath(locale, guide.slug)}>{zh ? guide.title_zh : guide.title_en}</a></li>
     ))}
+    {relatedSkills.map((skill) => (
+      <li><a href={skillDetailPath(locale, skill.slug)}>{skill.name}</a></li>
+    ))}
     <li><a href={skillPath(locale)}>{zh ? "Skills" : "Skills"}</a></li>
     <li><a href={withLocale(locale, `/tools/mcp-config-generator/?server=${server.owner}/${server.slug}`)}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a></li>
   </ul>
@@ -346,15 +384,31 @@ const sameCategory = related.filter((item) => item.owner !== server.owner || ite
         </section>
       )}
 
-      {server.faq && server.faq.length > 0 && (
+      {((server.faq && server.faq.length > 0) || extraFaqs.length > 0) && (
         <section>
           <h2>{zh ? "常见问题" : "Questions"}</h2>
-          {server.faq.filter((item) => item?.q && item?.a).map((item) => (
+          {(server.faq || []).filter((item) => item?.q && item?.a).map((item) => (
             <div>
               <h3>{zh && item.q_zh ? item.q_zh : item.q}</h3>
               <p>{zh && item.a_zh ? item.a_zh : item.a}</p>
             </div>
           ))}
+          {extraFaqs.map((item) => (
+            <div>
+              <h3>{item.q}</h3>
+              <p>{item.a}</p>
+            </div>
+          ))}
+        </section>
+      )}
+      {relatedSkills.length > 0 && (
+        <section>
+          <h2>{zh ? "相关技能" : "Related skills"}</h2>
+          <ul class="list">
+            {relatedSkills.map((skill) => (
+              <li><a href={skillDetailPath(locale, skill.slug)}>{skill.name}</a></li>
+            ))}
+          </ul>
         </section>
       )}
 

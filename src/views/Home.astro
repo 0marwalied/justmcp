@@ -17,6 +17,7 @@ import {
 } from "../lib/load.ts";
 import { allMcpPath, categoryPath, collectionPath, serverPath, withLocale } from "../lib/paths.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { homeTitle } from "../lib/titles.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -34,9 +35,7 @@ const title =
     ? zh
       ? "全部 MCP — JustMCP"
       : "All MCP — JustMCP"
-    : zh
-      ? "JustMCP：按任务找 MCP 服务器"
-      : "JustMCP — find an MCP server by task";
+    : homeTitle(locale);
 const description =
   variant === "all"
     ? zh
@@ -154,6 +153,13 @@ const jsonLd = compactJsonLd([
             <>Find an MCP <span class="accent">by the task</span></>
           )}
         </h1>
+        {!isAllPage && (
+          <p class="lede">
+            {zh
+              ? "JustMCP（也写作 Just MCP）是一个中立、公开的 MCP 服务器目录。"
+              : "JustMCP (also written Just MCP) is a neutral, open directory of MCP servers."}
+          </p>
+        )}
       </div>
       {!isAllPage && (
         <a class="hero-stat" href={allHref}>

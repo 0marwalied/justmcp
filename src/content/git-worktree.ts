@@ -6,6 +6,8 @@ export const GIT_WORKTREE_DOCS = "https://git-scm.com/docs/git-worktree";
 export interface WorktreeCommand {
   command: string;
   text: string;
+  /** Concrete command from the git-worktree manual. */
+  example: string;
 }
 
 export interface WorktreeCopy {
@@ -25,18 +27,22 @@ const commandsEn: WorktreeCommand[] = [
   {
     command: "git worktree add <path>",
     text: "Creates a linked worktree at <path> and checks a commit out there. In the manual's example, git worktree add ../hotfix creates branch hotfix and checks it out at ../hotfix. If that branch already exists and is checked out in another worktree, add refuses to create the worktree unless --force is used.",
+    example: "git worktree add ../hotfix -b hotfix",
   },
   {
     command: "git worktree list",
     text: "Lists each worktree. The main worktree is first, then each linked worktree. The line includes the checked-out revision and branch, or detached HEAD when there is no branch.",
+    example: "git worktree list",
   },
   {
     command: "git worktree remove <worktree>",
     text: "Removes a linked worktree. Only a clean worktree can be removed: no untracked files and no changes to tracked files. An unclean worktree, or one with submodules, can be removed with --force. The main worktree cannot be removed.",
+    example: "git worktree remove ../hotfix",
   },
   {
     command: "git worktree prune",
     text: "Removes worktree information in $GIT_DIR/worktrees when the working tree is missing. The manual says to run this after a working tree was deleted without git worktree remove.",
+    example: "git worktree prune",
   },
 ];
 
@@ -44,18 +50,22 @@ const commandsZh: WorktreeCommand[] = [
   {
     command: "git worktree add <path>",
     text: "在 <path> 创建一个链接工作树并检出一个提交。手册中的例子 git worktree add ../hotfix 会新建分支 hotfix，并在 ../hotfix 检出。如果这个分支已经存在，并且已经在另一个工作树里检出，add 会拒绝创建，除非加上 --force。",
+    example: "git worktree add ../hotfix -b hotfix",
   },
   {
     command: "git worktree list",
     text: "列出每个工作树。主工作树在最前，后面是每个链接工作树。每一行包含当前修订和分支；没有分支时显示 detached HEAD。",
+    example: "git worktree list",
   },
   {
     command: "git worktree remove <worktree>",
     text: "删除一个链接工作树。默认只能删除干净的工作树：没有未跟踪文件，已跟踪文件也没有改动。不干净的工作树，或带有子模块的工作树，要加 --force。主工作树不能删除。",
+    example: "git worktree remove ../hotfix",
   },
   {
     command: "git worktree prune",
     text: "当工作树目录已经不在时，删除 $GIT_DIR/worktrees 里对应的记录。手册说明：工作树如果不是用 git worktree remove 删掉的，就运行这条命令清理残留信息。",
+    example: "git worktree prune",
   },
 ];
 
@@ -95,11 +105,19 @@ export function worktreeFaqs(locale: Locale): WorktreeFaq[] {
       { q: "git worktree add 做什么？", a: add },
       { q: "git worktree list、git worktree remove、git worktree prune 做什么？", a: `${list} ${remove} ${prune}` },
       { q: "'<branch>' is already used by worktree at '<path>' 是什么意思？", a: copy.error },
+      {
+        q: "git worktree 和 git checkout 有什么不同？",
+        a: "链接工作树是第二个工作目录，所以不用切换主检出。一个分支在一个工作树里检出后，不能在另一个工作树里再检出。这就是下面说明的报错。",
+      },
     ];
   }
   return [
     { q: "What does git worktree add do?", a: add },
     { q: "What do git worktree list, git worktree remove, and git worktree prune do?", a: `${list} ${remove} ${prune}` },
     { q: "What does '<branch>' is already used by worktree at '<path>' mean?", a: copy.error },
+    {
+      q: "How is git worktree different from git checkout?",
+      a: "A linked worktree gives a second working directory, so you do not switch the main checkout. A branch checked out in one worktree cannot be checked out in another, which is the error explained below.",
+    },
   ];
 }

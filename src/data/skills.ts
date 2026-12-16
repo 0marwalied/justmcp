@@ -1,4 +1,4 @@
-import raw from "./skills.json";
+import raw from "./skills.json" with { type: "json" };
 
 export interface Skill {
   slug: string;
