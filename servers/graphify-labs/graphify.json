@@ -1,13 +1,13 @@
 {
   "name": "graphify",
   "repo": "https://github.com/Graphify-Labs/graphify",
-  "summary_en": "Query a codebase knowledge graph from Graphify's hosted MCP endpoint.",
-  "description_en": "Query a codebase knowledge graph from Graphify's hosted MCP endpoint. The README gives the hosted endpoint in the install block. This directory has not run the server.",
+  "summary_en": "Query a Graphify code graph over the hosted MCP endpoint, or run the local stdio server.",
+  "description_en": "The README connects Claude Code with claude mcp add --transport http and the URL in the install block, and Codex with codex mcp add. Gemini CLI uses the Graphify-gemini-extension repository. A local alternative is uv tool install of the graphifyy mcp extra, then graphify-mcp against your own graph file. The hosted connection's tool table names query_graph, affected, shortest_path, get_node, get_neighbors, get_community, god_nodes, get_section, and graph_stats, plus pull-request helpers list_prs, get_pr_impact, and triage_prs. query_graph accepts a seeds parameter to start from known nodes. This directory has not called the server.",
   "categories": [
     "developer-tools"
   ],
   "tasks": [
-    "developer tools"
+    "code graph query"
   ],
   "transport": "streamable-http",
   "install": {
@@ -17,5 +17,78 @@
   "status": "active",
   "added": "2026-12-16",
   "license": "Apache-2.0",
-  "thin": true
+  "tools": [
+    {
+      "name": "query_graph",
+      "description": "Ask in natural language and get the relevant subgraph. Pass seeds to start from known nodes."
+    },
+    {
+      "name": "affected",
+      "description": "Reverse traversal: what breaks if you change a node, symbol, or file."
+    },
+    {
+      "name": "shortest_path",
+      "description": "Trace how two nodes connect."
+    },
+    {
+      "name": "get_node",
+      "description": "Look up one node in the graph."
+    },
+    {
+      "name": "get_neighbors",
+      "description": "Look up what a node touches."
+    },
+    {
+      "name": "get_community",
+      "description": "Read a detected cluster in the graph."
+    },
+    {
+      "name": "god_nodes",
+      "description": "Read the most-connected hubs in the graph."
+    },
+    {
+      "name": "get_section",
+      "description": "Read a labeled region of the graph."
+    },
+    {
+      "name": "graph_stats",
+      "description": "Size, languages, and edge breakdown of the graph."
+    },
+    {
+      "name": "list_prs",
+      "description": "List pull requests so an agent can review them with graph context."
+    },
+    {
+      "name": "get_pr_impact",
+      "description": "Read the graph impact of a pull request."
+    },
+    {
+      "name": "triage_prs",
+      "description": "Triage pull requests using graph context."
+    }
+  ],
+  "example_prompts": [
+    "Query this repository's graph for the function that writes the config file.",
+    "What breaks if I change this symbol? Use the affected tool.",
+    "Show the shortest path between these two nodes in the graph."
+  ],
+  "faq": [
+    {
+      "q": "How does Claude Code connect?",
+      "a": "The README uses claude mcp add --transport http with the hosted URL in the install block. Codex uses codex mcp add with that same URL."
+    },
+    {
+      "q": "Is there a local server?",
+      "a": "Yes. The README says to install the graphifyy mcp extra and run graphify-mcp against your own graph file. A local server still needs a Graphify install and a graph. The hosted connection can serve a graph that is not in the client working directory."
+    },
+    {
+      "q": "What does query_graph take?",
+      "a": "The README says it answers a natural-language question with the relevant subgraph, and that seeds starts the search from known nodes."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not called this server.",
+    "The README says CLI skill instructions and MCP tool instructions are different setups. A missing tool means the connection or the local install is wrong, not that the other setup's instructions apply.",
+    "Query budget and depth settings in the project file do not change the MCP server's defaults."
+  ]
 }

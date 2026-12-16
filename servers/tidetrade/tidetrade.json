@@ -12,6 +12,7 @@
   "install": {
     "url": "https://tidetrade.app/mcp"
   },
+  "description_en": "The README documents a hosted streamable HTTP server and says there is nothing to install. The endpoint in the install block answers HEAD and GET with HTTP 405 and allows POST and OPTIONS. This directory has not called the server.",
   "registry_name": "app.tidetrade/tidetrade",
   "thin": true,
   "status": "active",

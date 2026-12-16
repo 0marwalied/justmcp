@@ -1,0 +1,26 @@
+{
+  "name": "Next AI Draw.io",
+  "repo": "https://github.com/DayuanJiang/next-ai-draw-io",
+  "summary_en": "Draw and edit diagrams from an MCP client with the Next AI Draw.io server package.",
+  "description_en": "The README starts the MCP server with npx @next-ai-drawio/mcp-server@latest for Claude Code, Cursor, Codex, and VS Code. The same repository also ships a web app and a desktop app. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "diagram editing"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@next-ai-drawio/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@next-ai-drawio/mcp-server@latest"
+    ]
+  },
+  "docs_url": "https://github.com/DayuanJiang/next-ai-draw-io",
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

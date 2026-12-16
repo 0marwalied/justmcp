@@ -1,0 +1,28 @@
+{
+  "name": "Loom",
+  "repo": "https://github.com/ClickHouse/loom",
+  "summary_en": "Run the self-hosted Loom server and connect an agent to its local MCP endpoint.",
+  "description_en": "The README recreates the server with docker compose from the directory the installer created under the home folder. A personal install then connects the agent to the local HTTP MCP endpoint on port 7777. Model and embedding keys are set in that install's settings, not by this directory. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "agent memory"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "command": "docker",
+    "args": [
+      "compose",
+      "up",
+      "-d",
+      "--force-recreate",
+      "loom"
+    ]
+  },
+  "docs_url": "https://github.com/ClickHouse/loom",
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

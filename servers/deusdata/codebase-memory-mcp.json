@@ -1,0 +1,27 @@
+{
+  "name": "codebase-memory-mcp",
+  "repo": "https://github.com/DeusData/codebase-memory-mcp",
+  "summary_en": "Index a local codebase and query it from an MCP client with the codebase-memory-mcp package.",
+  "description_en": "The README installs the server with npm install -g codebase-memory-mcp or pip install codebase-memory-mcp, and runs a pinned release with npx -y codebase-memory-mcp. It is a local index for code, docs, and infrastructure, queried through MCP tools. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "code graph query"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "codebase-memory-mcp",
+    "pypi": "codebase-memory-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "codebase-memory-mcp"
+    ]
+  },
+  "docs_url": "https://github.com/DeusData/codebase-memory-mcp",
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

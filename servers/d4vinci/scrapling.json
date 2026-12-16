@@ -1,0 +1,23 @@
+{
+  "name": "Scrapling",
+  "repo": "https://github.com/D4Vinci/Scrapling",
+  "summary_en": "Fetch pages and extract fields from an MCP client with the Scrapling server extra.",
+  "description_en": "The README installs the MCP extra with pip install scrapling[ai] and registers the scrapling-mcp binary. The base pip install scrapling package is the parser only. Browser fetchers need scrapling install after pip install scrapling[fetchers]. The README names list_sessions as a call that checks the connection. This directory has not run the server.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web scraping"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "scrapling",
+    "command": "scrapling-mcp",
+    "args": []
+  },
+  "docs_url": "https://github.com/D4Vinci/Scrapling",
+  "license": "BSD-3-Clause",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

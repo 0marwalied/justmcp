@@ -1,0 +1,25 @@
+{
+  "name": "AutoClip",
+  "repo": "https://github.com/zhouxiaoka/autoclip",
+  "summary_en": "Clip a local video from an MCP client with the autoclip-mcp package.",
+  "description_en": "The README starts the server with uvx autoclip-mcp or pip install autoclip-mcp, then claude mcp add autoclip -- uvx autoclip-mcp. It needs Python 3.10 or newer and FFmpeg. AUTOCLIP_API_KEY can be left unset when the desktop app already has a model key. This directory has not run the server.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "video clipping"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "autoclip-mcp",
+    "command": "uvx",
+    "args": [
+      "autoclip-mcp"
+    ]
+  },
+  "docs_url": "https://github.com/zhouxiaoka/autoclip",
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

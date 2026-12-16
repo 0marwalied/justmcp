@@ -62,5 +62,12 @@ async function classifyResponse(response) {
     message = text.slice(0, 180);
   }
   const kind = classifyGithubResponse({ status: response.status, remaining, message });
-  return { kind, status: response.status, message, body };
+  return {
+    kind,
+    status: response.status,
+    message,
+    body,
+    reset: response.headers.get("x-ratelimit-reset"),
+    retryAfter: response.headers.get("retry-after"),
+  };
 }

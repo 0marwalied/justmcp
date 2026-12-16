@@ -1,0 +1,25 @@
+{
+  "name": "gridprims",
+  "repo": "https://github.com/clay-good/gridprims",
+  "summary_en": "Read US grid interconnection capacity from public federal data through a local MCP server.",
+  "description_en": "The README starts the server with node and mcp/server.mjs, passing --allow-dir for the meter files the process may read. It needs Node.js 24.12 or later and a clone of the repository. The tool list is in mcp/README.md in that repository. This directory has not run the server.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "grid data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "node",
+    "args": [
+      "mcp/server.mjs"
+    ]
+  },
+  "subfolder": "mcp",
+  "docs_url": "https://github.com/clay-good/gridprims",
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

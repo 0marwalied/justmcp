@@ -209,6 +209,45 @@ function githubHeaders() {
   return headers;
 }
 
+function rateLimitWaitMs(result) {
+  const retry = Number(result?.retryAfter);
+  if (Number.isFinite(retry) && retry >= 0) return retry * 1000 + 250;
+  const reset = Number(result?.reset);
+  if (Number.isFinite(reset) && reset > 0) {
+    const wait = reset * 1000 - Date.now() + 500;
+    return wait < 1000 ? 1000 : wait;
+  }
+  return 5000;
+}
+
+function rateLimitStop(afterRetry) {
+  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
+  const suffix = afterRetry ? " after one retry" : "";
+  if (token) {
+    console.error(`GitHub rate limit${suffix}. Stopped before writing a partial guess.`);
+  } else {
+    console.error(
+      `GitHub rate limit${suffix}. Stopped before writing a partial guess. No GITHUB_TOKEN or GH_TOKEN is set. The Import registry workflow sets GH_TOKEN only on the pull-request step, so this step uses the unauthenticated limit. Passing the token into the import step needs a workflow change.`,
+    );
+  }
+  process.exit(1);
+}
+
+/** One wait-and-retry when GitHub asks us to back off for a short time. */
+async function githubCall(fn) {
+  let result = await fn();
+  if (result.kind !== "rate_limit") return result;
+  const wait = rateLimitWaitMs(result);
+  // A primary unauthenticated window is about an hour. Waiting that out still
+  // writes nothing useful; the import step has to receive a token.
+  if (wait > 30_000) rateLimitStop(false);
+  console.error(`GitHub rate limit. Waiting ${Math.ceil(wait / 1000)}s, then retrying once.`);
+  await sleep(wait);
+  result = await fn();
+  if (result.kind === "rate_limit") rateLimitStop(true);
+  return result;
+}
+
 const existingRepos = new Set();
 const existingNames = new Set();
 for (const item of walkListings()) {
@@ -288,11 +327,7 @@ async function headingsFor(owner, name) {
   const key = `${owner}/${name}`.toLowerCase();
   if (readmeCache.has(key)) return readmeCache.get(key);
   await sleep(80);
-  const readme = await fetchGithubReadme(owner, name, headers);
-  if (readme.kind === "rate_limit") {
-    console.error("GitHub rate limit. Stopped before writing a partial guess.");
-    process.exit(1);
-  }
+  const readme = await githubCall(() => fetchGithubReadme(owner, name, headers));
   let text = "";
   if (readme.kind === "ok" && readme.body?.content) {
     const raw = Buffer.from(String(readme.body.content), "base64").toString("utf8");
@@ -337,12 +372,8 @@ for (const server of [...byName.values()].sort((a, b) => a.name.localeCompare(b.
   let repo = repoCache.get(canonicalRepo.toLowerCase());
   if (!repo) {
     await sleep(150);
-    repo = await fetchGithubRepo(parts.owner, parts.name, headers);
+    repo = await githubCall(() => fetchGithubRepo(parts.owner, parts.name, headers));
     repoCache.set(canonicalRepo.toLowerCase(), repo);
-  }
-  if (repo.kind === "rate_limit") {
-    console.error("GitHub rate limit. Stopped before writing a partial guess.");
-    process.exit(1);
   }
   if (repo.kind !== "ok") {
     skips.github_missing += 1;

@@ -12,6 +12,7 @@
   "install": {
     "url": "https://goodwatch.app/mcp"
   },
+  "description_en": "The README says the search service serves the hosted endpoint in the install block. A request without a bearer token gets HTTP 401 and a WWW-Authenticate challenge for the mcp:read and mcp:write scopes. This directory has not called the server with a token.",
   "registry_name": "app.goodwatch/mcp",
   "thin": true,
   "status": "active",

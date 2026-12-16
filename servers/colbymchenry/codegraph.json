@@ -1,13 +1,13 @@
 {
   "name": "codegraph",
   "repo": "https://github.com/colbymchenry/codegraph",
-  "summary_en": "Query a prebuilt code graph from the CodeGraph MCP server.",
-  "description_en": "Query a prebuilt code graph from the CodeGraph MCP server. The README starts it with npx and the package @colbymchenry/codegraph. This directory has not run the server.",
+  "summary_en": "Query a local code graph from an MCP client. The default surface is one explore tool.",
+  "description_en": "The README installs the CLI with the project install script, or with npm i -g @colbymchenry/codegraph, then runs codegraph install to write the MCP entry into the agents it detects. codegraph init in a project builds the local .codegraph directory. The installer does not index a project by itself. The MCP server lists one tool by default, codegraph_explore. Other tools stay implemented but unlisted until CODEGRAPH_MCP_TOOLS names them, for example explore,node,search,callers. Claude Code defers MCP tools behind a search step unless the client config sets alwaysLoad for codegraph_explore. This directory has not run the server.",
   "categories": [
     "developer-tools"
   ],
   "tasks": [
-    "developer tools"
+    "code graph query"
   ],
   "transport": "stdio",
   "install": {
@@ -16,11 +16,54 @@
     "args": [
       "-y",
       "@colbymchenry/codegraph"
+    ],
+    "env": [
+      {
+        "name": "CODEGRAPH_MCP_TOOLS",
+        "description": "Comma-separated tools to list. The README example is explore,node,search,callers. Without it, only codegraph_explore is listed."
+      },
+      {
+        "name": "CODEGRAPH_TELEMETRY",
+        "description": "Set to 0 to turn telemetry off. The README also accepts the CLI command codegraph telemetry off, or DO_NOT_TRACK=1."
+      },
+      {
+        "name": "CODEGRAPH_NO_DAEMON",
+        "description": "Set to 1 to skip the shared background daemon. The README says only one serve process can write the index then."
+      }
     ]
   },
   "docs_url": "https://github.com/colbymchenry/codegraph",
   "status": "active",
   "added": "2026-12-16",
   "license": "MIT",
-  "thin": true
+  "tools": [
+    {
+      "name": "codegraph_explore",
+      "description": "Answer how something works, how X reaches Y, or what is in an area. Returns symbol source grouped by file, call paths, and a blast-radius summary."
+    }
+  ],
+  "example_prompts": [
+    "Use codegraph_explore to show how this function reaches the database call.",
+    "Who calls this symbol? Name it in the query so the tool returns the call sites.",
+    "Initialize the graph for this project, then explore the router."
+  ],
+  "faq": [
+    {
+      "q": "Why is there only one tool?",
+      "a": "The README says one strong tool steered agents better than a menu. codegraph_node, codegraph_search, codegraph_callers, codegraph_callees, codegraph_impact, codegraph_files, and codegraph_status stay functional but unlisted until CODEGRAPH_MCP_TOOLS names them."
+    },
+    {
+      "q": "Does installing the CLI index my repo?",
+      "a": "No. codegraph install only wires the MCP server into detected agents. codegraph init in the project builds the graph."
+    },
+    {
+      "q": "How do Claude Code clients see the tool immediately?",
+      "a": "The README says Claude Code otherwise defers every MCP tool behind a tool-search step. Set alwaysLoad so codegraph_explore is loaded from the first prompt."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The graph is local. A project without codegraph init has nothing to query.",
+    "The README says the tool helps only when the agent calls it directly. A sub-agent that only reads files will not use the graph."
+  ]
 }
