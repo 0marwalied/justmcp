@@ -1,0 +1,64 @@
+{
+  "name": "gcloud-mcp",
+  "repo": "https://github.com/googleapis/gcloud-mcp",
+  "summary_en": "Run gcloud and read Google Cloud logs, metrics, and traces from an MCP client.",
+  "description_en": "Run gcloud and read Google Cloud logs, metrics, and traces from an MCP client. The README starts it with npx and the package @google-cloud/gcloud-mcp. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@google-cloud/gcloud-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@google-cloud/gcloud-mcp"
+    ]
+  },
+  "docs_url": "https://github.com/googleapis/gcloud-mcp",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "Apache-2.0",
+  "tools": [
+    {
+      "name": "run_gcloud_command",
+      "description": "Executes a gcloud command. Some commands have been restricted from execution by the agent. See [MCP Permissions](-mcp-permissions) for more information."
+    },
+    {
+      "name": "list_log_entries",
+      "description": "Lists log entries from a project."
+    },
+    {
+      "name": "list_log_names",
+      "description": "Lists log names from a project."
+    },
+    {
+      "name": "list_buckets",
+      "description": "Lists all buckets in a project."
+    },
+    {
+      "name": "list_views",
+      "description": "Lists log views from a project."
+    },
+    {
+      "name": "list_sinks",
+      "description": "Lists log sinks from a project."
+    },
+    {
+      "name": "list_log_scopes",
+      "description": "Lists log scopes from a project."
+    },
+    {
+      "name": "list_metric_descriptors",
+      "description": "Lists metric descriptors for a project."
+    }
+  ],
+  "example_prompts": [
+    "List the Cloud Logging buckets in the current gcloud project.",
+    "Show the most recent log entries for this service.",
+    "Run a read-only gcloud command and paste the output."
+  ]
+}

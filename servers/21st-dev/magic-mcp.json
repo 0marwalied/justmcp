@@ -1,0 +1,21 @@
+{
+  "name": "magic-mcp",
+  "repo": "https://github.com/21st-dev/magic-mcp",
+  "summary_en": "Connect an MCP client to 21st's hosted component server.",
+  "description_en": "Connect an MCP client to 21st's hosted component server. The README gives the hosted endpoint in the install block. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://21st.dev/api/mcp"
+  },
+  "docs_url": "https://github.com/21st-dev/magic-mcp",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "ISC",
+  "thin": true
+}

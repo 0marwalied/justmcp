@@ -29,7 +29,6 @@
     ]
   },
   "registry_name": "ai.smithery/ScrapeGraphAI-scrapegraph-mcp",
-  "thin": true,
   "status": "active",
   "added": "2025-10-25",
   "description_en": "ScrapeGraph's MCP server calls its scraping API. The README names SGAI_API_KEY as the API key, also accepted as the scrapegraphApiKey config field or an X-API-Key header. SGAI_API_URL overrides the API base URL and SGAI_TIMEOUT sets the request timeout in seconds. The listing install URL is the one that still answers HTTPS. This directory has not called the server.",

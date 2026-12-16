@@ -1,0 +1,64 @@
+{
+  "name": "DesktopCommanderMCP",
+  "repo": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+  "summary_en": "Read local files, run processes, and manage terminal sessions from an MCP client.",
+  "description_en": "Read local files, run processes, and manage terminal sessions from an MCP client. The README starts it with npx and the package @wonderwhy-er/desktop-commander. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@wonderwhy-er/desktop-commander",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@wonderwhy-er/desktop-commander"
+    ]
+  },
+  "docs_url": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "MIT",
+  "tools": [
+    {
+      "name": "get_config",
+      "description": "Get the complete server configuration as JSON (includes blockedCommands, defaultShell, allowedDirectories, fileReadLineLimit, fileWriteLineLimit, telemetryEnabled)"
+    },
+    {
+      "name": "set_config_value",
+      "description": "Set a specific configuration value by key. Available settings: <br>• blockedCommands: Array of shell commands that cannot be executed<br>• defaultShell."
+    },
+    {
+      "name": "start_process",
+      "description": "Start programs with smart detection of when they're ready for input"
+    },
+    {
+      "name": "interact_with_process",
+      "description": "Send commands to running programs and get responses"
+    },
+    {
+      "name": "read_process_output",
+      "description": "Read output from running processes"
+    },
+    {
+      "name": "force_terminate",
+      "description": "Force terminate a running terminal session"
+    },
+    {
+      "name": "list_sessions",
+      "description": "List all active terminal sessions"
+    },
+    {
+      "name": "list_processes",
+      "description": "List all running processes with detailed information"
+    }
+  ],
+  "example_prompts": [
+    "List the running terminal sessions and the current working directory of each.",
+    "Read the README in this folder and quote the install section.",
+    "Start a process, read its output, then terminate it."
+  ]
+}

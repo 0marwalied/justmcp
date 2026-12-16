@@ -1,0 +1,26 @@
+{
+  "name": "codegraph",
+  "repo": "https://github.com/colbymchenry/codegraph",
+  "summary_en": "Query a prebuilt code graph from the CodeGraph MCP server.",
+  "description_en": "Query a prebuilt code graph from the CodeGraph MCP server. The README starts it with npx and the package @colbymchenry/codegraph. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@colbymchenry/codegraph",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@colbymchenry/codegraph"
+    ]
+  },
+  "docs_url": "https://github.com/colbymchenry/codegraph",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "MIT",
+  "thin": true
+}

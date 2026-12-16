@@ -1,0 +1,25 @@
+{
+  "name": "excel-mcp-server",
+  "repo": "https://github.com/haris-musa/excel-mcp-server",
+  "summary_en": "Create and edit Excel workbooks from an MCP client, inside folders you allow.",
+  "description_en": "Create and edit Excel workbooks from an MCP client, inside folders you allow. The README starts it with uvx and the package excel-mcp-server. This directory has not run the server.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "excel-mcp-server",
+    "command": "uvx",
+    "args": [
+      "excel-mcp-server"
+    ]
+  },
+  "docs_url": "https://github.com/haris-musa/excel-mcp-server",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "MIT",
+  "thin": true
+}

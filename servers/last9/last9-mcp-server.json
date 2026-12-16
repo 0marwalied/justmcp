@@ -38,7 +38,6 @@
       }
     ]
   },
-  "thin": true,
   "status": "active",
   "added": "2026-12-15",
   "description_en": "Last9 documents a hosted connector and a local server. The local install in this listing is npx with @last9/mcp-server. The README says only an admin can create the refresh token, from the Last9 API Access page, and that LAST9_TOOLSETS can limit which groups of tools are exposed. Set LAST9_MCP_READ_ONLY to true to hide write tools. This directory has not called the server.",

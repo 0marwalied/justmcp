@@ -1,0 +1,63 @@
+{
+  "name": "mcp-for-blender",
+  "repo": "https://github.com/ahujasid/mcp-for-blender",
+  "summary_en": "Control Blender from an MCP client: run Python, inspect the scene, and import generated models.",
+  "description_en": "Control Blender from an MCP client: run Python, inspect the scene, and import generated models. The README starts it with uvx and the package blender-mcp. This directory has not run the server.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "blender-mcp",
+    "command": "uvx",
+    "args": [
+      "blender-mcp"
+    ]
+  },
+  "docs_url": "https://github.com/ahujasid/mcp-for-blender",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "GPL-3.0",
+  "tools": [
+    {
+      "name": "execute_blender_code",
+      "description": "Run Python in your live Blender"
+    },
+    {
+      "name": "look",
+      "description": "See the result from the viewport, camera, angles (auto-framed multi-view sheet, any direction) or frames (animation strip), drawn solid, material, rendered, wireframe or xray."
+    },
+    {
+      "name": "get_scene_info",
+      "description": "Compact scene summary, one line per object with the fields you pick (placement, materials, topology, weights, ...)."
+    },
+    {
+      "name": "generate_3d",
+      "description": "One call to generate and import a model with Tripo, Hunyuan3D."
+    },
+    {
+      "name": "generate_gaussian_world",
+      "description": "Generate a whole explorable environment with World Labs Atlas and import it as Gaussian splats (Blender 5.3+)"
+    },
+    {
+      "name": "generate_image",
+      "description": "Generate an image with Nano Banana from a prompt and images, or finish the shot through the scene camera into a realistic still."
+    },
+    {
+      "name": "generate_video",
+      "description": "Turn the animation seen through the scene camera into a realistic video with MiniMax H3 Max."
+    },
+    {
+      "name": "render_cloud",
+      "description": "The final render: the scene with Cycles on cloud GPUs through [RenderBoy]( paid from your RenderBoy credit."
+    }
+  ],
+  "example_prompts": [
+    "Summarize the current Blender scene, one line per object.",
+    "Run a short Python snippet in the open Blender file and tell me what changed.",
+    "Look at the viewport and describe the selected object."
+  ]
+}

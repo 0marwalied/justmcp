@@ -13,7 +13,6 @@
     "url": "https://mcp.alchemy.com/mcp"
   },
   "registry_name": "com.alchemy/mcp",
-  "thin": true,
   "status": "active",
   "added": "2026-11-11",
   "description_en": "Alchemy hosts this server. The README says the older local package is retired and that clients should use the hosted URL in the install block, with OAuth through an Alchemy account instead of an API key in the client config. Claude Code can add it with claude mcp add --transport http. Codex can add it with codex mcp add. Cursor, Windsurf, VS Code, and Claude Desktop use a streamable HTTP entry with that URL. This directory has not called the server.",

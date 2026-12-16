@@ -13,7 +13,6 @@
     "url": "https://mcp.atlassian.com/v2/mcp"
   },
   "registry_name": "com.atlassian/atlassian-mcp-server",
-  "thin": true,
   "status": "active",
   "added": "2026-09-09",
   "description_en": "Atlassian hosts this server for Jira, Confluence, Jira Service Management, Bitbucket, Compass, Loom, and related project data. The README says new setups should use the v2 endpoint in the install block, and that sign-in is OAuth 2.1 or an API token so each call stays inside the user's existing permissions. Claude Code can add it with claude mcp add --transport http. Codex can add it with codex mcp add and the same URL. This directory has not called the server.",

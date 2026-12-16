@@ -1,0 +1,25 @@
+{
+  "name": "paper-search-mcp",
+  "repo": "https://github.com/openags/paper-search-mcp",
+  "summary_en": "Search scholarly indexes and download articles from a local MCP server.",
+  "description_en": "Search scholarly indexes and download articles from a local MCP server. The README starts it with uvx and the package paper-search-mcp. This directory has not run the server.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "paper-search-mcp",
+    "command": "uvx",
+    "args": [
+      "paper-search-mcp"
+    ]
+  },
+  "docs_url": "https://github.com/openags/paper-search-mcp",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "MIT",
+  "thin": true
+}

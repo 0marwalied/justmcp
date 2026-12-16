@@ -2,7 +2,7 @@
   "name": "Leadsets",
   "repo": "https://github.com/leadsets/leadsets-mcp",
   "summary_en": "B2B people and company search, contact enrichment and work-email verification for AI agents, plus company site and jobs scraping.",
-  "description_en": "Leadsets is a hosted remote MCP server that gives AI agents B2B data: people and company search, enrichment, email verification and company website scraping. Add one URL to your client and your agent gets eight tools. Nothing to install or run locally. Authenticate with OAuth sign-in (Claude, ChatGPT) or an API key header (Cursor, Claude Code).",
+  "description_en": "The listing points at a hosted MCP endpoint. That endpoint did not answer the directory HTTPS check, and the README does not document a different public URL, so this listing is deprecated until the host responds.",
   "categories": [
     "leads-companies-jobs"
   ],
@@ -65,6 +65,7 @@
   ],
   "license": "MIT",
   "registry_name": "io.github.leadsets/leadsets",
+  "status": "deprecated",
   "docs_url": "https://www.leadsets.ai/docs/mcp",
   "added": "2026-12-11"
 }

@@ -1,0 +1,26 @@
+{
+  "name": "markdownify-mcp",
+  "repo": "https://github.com/zcaceres/markdownify-mcp",
+  "summary_en": "Convert local files to Markdown through a local MCP server.",
+  "description_en": "Convert local files to Markdown through a local MCP server. The README starts it with npx and the package mcp-markdownify-server. This directory has not run the server.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "mcp-markdownify-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "mcp-markdownify-server"
+    ]
+  },
+  "docs_url": "https://github.com/zcaceres/markdownify-mcp",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "MIT",
+  "thin": true
+}

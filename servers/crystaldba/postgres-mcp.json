@@ -1,0 +1,63 @@
+{
+  "name": "postgres-mcp",
+  "repo": "https://github.com/crystaldba/postgres-mcp",
+  "summary_en": "Inspect schemas, run SQL, and review Postgres query plans from an MCP client.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "postgres-mcp",
+    "command": "uvx",
+    "args": [
+      "postgres-mcp"
+    ]
+  },
+  "docs_url": "https://github.com/crystaldba/postgres-mcp",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "MIT",
+  "tools": [
+    {
+      "name": "list_schemas",
+      "description": "Lists all database schemas available in the PostgreSQL instance."
+    },
+    {
+      "name": "list_objects",
+      "description": "Lists database objects (tables, views, sequences, extensions) within a specified schema."
+    },
+    {
+      "name": "get_object_details",
+      "description": "Provides information about a specific database object, for example, a table's columns, constraints, and indexes."
+    },
+    {
+      "name": "execute_sql",
+      "description": "Executes SQL statements on the database, with read-only limitations when connected in restricted mode."
+    },
+    {
+      "name": "explain_query",
+      "description": "Gets the execution plan for a SQL query describing how PostgreSQL will process it and exposing the query planner's cost model. Can be invoked with hypothetical indexes to simulate"
+    },
+    {
+      "name": "get_top_queries",
+      "description": "Reports the slowest SQL queries based on total execution time using pgstatstatements data."
+    },
+    {
+      "name": "analyze_workload_indexes",
+      "description": "Analyzes the database workload to identify resource-intensive queries, then recommends optimal indexes for them."
+    },
+    {
+      "name": "analyze_db_health",
+      "description": "Performs comprehensive health checks including: buffer cache hit rates, connection health, constraint validation, index health (duplicate/unused/invalid), sequence limits."
+    }
+  ],
+  "example_prompts": [
+    "List the schemas in this Postgres database.",
+    "Explain this SQL query and point out the expensive step.",
+    "Show the top queries by total time."
+  ],
+  "description_en": "Inspect schemas, run SQL, and review Postgres query plans from an MCP client. The README starts it with uvx and the package postgres-mcp. This directory has not run the server."
+}

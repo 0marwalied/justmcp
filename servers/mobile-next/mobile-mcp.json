@@ -1,0 +1,26 @@
+{
+  "name": "mobile-mcp",
+  "repo": "https://github.com/mobile-next/mobile-mcp",
+  "summary_en": "Automate iOS and Android devices from an MCP client through one interface.",
+  "description_en": "Automate iOS and Android devices from an MCP client through one interface. The README starts it with npx and the package @mobilenext/mobile-mcp. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@mobilenext/mobile-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@mobilenext/mobile-mcp"
+    ]
+  },
+  "docs_url": "https://github.com/mobile-next/mobile-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "Apache-2.0"
+}

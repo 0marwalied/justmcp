@@ -1,0 +1,26 @@
+{
+  "name": "mcp-server-chart",
+  "repo": "https://github.com/antvis/mcp-server-chart",
+  "summary_en": "Generate AntV charts from an MCP client.",
+  "description_en": "Generate AntV charts from an MCP client. The README starts it with npx and the package @antv/mcp-server-chart. This directory has not run the server.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@antv/mcp-server-chart",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@antv/mcp-server-chart"
+    ]
+  },
+  "docs_url": "https://github.com/antvis/mcp-server-chart",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "MIT"
+}
