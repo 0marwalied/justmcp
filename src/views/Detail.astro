@@ -8,6 +8,8 @@ import Views from "../components/Views.astro";
 import { categoryBySlug, displayName, relatedListings, type Listing } from "../lib/load.ts";
 import { primaryInstallCommand } from "../lib/install.ts";
 import { alternativesFor, comparesFor } from "../content/matchups.ts";
+import HubLinks from "../components/HubLinks.astro";
+import { hubsForServer } from "../lib/hubs.ts";
 import { alternativePath, categoryPath, collectionPath, comparePath, guidePath, serverPath, skillDetailPath, skillPath, withLocale } from "../lib/paths.ts";
 import { relatedSkillsForListing } from "../content/skill-mcp-links.ts";
 import { compactJsonLd, faqJsonLd, howToJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
@@ -161,6 +163,7 @@ const compareLinks = comparesFor(listingId);
 const alternativeLinks = alternativesFor(listingId);
 const taskLinks = siteCollections().filter((collection) => collection.members.some((member) => member.id === listingId));
 const sameCategory = related.filter((item) => item.owner !== server.owner || item.slug !== server.slug).slice(0, 4);
+const hubLinks = hubsForServer(server);
 ---
 
 <Base
@@ -198,6 +201,7 @@ const sameCategory = related.filter((item) => item.owner !== server.owner || ite
     {server.source === "community" && <span class="tag plain">{zh ? "社区收录" : "Community listing"}</span>}
     {server.status === "deprecated" && <span class="tag plain">{zh ? "已停用" : "Deprecated"}</span>}
   </div>
+  <HubLinks locale={locale} services={hubLinks.services} author={hubLinks.author} />
 
   <h2>{zh ? "怎么判断" : "Decision facts"}</h2>
   <div class="table-wrap">

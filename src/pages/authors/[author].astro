@@ -1,0 +1,15 @@
+---
+import AuthorHub from "../../views/AuthorHub.astro";
+import { authorHubPages } from "../../lib/hubs.ts";
+
+export function getStaticPaths() {
+  return authorHubPages().map((hub) => ({
+    params: { author: hub.slug },
+    props: { slug: hub.slug },
+  }));
+}
+
+const { slug } = Astro.props;
+---
+
+<AuthorHub locale="en" slug={slug} />

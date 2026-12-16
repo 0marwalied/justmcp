@@ -9,6 +9,8 @@ import { worktreeAnswer, worktreeFaqs } from "../content/git-worktree.ts";
 import { skillIntro, skillPageDescription, skillPageHeading, skillPageTitle, skillTitlePlain } from "../lib/titles.ts";
 import { relatedMcpForSkill } from "../content/skill-mcp-links.ts";
 import { allListings, displayName } from "../lib/load.ts";
+import HubLinks from "../components/HubLinks.astro";
+import { hubsForSkill } from "../lib/hubs.ts";
 import { skillDetailPath, skillPath, serverPath, withLocale, guidePath } from "../lib/paths.ts";
 import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
@@ -109,6 +111,7 @@ const jsonLd = compactJsonLd([
       }),
 ]);
 const enTitle = skillTitlePlain(skill.slug, skill.name);
+const hubLinks = hubsForSkill(skill);
 ---
 
 <Base
@@ -146,6 +149,7 @@ const enTitle = skillTitlePlain(skill.slug, skill.name);
     <h1>{skillPageHeading(skill.slug, skill.name, locale)}</h1>
   </div>
   <p class="lede">{summary}</p>
+  <HubLinks locale={locale} services={hubLinks.services} author={hubLinks.author} />
   {showStripeCallout && stripeServer && (
     <p>
       {zh

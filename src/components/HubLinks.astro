@@ -1,0 +1,27 @@
+---
+import { authorHeading, serviceHeading, type ResolvedAuthorHub, type ResolvedServiceHub } from "../lib/hubs.ts";
+import { authorHubPath, serviceHubPath } from "../lib/paths.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  services?: ResolvedServiceHub[];
+  author?: ResolvedAuthorHub;
+}
+const { locale, services = [], author } = Astro.props;
+---
+
+{
+  (services.length > 0 || author) && (
+    <p>
+      {services.map((hub, index) => (
+        <>
+          {index > 0 && " · "}
+          <a href={serviceHubPath(locale, hub.slug)}>{serviceHeading(hub, locale)}</a>
+        </>
+      ))}
+      {services.length > 0 && author && " · "}
+      {author && <a href={authorHubPath(locale, author.slug)}>{authorHeading(author, locale)}</a>}
+    </p>
+  )
+}

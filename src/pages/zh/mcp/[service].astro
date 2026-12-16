@@ -1,0 +1,15 @@
+---
+import ServiceHub from "../../../views/ServiceHub.astro";
+import { serviceHubPages } from "../../../lib/hubs.ts";
+
+export function getStaticPaths() {
+  return serviceHubPages().map((hub) => ({
+    params: { service: hub.slug },
+    props: { slug: hub.slug },
+  }));
+}
+
+const { slug } = Astro.props;
+---
+
+<ServiceHub locale="zh" slug={slug} />
