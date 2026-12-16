@@ -1,7 +1,7 @@
 ---
 import DigestList from "../components/DigestList.astro";
 import Base from "../layouts/Base.astro";
-import { compareDigest, digestHref, FEED_PATH, newListingsPath, newPageEntries, weeklyIndexPath } from "../lib/digest.ts";
+import { compareDigest, digestHref, digestIndexable, FEED_PATH, newListingsPath, newPageEntries, weeklyIndexPath } from "../lib/digest.ts";
 import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
@@ -34,7 +34,7 @@ const jsonLd = compactJsonLd([
   canonical={canonicalFor(locale, path)}
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
-  indexable={true}
+  indexable={digestIndexable()}
   feed={{ href: absolute(FEED_PATH), title: zh ? "新收录" : "New listings" }}
   jsonLd={jsonLd}
   crumbs={[

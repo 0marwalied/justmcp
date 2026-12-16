@@ -5,7 +5,9 @@ import { SKILLS } from "../src/data/skills.ts";
 import {
   ATOM_CONTENT_TYPE,
   atomFeed,
+  DIGEST_FORCE_NOINDEX,
   digestEntries,
+  digestIndexable,
   FEED_CAP,
   feedEntries,
   FIRST_WEEK,
@@ -58,30 +60,45 @@ test("ISO weeks match the Monday-Sunday bounds from 2026-W50", () => {
 });
 
 test("an issue with fewer than 8 entries is noindex and absent from the sitemap", () => {
-  assert.equal(issueIndexable(0), false);
-  assert.equal(issueIndexable(7), false);
-  assert.equal(issueIndexable(8), true);
-  const kept = issuesForSitemap([
-    { id: "2026-W50", count: 7, lastmod: "2026-12-13" },
-    { id: "2026-W51", count: 8, lastmod: "2026-12-16" },
-  ]);
+  assert.equal(issueIndexable(0, false), false);
+  assert.equal(issueIndexable(7, false), false);
+  assert.equal(issueIndexable(8, false), true);
+  assert.equal(digestIndexable(false), true);
+  const kept = issuesForSitemap(
+    [
+      { id: "2026-W50", count: 7, lastmod: "2026-12-13" },
+      { id: "2026-W51", count: 8, lastmod: "2026-12-16" },
+    ],
+    false,
+  );
   assert.deepEqual(kept.map((item) => item.id), ["2026-W51"]);
   const view = readFileSync(new URL("../src/views/Weekly.astro", import.meta.url), "utf8");
-  assert.match(view, /indexable=\{issue \? issueIndexable\(issue\.entries\.length\) : true\}/);
+  assert.match(view, /indexable=\{issue \? issueIndexable\(issue\.entries\.length\) : digestIndexable\(\)\}/);
   const base = readFileSync(new URL("../src/layouts/Base.astro", import.meta.url), "utf8");
   assert.match(base, /indexable \? "index, follow" : "noindex, follow"/);
+  assert.equal(weeklyIssues("2026-12-16").some((item) => item.id < FIRST_WEEK), false);
+});
 
-  const today = "2026-12-16";
-  const core = sitemapGroups(today).core.join("\n");
-  assert.match(core, /\/new\//);
-  assert.match(core, /\/weekly\//);
-  assert.doesNotMatch(core, /\/feeds\/new\.xml/);
-  for (const item of weeklyIssues(today)) {
-    const listed = core.includes(`/weekly/${item.id}/`);
-    assert.equal(listed, issueIndexable(item.entries.length), item.id);
-    assert.equal(item.id >= FIRST_WEEK, true, item.id);
+test("DIGEST_FORCE_NOINDEX keeps every digest page out of the index and the sitemaps", () => {
+  assert.equal(DIGEST_FORCE_NOINDEX, true);
+  assert.equal(digestIndexable(), false);
+  assert.equal(issueIndexable(0), false);
+  assert.equal(issueIndexable(8), false);
+  assert.equal(issueIndexable(100), false);
+  assert.deepEqual(issuesForSitemap([{ id: "2026-W51", count: 94, lastmod: "2026-12-16" }]), []);
+  const newView = readFileSync(new URL("../src/views/New.astro", import.meta.url), "utf8");
+  assert.match(newView, /indexable=\{digestIndexable\(\)\}/);
+
+  const groups = sitemapGroups("2026-12-16");
+  const blob = [...groups.core, ...groups.servers, ...groups.skills, ...groups.guides].join("\n");
+  assert.doesNotMatch(blob, /justmcp\.openany\.si\/new\//);
+  assert.doesNotMatch(blob, /justmcp\.openany\.si\/zh\/new\//);
+  assert.doesNotMatch(blob, /justmcp\.openany\.si\/weekly\//);
+  assert.doesNotMatch(blob, /justmcp\.openany\.si\/zh\/weekly\//);
+  assert.doesNotMatch(blob, /\/feeds\/new\.xml/);
+  for (const item of weeklyIssues("2026-12-16")) {
+    assert.equal(blob.includes(`/weekly/${item.id}/`), false, item.id);
   }
-  assert.equal(weeklyIssues(today).some((item) => item.id < FIRST_WEEK), false);
 });
 
 test("digest and feed leave out thin, noindex, and deprecated listings", () => {

@@ -15,6 +15,12 @@ export const FEED_CAP = 50;
 /** Fewer entries than this: noindex, follow, and absent from sitemaps. */
 export const ISSUE_INDEX_MIN = 8;
 
+/**
+ * This batch forces noindex either way. Set the flag to false to index /new/,
+ * /weekly/, and weekly issues with at least 8 entries. Smaller issues stay noindex.
+ */
+export const DIGEST_FORCE_NOINDEX = true;
+
 export const FEED_PATH = "/feeds/new.xml";
 
 export const ATOM_CONTENT_TYPE = "application/atom+xml; charset=utf-8";
@@ -54,12 +60,17 @@ export interface StatusGroup {
 
 const WEEK_ID = /^(\d{4})-W(\d{2})$/;
 
-export function issueIndexable(count: number): boolean {
+export function digestIndexable(forceNoindex = DIGEST_FORCE_NOINDEX): boolean {
+  return !forceNoindex;
+}
+
+export function issueIndexable(count: number, forceNoindex = DIGEST_FORCE_NOINDEX): boolean {
+  if (forceNoindex) return false;
   return count >= ISSUE_INDEX_MIN;
 }
 
-export function issuesForSitemap<T extends { count: number }>(issues: T[]): T[] {
-  return issues.filter((issue) => issueIndexable(issue.count));
+export function issuesForSitemap<T extends { count: number }>(issues: T[], forceNoindex = DIGEST_FORCE_NOINDEX): T[] {
+  return issues.filter((issue) => issueIndexable(issue.count, forceNoindex));
 }
 
 /** ISO week id for a YYYY-MM-DD day, or undefined when the day is not real. */

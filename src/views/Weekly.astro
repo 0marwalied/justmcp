@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import {
   compareDigest,
   digestHref,
+  digestIndexable,
   issueIndexable,
   issueSentence,
   newListingsPath,
@@ -57,7 +58,7 @@ const jsonLd = issue
   canonical={canonicalFor(locale, path)}
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
-  indexable={issue ? issueIndexable(issue.entries.length) : true}
+  indexable={issue ? issueIndexable(issue.entries.length) : digestIndexable()}
   jsonLd={jsonLd}
   crumbs={[
     { name: "JustMCP", href: zh ? "/zh/" : "/" },
