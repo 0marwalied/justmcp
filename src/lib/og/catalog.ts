@@ -4,9 +4,11 @@ import { GUIDES } from "../../content/guides.ts";
 import { forPages } from "../../content/for-pages.ts";
 import { SKILLS, SKILL_GROUPS } from "../../data/skills.ts";
 import { allListings, CATEGORIES, categoryBySlug, displayName, displaySummary } from "../load.ts";
+import { authorHeading, authorHubPages, authorLede, serviceHeading, serviceHubPages, serviceLede } from "../hubs.ts";
 import { primaryInstallCommand } from "../install.ts";
 import {
   allMcpPath,
+  authorHubPath,
   categoryPath,
   alternativePath,
   collectionPath,
@@ -14,6 +16,7 @@ import {
   guidePath,
   registryGuidePath,
   serverPath,
+  serviceHubPath,
   skillDetailPath,
   skillPath,
   withLocale,
@@ -396,6 +399,36 @@ export function ogCards(): OgCard[] {
           description: zh ? skill.summary_zh : skill.summary_en,
           pills: [zh ? "Skill" : "Agent Skill", skillGroupLabel(skill.group, locale)],
           alt: zh ? `${skill.name}，JustMCP 上的 Skill` : `${skill.name}, an agent skill on JustMCP`,
+        }),
+      );
+    }
+  }
+
+  for (const locale of locales(true)) {
+    const zh = locale === "zh";
+    for (const hub of serviceHubPages()) {
+      cards.push(
+        card({
+          page: serviceHubPath(locale, hub.slug),
+          locale,
+          kind: "page",
+          title: serviceHeading(hub, locale),
+          description: serviceLede(hub, locale),
+          pills: [zh ? "MCP 服务" : "MCP Server"],
+          alt: serviceHeading(hub, locale),
+        }),
+      );
+    }
+    for (const hub of authorHubPages()) {
+      cards.push(
+        card({
+          page: authorHubPath(locale, hub.slug),
+          locale,
+          kind: "page",
+          title: authorHeading(hub, locale),
+          description: authorLede(hub, locale),
+          pills: [zh ? "Skill" : "Agent Skill"],
+          alt: authorHeading(hub, locale),
         }),
       );
     }

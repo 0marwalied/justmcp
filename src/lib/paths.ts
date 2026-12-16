@@ -50,3 +50,11 @@ export function comparePath(locale: Locale, slug: string): string {
 export function alternativePath(locale: Locale, slug: string): string {
   return withLocale(locale, `/alternatives/${slug}/`);
 }
+
+export function serviceHubPath(locale: Locale, slug: string): string {
+  return withLocale(locale, `/mcp/${slug}/`);
+}
+
+export function authorHubPath(locale: Locale, slug: string): string {
+  return withLocale(locale, `/authors/${slug}/`);
+}

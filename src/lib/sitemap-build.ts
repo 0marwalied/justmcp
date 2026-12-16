@@ -3,6 +3,7 @@ import { forPages } from "../content/for-pages.ts";
 import { ALTERNATIVE_PAGES, MATCH_PAIRS } from "../content/matchups.ts";
 import { GUIDES } from "../content/guides.ts";
 import { SKILLS } from "../data/skills.ts";
+import { authorHubPages, serviceHubPages } from "./hubs.ts";
 import { allListings, CATEGORIES, categoryIndexable, listingsInCategory } from "./load.ts";
 import { latestDay, urlEntry, utcDay } from "./sitemap.ts";
 
@@ -73,6 +74,9 @@ export function sitemapGroups(today = utcDay()) {
     ...GUIDES.map((item) => urlEntry(`/use-with/${item.slug}/`, true, dayFor(`/use-with/${item.slug}/`, contentDay))),
     urlEntry("/use-with/mcp-registry/", true, contentDay),
     ...forPages().map((page) => urlEntry(`/for/${page.client}/${page.task}/`, true, contentDay)),
+    ...[...serviceHubPages(), ...authorHubPages()]
+      .filter((hub) => hub.indexable)
+      .map((hub) => urlEntry(hub.enPath, true, latestDay(hub.days, today))),
   ];
   return { core, servers, skills, guides, contentDay };
 }

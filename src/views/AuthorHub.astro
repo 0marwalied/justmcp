@@ -1,0 +1,102 @@
+---
+import Base from "../layouts/Base.astro";
+import ServerCard from "../components/ServerCard.astro";
+import SkillMini from "../components/SkillMini.astro";
+import { GUIDES } from "../content/guides.ts";
+import {
+  authorHeading,
+  authorHubBySlug,
+  authorLede,
+  serviceHeading,
+  serviceHubBySlug,
+} from "../lib/hubs.ts";
+import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
+import { displayName } from "../lib/load.ts";
+import { authorHubPath, guidePath, serverPath, serviceHubPath, skillDetailPath } from "../lib/paths.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { metaDescription } from "../lib/titles.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+const { locale, slug } = Astro.props;
+const zh = locale === "zh";
+const hub = authorHubBySlug(slug);
+const lede = authorLede(hub, locale);
+const heading = authorHeading(hub, locale);
+const service = hub.def.serviceSlug ? serviceHubBySlug(hub.def.serviceSlug) : undefined;
+const showSkillCommand = hub.skills.length > 0 && hub.skills.length <= 12;
+const listItems = [
+  ...hub.servers.map((server) => {
+    const shown = zh && server.hasZh ? "zh" : "en";
+    return { name: displayName(server, shown), url: absolute(serverPath(shown as Locale, server)) };
+  }),
+  ...hub.skills.map((skill) => ({ name: skill.name, url: absolute(skillDetailPath(locale, skill.slug)) })),
+];
+const jsonLd = compactJsonLd([itemListJsonLd(heading, listItems)]);
+---
+
+<Base
+  locale={locale}
+  title={`${heading} | JustMCP`}
+  description={metaDescription(lede)}
+  canonical={canonicalFor(locale, hub.enPath)}
+  alternates={alternatesFor(hub.enPath, true)}
+  alternateHref={switchHref(locale, hub.enPath, true)}
+  indexable={hub.indexable}
+  wide={true}
+  jsonLd={jsonLd}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: heading, href: authorHubPath(locale, hub.slug) },
+  ]}
+>
+  <h1>{heading}</h1>
+  <p class="lede">{lede}</p>
+  {service && (
+    <p>
+      <a href={serviceHubPath(locale, service.slug)}>{serviceHeading(service, locale)}</a>
+    </p>
+  )}
+
+  {hub.servers.length > 0 && (
+    <section>
+      <h2>{zh ? "MCP 服务器" : "MCP servers"}</h2>
+      <p class="muted">
+        {zh ? "安装命令在每条服务器页面上。" : "The install command is on each server page."}
+      </p>
+      <div class="grid cards">
+        {hub.servers.map((server) => <ServerCard server={server} locale={locale} />)}
+      </div>
+    </section>
+  )}
+
+  {hub.skills.length > 0 && (
+    <section>
+      <h2>Agent Skills</h2>
+      <p class="muted">
+        {zh
+          ? showSkillCommand
+            ? "这些是 SKILL.md。安装命令写在每张卡片上。"
+            : "这些是 SKILL.md。安装命令在每个技能页上。"
+          : showSkillCommand
+            ? "These are SKILL.md files. The install command is on each card."
+            : "These are SKILL.md files. The install command is on each skill page."}
+      </p>
+      <div class="grid dir-cards">
+        {hub.skills.map((skill) => <SkillMini skill={skill} locale={locale} showCommand={showSkillCommand} />)}
+      </div>
+    </section>
+  )}
+
+  <section>
+    <h2>{zh ? "客户端入口" : "Client entry points"}</h2>
+    <ul class="list">
+      {GUIDES.map((guide) => (
+        <li><a href={guidePath(locale, guide.slug)}>{zh ? guide.title_zh : guide.title_en}</a></li>
+      ))}
+    </ul>
+  </section>
+</Base>
