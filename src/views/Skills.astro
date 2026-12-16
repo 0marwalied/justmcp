@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import { SKILL_GROUPS, SKILLS } from "../data/skills.ts";
+import { SKILL_GROUPS, SKILLS, skillBySlug } from "../data/skills.ts";
+import { skillPageHeading } from "../lib/titles.ts";
 import { compareSkillsNewest } from "../lib/skill-order.ts";
 import { PAGE_SIZE } from "../lib/directory.ts";
 import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
@@ -18,6 +19,7 @@ const description = zh
   ? "这里收录可以装进 Claude Code、Codex 或其他读取 SKILL.md 的客户端的 Agent Skill。它们是独立的技能文件夹，不是 MCP 服务器。"
   : "Agent skills you can install into Claude Code, Codex, or another client that reads a SKILL.md folder. These are standalone skills, not MCP servers.";
 const skills = [...SKILLS].sort(compareSkillsNewest);
+const reactSkill = skillBySlug("react-best-practices");
 const groups = SKILL_GROUPS.filter((group) => skills.some((skill) => skill.group === group.id));
 const jsonLd = compactJsonLd([
   itemListJsonLd(
@@ -63,6 +65,14 @@ function haystack(skill: (typeof skills)[number]): string {
   <section class="hero hero-home">
     <h1>Skills</h1>
     <p class="lede">{description}</p>
+    {reactSkill && (
+      <p>
+        {zh ? "开发：" : "Development: "}
+        <a href={skillDetailPath(locale, reactSkill.slug)}>
+          {skillPageHeading(reactSkill.slug, reactSkill.name, locale)}
+        </a>
+      </p>
+    )}
     <form class="search" id="skills-search" role="search" action={skillPath(locale)} method="get">
       <label class="visually-hidden" for="skills-q">{zh ? "搜索" : "Search"}</label>
       <input id="skills-q" type="search" name="q" placeholder={zh ? "搜索名称、说明或仓库" : "Search name, description, or repository"} autocomplete="off" />

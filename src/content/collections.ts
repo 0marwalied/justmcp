@@ -1,5 +1,6 @@
 import importedServers from "../data/imported-servers.json" with { type: "json" };
 import { collectionText, fitsCollection } from "../../scripts/lib/collection-fit.mjs";
+import { allListings } from "../lib/load.ts";
 import { intentCollections } from "./intent-pages.ts";
 
 export interface CollectionMember {
@@ -610,10 +611,59 @@ interface ImportedServerRow {
   summary_zh?: string;
 }
 
+/**
+ * /best/pdf/ exists when at least three indexable listings mention PDF
+ * in the name or the English summary.
+ */
+function pdfTaskPage(): CollectionDef | null {
+  const matches = allListings()
+    .filter(
+      (server) =>
+        server.indexable &&
+        server.status !== "deprecated" &&
+        /pdf/i.test(`${server.name}\n${server.summary_en || ""}`),
+    )
+    .sort((a, b) => `${a.owner}/${a.slug}`.localeCompare(`${b.owner}/${b.slug}`));
+  if (matches.length < 3) return null;
+  return {
+    slug: "pdf",
+    title_en: "PDF MCP servers",
+    title_zh: "PDF MCP 服务器",
+    lede_en: "These listings mention PDF in the name or the English summary.",
+    lede_zh: "这些条目的名称或英文摘要里写了 PDF。",
+    card_en: "Listings that mention PDF in the name or the English summary.",
+    card_zh: "名称或英文摘要里写了 PDF 的条目。",
+    updated: "2026-12-16",
+    members: matches.map((server) => ({
+      id: `${server.owner}/${server.slug}`,
+      fit_en: server.summary_en,
+      fit_zh: server.summary_zh || server.summary_en,
+      note_en: server.summary_en,
+      note_zh: server.summary_zh || server.summary_en,
+    })),
+    criteria_en: criteriaEn,
+    criteria_zh: criteriaZh,
+    decision_en: "A listing is on this page when its name or English summary contains PDF and the listing is indexable.",
+    decision_zh: "名称或英文摘要里含有 PDF，并且条目可被索引时，才会出现在这一页。",
+    faq_en: [
+      {
+        q: "What does this page list?",
+        a: "Indexable listings whose name or English summary contains PDF.",
+      },
+    ],
+    faq_zh: [
+      {
+        q: "这一页列出什么？",
+        a: "名称或英文摘要里含有 PDF，并且可被索引的条目。",
+      },
+    ],
+  };
+}
+
 /** Curated collections plus community servers whose task clearly matches a group. */
 export function siteCollections(): CollectionDef[] {
   const rows = importedServers as ImportedServerRow[];
-  return COLLECTIONS.map((collection) => {
+  const pages = COLLECTIONS.map((collection) => {
     const extras: CollectionMember[] = rows
       .filter((row) => row.collection === collection.slug && fitsCollection(collection.slug, collectionText(row)))
       .map((row) => ({
@@ -625,6 +675,8 @@ export function siteCollections(): CollectionDef[] {
       }));
     return { ...collection, members: [...collection.members, ...extras] };
   }).concat(intentCollections());
+  const pdf = pdfTaskPage();
+  return pdf ? [...pages, pdf] : pages;
 }
 
 export function collectionBySlug(slug: string): CollectionDef | undefined {

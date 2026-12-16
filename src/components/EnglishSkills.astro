@@ -1,6 +1,7 @@
 ---
 import { skillBySlug } from "../data/skills.ts";
 import { skillDetailPath, skillPath } from "../lib/paths.ts";
+import { skillPageHeading } from "../lib/titles.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -11,7 +12,7 @@ const zh = locale === "zh";
 const featured = ["react-best-practices", "using-git-worktrees", "browser-testing-with-devtools"]
   .map((slug) => {
     const skill = skillBySlug(slug);
-    return skill ? { href: skillDetailPath("en", skill.slug), name: skill.name } : null;
+    return skill ? { href: skillDetailPath("en", skill.slug), name: skillPageHeading(skill.slug, skill.name, "en") } : null;
   })
   .filter((item): item is { href: string; name: string } => item !== null);
 ---

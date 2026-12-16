@@ -16,6 +16,7 @@ export function websiteJsonLd(description: string): Record<string, unknown> {
     "@type": "WebSite",
     "@id": `${site.url}/#website`,
     name: site.name,
+    alternateName: ["Just MCP", "JustMCP directory"],
     url: `${site.url}/`,
     description,
     inLanguage: ["en", "zh-Hans"],
@@ -37,6 +38,7 @@ export function organizationJsonLd(): Record<string, unknown> {
     "@type": "Organization",
     "@id": `${site.url}/#organization`,
     name: site.name,
+    alternateName: ["Just MCP", "JustMCP directory"],
     url: `${site.url}/`,
     email: site.contact,
     sameAs: [site.repo, site.openany],
@@ -104,6 +106,7 @@ export function sourceCodeJsonLd(input: {
   repository: string;
   license: string;
   author: string;
+  about?: string[];
 }): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -115,6 +118,9 @@ export function sourceCodeJsonLd(input: {
     programmingLanguage: "Markdown",
     license: input.license,
     author: { "@type": "Organization", name: input.author },
+    ...(input.about?.length
+      ? { about: input.about.map((name) => ({ "@type": "Thing", name })) }
+      : {}),
   };
 }
 

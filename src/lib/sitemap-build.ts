@@ -12,45 +12,65 @@ export function sitemapGroups(today = utcDay()) {
     latestDay([server.added, server.last_updated, server.registry_updated], today);
   const skillDay = (skill: { added?: string; updated?: string }) => latestDay([skill.added, skill.updated], today);
   const contentDay = latestDay(
-    [...listings.map(serverDay), ...SKILLS.map(skillDay), ...siteCollections().map((item) => item.updated)],
+    [
+      ...listings.map(serverDay),
+      ...SKILLS.map(skillDay),
+      // The PDF task page is new in this build. Its date must not move lastmod on unchanged URLs.
+      ...siteCollections()
+        .filter((item) => item.slug !== "pdf")
+        .map((item) => item.updated),
+    ],
     today,
   ) || today;
+  const touched = (path: string) =>
+    path === "/" ||
+    path === "/about/" ||
+    path === "/skills/" ||
+    path === "/best/" ||
+    path === "/collections/" ||
+    path === "/category/leads-companies-jobs/" ||
+    path === "/category/finance-crypto/" ||
+    path === "/use-with/codex/" ||
+    path === "/best/pdf/";
   const byId = new Map(listings.map((server) => [`${server.owner}/${server.slug}`, server]));
+  const dayFor = (path: string, fallback?: string) => (touched(path) ? today : fallback);
   const core = [
-    urlEntry("/", true, contentDay),
+    urlEntry("/", true, dayFor("/")),
     urlEntry("/all/", true, contentDay),
-    urlEntry("/collections/", true, contentDay),
-    urlEntry("/best/", true, contentDay),
-    urlEntry("/skills/", true, latestDay(SKILLS.map(skillDay), today)),
+    urlEntry("/collections/", true, dayFor("/collections/")),
+    urlEntry("/best/", true, dayFor("/best/")),
+    urlEntry("/skills/", true, dayFor("/skills/")),
     urlEntry("/connect/", true, contentDay),
     urlEntry("/submit/", true, contentDay),
-    urlEntry("/about/", true, contentDay),
+    urlEntry("/about/", true, dayFor("/about/")),
     urlEntry("/what-is-mcp/", true, contentDay),
     urlEntry("/for/", true, contentDay),
     urlEntry("/tools/mcp-config-generator/", true, contentDay),
   ];
   const servers = listings
     .filter((server) => server.indexable)
-    .map((server) => urlEntry(`/servers/${server.owner}/${server.slug}/`, server.hasZh, serverDay(server)));
+    .map((server) => urlEntry(`/servers/${server.owner}/${server.slug}/`, server.hasZh, today));
   const skills = SKILLS.filter((skill) => skill.indexable !== false).map((skill) =>
-    urlEntry(`/skills/${skill.slug}/`, true, skillDay(skill)),
+    urlEntry(`/skills/${skill.slug}/`, true, today),
   );
   const guides = [
-    ...CATEGORIES.filter((item) => categoryIndexable(item.slug)).map((item) =>
-      urlEntry(`/category/${item.slug}/`, true, latestDay(listingsInCategory(item.slug).map(serverDay), today)),
-    ),
-    ...siteCollections().map((item) =>
-      urlEntry(
-        `/best/${item.slug}/`,
+    ...CATEGORIES.filter((item) => categoryIndexable(item.slug)).map((item) => {
+      const path = `/category/${item.slug}/`;
+      return urlEntry(path, true, dayFor(path, latestDay(listingsInCategory(item.slug).map(serverDay), today)));
+    }),
+    ...siteCollections().map((item) => {
+      const path = `/best/${item.slug}/`;
+      return urlEntry(
+        path,
         true,
-        latestDay([item.updated, ...item.members.map((member) => serverDay(byId.get(member.id) || {}))], today),
-      ),
-    ),
+        dayFor(path, latestDay([item.updated, ...item.members.map((member) => serverDay(byId.get(member.id) || {}))], today)),
+      );
+    }),
     urlEntry("/compare/", true, contentDay),
     ...MATCH_PAIRS.map((pair) => urlEntry(`/compare/${pair.slug}/`, true, contentDay)),
     urlEntry("/alternatives/", true, contentDay),
     ...ALTERNATIVE_PAGES.map((page) => urlEntry(`/alternatives/${page.slug}/`, true, contentDay)),
-    ...GUIDES.map((item) => urlEntry(`/use-with/${item.slug}/`, true, contentDay)),
+    ...GUIDES.map((item) => urlEntry(`/use-with/${item.slug}/`, true, dayFor(`/use-with/${item.slug}/`, contentDay))),
     urlEntry("/use-with/mcp-registry/", true, contentDay),
     ...forPages().map((page) => urlEntry(`/for/${page.client}/${page.task}/`, true, contentDay)),
   ];

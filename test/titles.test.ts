@@ -3,16 +3,27 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import {
   alternativesTitle,
+  categoryPageTitle,
   clientTitle,
   compareTitle,
   fetchLead,
+  homeTitle,
   serverAnswer,
+  serverPageDescription,
+  serverPageHeading,
+  serverPageTitle,
   serverTitle,
   skillHeading,
+  skillIntro,
   skillPageDescription,
+  skillPageHeading,
   skillPageTitle,
   skillTitle,
 } from "../src/lib/titles.ts";
+import { skillOutline } from "../src/lib/skill-md.ts";
+import { organizationJsonLd, websiteJsonLd } from "../src/lib/jsonld.ts";
+import { relatedMcpForSkill } from "../src/content/skill-mcp-links.ts";
+import { SKILLS } from "../src/data/skills.ts";
 import { displayName, allListings } from "../src/lib/load.ts";
 import { worktreeAnswer, worktreeFaqs } from "../src/content/git-worktree.ts";
 import { GUIDES } from "../src/content/guides.ts";
@@ -34,16 +45,19 @@ test("server titles stay within 60 characters and keep MCP", () => {
   assert.equal(banned.test(`${short} ${long} ${zh}`), false);
 });
 
-test("skill titles differ in Chinese and name SKILL.md", () => {
+test("skill titles differ in Chinese and name the install path in English", () => {
   const en = skillTitle("React Best Practices", "en");
   const zh = skillTitle("React Best Practices", "zh");
-  assert.match(en, /SKILL\.md/);
-  assert.match(en, /Agent Skill/);
+  assert.match(en, /Agent Skill: Install & Use/);
+  assert.doesNotMatch(en, /SKILL\.md/);
   assert.ok(en.length <= 60, en);
   assert.match(zh, /SKILL\.md/);
   assert.match(zh, /安装与用法|Agent Skill/);
   assert.notEqual(en, zh);
   assert.match(skillHeading("React Best Practices", "zh"), /Agent Skill（SKILL\.md）/);
+  assert.equal(skillHeading("Expo Native Ui", "en"), "Expo Native UI");
+  assert.match(skillTitle("Expo Native Ui", "en"), /^Expo Native UI Agent Skill/);
+  assert.equal(skillHeading("shadcn/ui", "en"), "shadcn/ui");
   assert.equal(banned.test(`${en} ${zh}`), false);
 });
 
@@ -65,6 +79,7 @@ test("compare, alternatives, and client titles match the query patterns", () => 
     secrets: [],
     locale: "en",
   });
+  assert.match(answer, /^Fetch a URL and return it as markdown\./);
   assert.match(answer, /stdio/);
   assert.match(answer, /does not name a secret/);
   assert.doesNotMatch(answer, /Skipped:/);
@@ -112,12 +127,12 @@ test("the two English-query skill pages lead with English on the Chinese title",
   assert.ok(worktree.length <= 60, worktree);
   const reactDesc = skillPageDescription("react-best-practices", reactSummary, "zh");
   const worktreeDesc = skillPageDescription("using-git-worktrees", worktreeSummary, "zh");
-  assert.match(reactDesc, /^React Best Practices\./);
+  assert.match(reactDesc, /^React Best Practices \(Vercel\):/);
   assert.match(worktreeDesc, /^Using Git Worktrees\./);
   assert.match(worktreeDesc, /git worktree add/);
   assert.ok(reactDesc.length <= 155, reactDesc);
   assert.ok(worktreeDesc.length <= 155, worktreeDesc);
-  assert.equal(skillPageTitle("react-best-practices", "React best practices", "en"), skillTitle("React best practices", "en"));
+  assert.equal(skillPageTitle("react-best-practices", "React best practices", "en"), "React Best Practices Skill (Vercel) | JustMCP");
   assert.equal(skillPageTitle("react-native", "React Native", "zh"), skillTitle("React Native", "zh"));
   assert.equal(banned.test(`${react} ${worktree} ${reactDesc} ${worktreeDesc}`), false);
 });
@@ -141,7 +156,7 @@ test("git worktree copy stays inside the official manual", () => {
     .flatMap((locale) => {
       const copy = worktreeAnswer(locale as "en" | "zh");
       const faqs = worktreeFaqs(locale as "en" | "zh");
-      return [copy.intro, copy.error, ...copy.commands.map((item) => item.text), ...faqs.flatMap((item) => [item.q, item.a])];
+      return [copy.intro, copy.error, ...copy.commands.flatMap((item) => [item.text, item.example]), ...faqs.flatMap((item) => [item.q, item.a])];
     })
     .join("\n");
   for (const command of ["git worktree add", "git worktree list", "git worktree remove", "git worktree prune"]) {
@@ -152,9 +167,124 @@ test("git worktree copy stays inside the official manual", () => {
   assert.match(blob, /git worktree add -b/);
   const flags = blob.match(/--[a-z0-9-]+/gi) || [];
   assert.deepEqual([...new Set(flags)], ["--force"]);
-  assert.equal(/--ignore-other-worktrees|marketplace|市场/.test(blob), false);
-  assert.equal(worktreeFaqs("en").length, 3);
-  assert.equal(worktreeFaqs("zh").length, 3);
+  assert.equal(/--ignore-other-worktrees|marketplace|市场|sourcetree/i.test(blob), false);
+  assert.deepEqual(
+    worktreeAnswer("en").commands.map((item) => item.example),
+    ["git worktree add ../hotfix -b hotfix", "git worktree list", "git worktree remove ../hotfix", "git worktree prune"],
+  );
+  assert.equal(worktreeFaqs("en").length, 4);
+  assert.equal(worktreeFaqs("zh").length, 4);
+  assert.match(worktreeFaqs("en").map((item) => item.q).join("\n"), /different from git checkout/);
+});
+
+test("query titles stay within 60 characters without totals or banned words", () => {
+  const titles = [
+    skillPageTitle("react-best-practices", "React best practices", "en"),
+    skillPageTitle("using-git-worktrees", "Using Git Worktrees", "en"),
+    skillPageTitle("frameworks-on-cloudflare", "Frameworks On Cloudflare", "en"),
+    serverPageTitle("stripe", "agent-toolkit", "Stripe MCP", "en"),
+    serverPageTitle("siopenany", "stackoverflow-question-research-mcp", "Stackoverflow Question Research MCP", "en", "Search Stack Overflow questions by tag."),
+    serverPageTitle("tavily-ai", "tavily-mcp", "Tavily MCP Server", "en"),
+    serverPageTitle("modelcontextprotocol", "fetch", "Fetch", "en"),
+    categoryPageTitle("leads-companies-jobs", "Companies, leads, and jobs", "en"),
+    homeTitle("en"),
+  ];
+  for (const title of titles) {
+    assert.ok(title.length <= 60, title);
+    assert.match(title, /MCP/);
+    assert.equal(banned.test(title), false, title);
+    assert.equal(/\d/.test(title), false, title);
+  }
+  assert.equal(titles[0], "React Best Practices Skill (Vercel) | JustMCP");
+  assert.equal(titles[1], "Git Worktree: add, list, remove (Agent Skill) | JustMCP");
+  assert.equal(titles[3], "Stripe MCP Server (mcp.stripe.com): Setup & OAuth | JustMCP");
+  assert.equal(titles[4], "Stack Overflow MCP Server: Search Questions by Tag | JustMCP");
+  assert.equal(homeTitle("en"), "JustMCP (Just MCP): Find an MCP Server by Task");
+  const descriptions = [
+    skillPageDescription("react-best-practices", "Apply Vercel's React and Next.js performance guidelines while writing or reviewing UI code.", "en"),
+    skillPageDescription("using-git-worktrees", "Do the work in a separate git worktree so the main checkout stays as it is.", "en"),
+    serverPageDescription("stripe", "agent-toolkit", "en") || "",
+    serverPageDescription("siopenany", "stackoverflow-question-research-mcp", "en") || "",
+    serverPageDescription("tavily-ai", "tavily-mcp", "en") || "",
+  ];
+  for (const description of descriptions) {
+    assert.ok(description.length > 0 && description.length <= 155, description);
+    assert.equal(banned.test(description), false, description);
+    assert.equal(/\b70\b/.test(description), false, description);
+  }
+});
+
+test("server H1 contains MCP", () => {
+  assert.equal(serverPageHeading("modelcontextprotocol", "fetch", "Fetch", ""), "Fetch MCP Server (mcp-server-fetch)");
+  assert.equal(
+    serverPageHeading("siopenany", "stackoverflow-question-research-mcp", "Stackoverflow Question Research MCP", "Search Stack Overflow questions by tag."),
+    "Stack Overflow Question Research MCP",
+  );
+  assert.equal(serverPageHeading("stripe", "agent-toolkit", "Stripe MCP", ""), "Stripe MCP Server");
+  assert.equal(serverPageHeading("just-done", "just", "Just.", ""), "Just. MCP Server");
+  for (const server of allListings()) {
+    const text = [server.summary_en, server.description_en].filter(Boolean).join(" ");
+    const heading = serverPageHeading(server.owner, server.slug, displayName(server, "en"), text);
+    assert.match(heading, /mcp/i, `${server.owner}/${server.slug}: ${heading}`);
+  }
+});
+
+test("skill outline drops numbering and document counts", () => {
+  const markdown = readFileSync(new URL("../src/data/skill-docs/react-best-practices.md", import.meta.url), "utf8");
+  const outline = skillOutline(markdown);
+  assert.deepEqual(outline, [
+    "Eliminating Waterfalls",
+    "Bundle Size Optimization",
+    "Server-Side Performance",
+    "Client-Side Data Fetching",
+    "Re-render Optimization",
+    "Rendering Performance",
+    "JavaScript Performance",
+    "Advanced Patterns",
+  ]);
+  assert.equal(/\d/.test(outline.join(" ")), false);
+  assert.equal(outline.join(" ").includes("70"), false);
+  assert.equal(/full compiled document/i.test(outline.join(" ")), false);
+  const intro = skillIntro({
+    name: "React best practices",
+    author: "Vercel",
+    license: "MIT",
+    summary: "Apply Vercel's React and Next.js performance guidelines while writing or reviewing UI code.",
+    locale: "en",
+  });
+  assert.match(intro, /not an MCP server/);
+  assert.equal(/\d/.test(intro), false);
+  assert.equal(skillPageHeading("react-best-practices", "React best practices", "en"), "React Best Practices (Vercel Agent Skill)");
+  assert.equal(skillPageHeading("using-git-worktrees", "Using Git Worktrees", "en"), "Git worktree: Using Git Worktrees skill");
+});
+
+test("skill to MCP links stay indexable and capped", () => {
+  const listings = allListings();
+  const skill = (slug: string) => SKILLS.find((item) => item.slug === slug);
+  const stripe = relatedMcpForSkill(skill("stripe-docs")!, listings);
+  assert.ok(stripe.some((item) => item.owner === "stripe" && item.slug === "agent-toolkit"));
+  assert.ok(stripe.length <= 4);
+  const pdf = relatedMcpForSkill(skill("pdf")!, listings);
+  assert.ok(pdf.length > 0 && pdf.length <= 4);
+  for (const item of pdf) {
+    assert.equal(item.indexable, true);
+    assert.match(`${item.name} ${item.summary_en}`, /pdf/i);
+  }
+  const docx = relatedMcpForSkill(skill("docx")!, listings);
+  assert.ok(docx.length <= 4);
+  for (const item of docx) {
+    assert.equal(item.indexable, true);
+    assert.match(`${item.name} ${item.summary_en}`, /docx|\bword\b|\boffice\b/i);
+  }
+  assert.deepEqual(relatedMcpForSkill({ slug: "not-a-real-skill", repo: "https://github.com/no-such-owner-xyz/none" }, listings), []);
+  const view = readFileSync(new URL("../src/views/SkillDetail.astro", import.meta.url), "utf8");
+  assert.match(view, /relatedMcp\.length > 0/);
+  assert.doesNotMatch(view, /no related|没有相关/i);
+});
+
+test("site schema names Just MCP", () => {
+  assert.deepEqual(websiteJsonLd("Find an MCP by the task.").alternateName, ["Just MCP", "JustMCP directory"]);
+  assert.deepEqual(organizationJsonLd().alternateName, ["Just MCP", "JustMCP directory"]);
 });
 
 test("Codex page lede answers how to add an MCP server", () => {

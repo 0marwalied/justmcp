@@ -1,6 +1,7 @@
 ---
 import CodeBlock from "./CodeBlock.astro";
 import { installSnippets } from "../lib/install.ts";
+import { guidePath } from "../lib/paths.ts";
 import type { Listing } from "../lib/load.ts";
 import type { Locale } from "../site.config.ts";
 
@@ -27,6 +28,9 @@ const ids = ["claude", "cursor", "claude-code", "codex"] as const;
       <div class={`tab-panel panel-${ids[index]}`}>
         <p class="muted">{snippet.note}</p>
         <CodeBlock id={`cfg-${server.slug}-${ids[index]}`} code={snippet.code} zh={zh} />
+        {ids[index] === "codex" && (
+          <p><a href={guidePath(locale, "codex")}>{zh ? "Codex 接入指南 →" : "Codex setup guide →"}</a></p>
+        )}
       </div>
     ))}
   </div>

@@ -2,12 +2,14 @@
 import Base from "../layouts/Base.astro";
 import { skillDocument } from "../data/skill-docs.ts";
 import { SKILLS, type Skill } from "../data/skills.ts";
-import { renderSkillMarkdown, skillTreeUrl } from "../lib/skill-md.ts";
+import { renderSkillMarkdown, skillOutline, skillTreeUrl } from "../lib/skill-md.ts";
 import { compactJsonLd, faqJsonLd, howToJsonLd, sourceCodeJsonLd } from "../lib/jsonld.ts";
 import WorktreeAnswer from "../components/WorktreeAnswer.astro";
-import { worktreeFaqs } from "../content/git-worktree.ts";
-import { skillHeading, skillPageDescription, skillPageTitle } from "../lib/titles.ts";
-import { skillDetailPath, skillPath, withLocale, guidePath } from "../lib/paths.ts";
+import { worktreeAnswer, worktreeFaqs } from "../content/git-worktree.ts";
+import { skillIntro, skillPageDescription, skillPageHeading, skillPageTitle, skillTitlePlain } from "../lib/titles.ts";
+import { relatedMcpForSkill } from "../content/skill-mcp-links.ts";
+import { allListings, displayName } from "../lib/load.ts";
+import { skillDetailPath, skillPath, serverPath, withLocale, guidePath } from "../lib/paths.ts";
 import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
@@ -26,10 +28,37 @@ const folder = skill.path.replace(/\/SKILL\.md$/, "");
 const linkBase = `${skill.repo}/blob/main/${folder}/`;
 const markdown = skillDocument(skill.slug);
 const body = renderSkillMarkdown(markdown, linkBase);
+const outline = skillOutline(markdown);
 const related = SKILLS.filter((item) => item.repo === skill.repo && item.slug !== skill.slug);
+const relatedMcp = relatedMcpForSkill(skill, allListings());
 const command = skill.install_command || `npx skills add ${skillTreeUrl(skill.repo, skill.path)}`;
 const fileHref = (file: string) =>
   file.endsWith("/") ? `${skill.repo}/tree/main/${folder}/${file}` : `${linkBase}${file}`;
+const intro = skillIntro({
+  name: skill.name,
+  author: skill.author,
+  license: skill.license,
+  summary,
+  locale,
+});
+const worktree = skill.slug === "using-git-worktrees" ? worktreeAnswer(locale) : null;
+const reactFaqs =
+  skill.slug === "react-best-practices"
+    ? [
+        {
+          q: zh ? "这一份里的 React 实践有哪些？" : "What are the React best practices in this skill?",
+          a: zh
+            ? `${outline.join("、")}。SKILL.md 按它自己的优先级标签排列这些类别。`
+            : `${outline.join(", ")}. The SKILL.md ranks those categories by its own priority labels.`,
+        },
+        {
+          q: zh ? "涵盖 Next.js 吗？" : "Does it cover Next.js?",
+          a: zh
+            ? "涵盖。SKILL.md 的 description 写的是 React and Next.js performance optimization guidelines from Vercel Engineering。"
+            : "Yes. The SKILL.md description says these are React and Next.js performance optimization guidelines from Vercel Engineering.",
+        },
+      ]
+    : [];
 const skillFaqs = [
   {
     q: zh ? "怎么安装？" : "How is it installed?",
@@ -43,8 +72,12 @@ const skillFaqs = [
     q: zh ? "它是 MCP 服务器吗？" : "Is this an MCP server?",
     a: zh ? "不是。这是一份 SKILL.md，给能读取该文件的客户端使用。" : "No. This is a SKILL.md file for a client that reads that file.",
   },
+  ...reactFaqs,
   ...(skill.slug === "using-git-worktrees" ? worktreeFaqs(locale) : []),
 ];
+const stripeServer = relatedMcp.find((item) => item.owner === "stripe" && item.slug === "agent-toolkit");
+const showStripeCallout = skill.slug === "stripe-docs" && Boolean(stripeServer);
+const showPdfCallout = skill.slug === "pdf" && relatedMcp.length > 0;
 const jsonLd = compactJsonLd([
   sourceCodeJsonLd({
     name: skill.name,
@@ -53,18 +86,29 @@ const jsonLd = compactJsonLd([
     repository: skill.repo,
     license: skill.license_url,
     author: skill.author,
+    about: skill.slug === "react-best-practices" ? ["React", "Next.js"] : undefined,
   }),
   faqJsonLd(skillFaqs),
-  howToJsonLd({
-    name: zh ? `安装 ${skill.name}` : `Install ${skill.name}`,
-    description: summary,
-    steps: [
-      { name: zh ? "复制安装命令" : "Copy the install command", text: command },
-      { name: zh ? "在客户端里运行" : "Run it in the client", text: zh ? "命令面向 Claude Code、Cursor 或 Codex。" : "The command targets Claude Code, Cursor, or Codex." },
-      { name: zh ? "核对 SKILL.md" : "Read SKILL.md", text: skill.source_url },
-    ],
-  }),
+  worktree
+    ? howToJsonLd({
+        name: worktree.heading,
+        description: worktree.intro,
+        steps: worktree.commands.map((item) => ({
+          name: item.command,
+          text: `${item.text} Example: ${item.example}`,
+        })),
+      })
+    : howToJsonLd({
+        name: zh ? `安装 ${skill.name}` : `Install ${skill.name}`,
+        description: summary,
+        steps: [
+          { name: zh ? "复制安装命令" : "Copy the install command", text: command },
+          { name: zh ? "在客户端里运行" : "Run it in the client", text: zh ? "命令面向 Claude Code、Cursor 或 Codex。" : "The command targets Claude Code, Cursor, or Codex." },
+          { name: zh ? "核对 SKILL.md" : "Read SKILL.md", text: skill.source_url },
+        ],
+      }),
 ]);
+const enTitle = skillTitlePlain(skill.slug, skill.name);
 ---
 
 <Base
@@ -83,6 +127,11 @@ const jsonLd = compactJsonLd([
     { name: folder.split("/").pop() || skill.slug, href: skillDetailPath(locale, skill.slug) },
   ]}
 >
+  {zh && (
+    <p>
+      English: <a href={skillDetailPath("en", skill.slug)}>{enTitle} →</a>
+    </p>
+  )}
   <div class="detail-title">
     <span class="logo" data-hue={[...skill.author].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6}>
       {skill.logo ? (
@@ -94,13 +143,78 @@ const jsonLd = compactJsonLd([
         <span class="logo-fallback">{skill.name.trim().charAt(0).toUpperCase()}</span>
       )}
     </span>
-    <h1>{skillHeading(skill.name, locale)}</h1>
+    <h1>{skillPageHeading(skill.slug, skill.name, locale)}</h1>
   </div>
-  {zh && (
-    <p><a href={skillDetailPath("en", skill.slug)}>English version</a></p>
-  )}
   <p class="lede">{summary}</p>
-  {skill.slug === "using-git-worktrees" && <WorktreeAnswer locale={locale} />}
+  {showStripeCallout && stripeServer && (
+    <p>
+      {zh
+        ? "要找 Stripe MCP 服务器？Stripe 的托管 MCP 在 mcp.stripe.com，使用 OAuth → "
+        : "Looking for the Stripe MCP server? Stripe's hosted MCP server is at mcp.stripe.com and uses OAuth → "}
+      <a href={serverPath(locale, stripeServer)}>{displayName(stripeServer, locale)}</a>
+      {zh
+        ? "。本页是 stripe-docs Agent Skill，用 Stripe CLI 阅读 Stripe 文档。"
+        : ". This page is the stripe-docs Agent Skill, which reads Stripe docs with the Stripe CLI."}
+    </p>
+  )}
+  {showPdfCallout && (
+    <p>
+      {zh ? "要找 PDF MCP 服务器？ → " : "Looking for a PDF MCP server? → "}
+      {relatedMcp.map((item, index) => (
+        <>
+          {index > 0 && " · "}
+          <a href={serverPath(locale, item)}>{displayName(item, locale)}</a>
+        </>
+      ))}
+      {zh ? "。本页是一份 SKILL.md，不是 MCP 服务器。" : ". This page is a SKILL.md, not an MCP server."}
+    </p>
+  )}
+  {worktree && <WorktreeAnswer locale={locale} />}
+  <p>{intro}</p>
+  <section>
+    <h2>{zh ? "怎么用这一条" : "At a glance"}</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          {zh ? (
+            <>
+              <tr><th>用途</th><td>{skill.summary_zh}</td></tr>
+              <tr><th>适用客户端</th><td>Claude Code、Cursor、Codex，以及能读取 SKILL.md 的客户端。</td></tr>
+              <tr><th>开源协议</th><td><a href={skill.license_url}>{skill.license}</a></td></tr>
+              <tr><th>安装方式</th><td><code>{command}</code></td></tr>
+              <tr><th>作者</th><td>{skill.author}</td></tr>
+            </>
+          ) : (
+            <>
+              <tr><th>Purpose</th><td>{skill.summary_en}</td></tr>
+              <tr><th>Works with</th><td>Claude Code, Cursor, Codex, and clients that read SKILL.md.</td></tr>
+              <tr><th>License</th><td><a href={skill.license_url}>{skill.license}</a></td></tr>
+              <tr><th>Install</th><td><code>{command}</code></td></tr>
+              <tr><th>Author</th><td>{skill.author}</td></tr>
+            </>
+          )}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {outline.length > 0 && (
+    <section>
+      <h2>What this skill covers</h2>
+      <ul class="list">
+        {outline.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+  )}
+  {relatedMcp.length > 0 && (
+    <section>
+      <h2>{zh ? "相关 MCP" : "Related MCP servers"}</h2>
+      <ul class="list">
+        {relatedMcp.map((item) => (
+          <li><a href={serverPath(locale, item)}>{displayName(item, locale)}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
   <p>
     <a href={withLocale(locale, "/tools/mcp-config-generator/")}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a>
     {GUIDES.slice(0, 4).map((guide) => (
@@ -130,28 +244,21 @@ const jsonLd = compactJsonLd([
 
   <div class="skill-layout">
     <article class="skill-doc">
-      {zh && (
-        <section>
-          <h2>怎么用这一条</h2>
-          <div class="table-wrap">
-            <table>
-              <tbody>
-                <tr><th>用途</th><td>{skill.summary_zh}</td></tr>
-                <tr><th>适用客户端</th><td>Claude Code、Cursor、Codex，以及能读取 SKILL.md 的客户端。</td></tr>
-                <tr><th>开源协议</th><td><a href={skill.license_url}>{skill.license}</a></td></tr>
-                <tr><th>安装方式</th><td><code>{command}</code></td></tr>
-                <tr><th>适用场景</th><td>{skill.summary_zh}</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
       <p class="skill-source">
         {zh ? "下文是仓库中的 SKILL.md，未改写。" : "The text below is the SKILL.md from the repository, unchanged."}
         {" "}
         <a href={skill.source_url}>{skill.path}</a>
       </p>
       <Fragment set:html={body} />
+      <section>
+        <h2>{zh ? "常见问题" : "Questions"}</h2>
+        {skillFaqs.map((item) => (
+          <div>
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+      </section>
     </article>
     <aside class="skill-side">
       <h2>{zh ? "仓库" : "Repository"}</h2>
@@ -172,6 +279,16 @@ const jsonLd = compactJsonLd([
           <ul>
             {related.map((item) => (
               <li><a href={skillDetailPath(locale, item.slug)}>{item.name}</a></li>
+            ))}
+          </ul>
+        </>
+      )}
+      {relatedMcp.length > 0 && (
+        <>
+          <h2>{zh ? "相关 MCP" : "Related MCP servers"}</h2>
+          <ul>
+            {relatedMcp.map((item) => (
+              <li><a href={serverPath(locale, item)}>{displayName(item, locale)}</a></li>
             ))}
           </ul>
         </>
