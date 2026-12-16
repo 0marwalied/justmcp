@@ -12,9 +12,9 @@ Star counts, user counts, and ratings are not invented. A star count appears onl
 
 Three ways, same review. Nothing merges automatically. Merges usually happen within 2 days. That is a target, not a guarantee.
 
-Before review, star [siopenany/justmcp](https://github.com/siopenany/justmcp) and open the pull request from your [fork](https://github.com/siopenany/justmcp/fork). The same two steps apply to an MCP server and to a skill. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Before review, open the pull request from your [fork](https://github.com/siopenany/justmcp/fork). A star on [siopenany/justmcp](https://github.com/siopenany/justmcp) helps and is optional. The same steps apply to an MCP server and to a skill. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**Pull request.** Star the repository, fork it, add `servers/<owner>/<slug>.json`, and open the pull request from that fork. `<owner>` is the GitHub owner of the source repository, in lowercase. The schema is [`schema/server.v1.json`](schema/server.v1.json). Use the pull request template checklist. Do not set `first_party`.
+**Pull request.** Fork the repository, add `servers/<owner>/<slug>.json`, and open the pull request from that fork. A star helps and is not required. `<owner>` is the GitHub owner of the source repository, in lowercase. The schema is [`schema/server.v1.json`](schema/server.v1.json). Use the pull request template checklist. Do not set `first_party`.
 
 **Issue.** If you cannot open a pull request, use the [Submit an MCP server](https://github.com/siopenany/justmcp/issues/new?choose) form. A workflow opens a pull request labeled `from-issue` and does not merge it.
 
