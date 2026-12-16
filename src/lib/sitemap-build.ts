@@ -51,6 +51,7 @@ export function sitemapGroups(today = utcDay()) {
     urlEntry("/alternatives/", true, contentDay),
     ...ALTERNATIVE_PAGES.map((page) => urlEntry(`/alternatives/${page.slug}/`, true, contentDay)),
     ...GUIDES.map((item) => urlEntry(`/use-with/${item.slug}/`, true, contentDay)),
+    urlEntry("/use-with/mcp-registry/", true, contentDay),
     ...forPages().map((page) => urlEntry(`/for/${page.client}/${page.task}/`, true, contentDay)),
   ];
   return { core, servers, skills, guides, contentDay };

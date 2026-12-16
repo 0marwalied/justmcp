@@ -2,7 +2,8 @@
 import Base from "../layouts/Base.astro";
 import CodeBlock from "../components/CodeBlock.astro";
 import { compactJsonLd, faqJsonLd, howToJsonLd } from "../lib/jsonld.ts";
-import { guidePath, withLocale } from "../lib/paths.ts";
+import { gallerySettingsSnippet } from "../lib/registry/settings.ts";
+import { guidePath, registryGuidePath, withLocale } from "../lib/paths.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { site, type Locale } from "../site.config.ts";
 
@@ -130,6 +131,17 @@ const jsonLd = compactJsonLd([
     <li><a href="/llms-full.txt">llms-full.txt</a> — {zh ? "上面的内容，加上每条摘要。" : "The same file plus each listing summary."}</li>
     <li><a href="/listings.json">listings.json</a> — {zh ? "每台服务器一条结构化记录。" : "One structured record per server."}</li>
   </ul>
+
+  <h2>{zh ? "在 VS Code 和 GitHub Copilot 里当注册表用" : "Use JustMCP as a registry in VS Code and GitHub Copilot"}</h2>
+  <p>
+    {zh
+      ? "画廊读取只读的 MCP Registry API。设置值是站点地址，客户端会自己加上 /v0.1/servers。完整步骤在教程里。"
+      : "The gallery reads the read-only MCP Registry API. The setting is the site origin. The client appends /v0.1/servers. The tutorial has the full steps."}
+  </p>
+  <CodeBlock id="connect-gallery" code={gallerySettingsSnippet} zh={zh} />
+  <p>
+    <a href={registryGuidePath(locale)}>{zh ? "在 VS Code 和 GitHub Copilot 里把 JustMCP 用作 MCP 注册表" : "Use JustMCP as an MCP registry in VS Code and GitHub Copilot"}</a>
+  </p>
 
   <h2>{zh ? "安装列出的服务器" : "Install a listed server"}</h2>
   <p>
