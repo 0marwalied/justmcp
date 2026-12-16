@@ -1,0 +1,28 @@
+{
+  "name": "AutoRAG",
+  "repo": "https://github.com/Marker-Inc-Korea/AutoRAG",
+  "summary_en": "Search local files, mail, and chats in place and answer with citations.",
+  "description_en": "AutoRAG searches files, PDFs, Office docs, mail, and chats on the machine and answers with citations. It does not need Docker. JustMCP has not run this server.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "search local files",
+    "cited answers"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "@autorag/librarian",
+    "args": [
+      "-y",
+      "@autorag/librarian"
+    ]
+  },
+  "license": "Apache-2.0",
+  "registry_name": "io.github.Marker-Inc-Korea/autorag",
+  "docs_url": "https://github.com/Marker-Inc-Korea/AutoRAG",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

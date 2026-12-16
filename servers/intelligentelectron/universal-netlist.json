@@ -1,0 +1,28 @@
+{
+  "name": "Universal Netlist",
+  "repo": "https://github.com/IntelligentElectron/universal-netlist",
+  "summary_en": "Read Altium, Cadence, and KiCad schematics and board layouts for a design review.",
+  "description_en": "Universal Netlist reads schematics and PCB layouts from Altium, Cadence, KiCad, and other EDA tools. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "read schematics",
+    "PCB design review"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "@intelligentelectron/universal-netlist",
+    "args": [
+      "-y",
+      "@intelligentelectron/universal-netlist"
+    ]
+  },
+  "license": "Apache-2.0",
+  "registry_name": "io.github.IntelligentElectron/universal-netlist",
+  "docs_url": "https://github.com/IntelligentElectron/universal-netlist",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

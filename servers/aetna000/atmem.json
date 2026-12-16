@@ -1,0 +1,27 @@
+{
+  "name": "AtMem",
+  "repo": "https://github.com/aetna000/atmem",
+  "summary_en": "Keep local agent memory with governed retrieval and a record of what the agent ran.",
+  "description_en": "AtMem stores agent memory on your own machine, controls what gets retrieved, and keeps evidence of the run. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "local agent memory",
+    "governed retrieval"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "pypi": "atmem",
+    "args": [
+      "atmem"
+    ]
+  },
+  "license": "Apache-2.0",
+  "registry_name": "io.github.aetna000/atmem",
+  "docs_url": "https://github.com/aetna000/atmem",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

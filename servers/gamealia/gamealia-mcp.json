@@ -1,0 +1,29 @@
+{
+  "name": "Gamealia",
+  "repo": "https://github.com/gamealia/gamealia-mcp",
+  "summary_en": "Publish a web game to Gamealia from an agent, including a browser check and the upload.",
+  "description_en": "Gamealia's server covers the SDK, a browser check, the listing, and the upload for a web game. JustMCP has not run this server.",
+  "categories": [
+    "media-food-hobby",
+    "developer-tools"
+  ],
+  "tasks": [
+    "publish a web game",
+    "browser check"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "gamealia-mcp",
+    "args": [
+      "-y",
+      "gamealia-mcp"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.gamealia/gamealia-mcp",
+  "docs_url": "https://github.com/gamealia/gamealia-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

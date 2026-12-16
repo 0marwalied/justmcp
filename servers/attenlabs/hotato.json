@@ -1,0 +1,27 @@
+{
+  "name": "hotato",
+  "repo": "https://github.com/attenlabs/hotato",
+  "summary_en": "Find where a voice agent talks over a caller, pin that call as a test, and rerun it.",
+  "description_en": "hotato timestamps voice-agent calls so you can find talk-over, save that call as a test, and rerun it. It runs offline. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "voice agent tests",
+    "pin a failing call"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "pypi": "hotato-mcp",
+    "args": [
+      "hotato-mcp"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.attenlabs/hotato",
+  "docs_url": "https://github.com/attenlabs/hotato",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

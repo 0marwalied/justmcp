@@ -1,0 +1,27 @@
+{
+  "name": "GoldenMatch",
+  "repo": "https://github.com/benseverndev-oss/goldenmatch",
+  "summary_en": "Match messy records that are the same person, company, or product, and keep provenance.",
+  "description_en": "GoldenMatch resolves duplicate records into stable entities and keeps where each match came from. JustMCP has not run this server.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "entity resolution",
+    "dedupe records"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "pypi": "goldenmatch",
+    "args": [
+      "goldenmatch"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.benseverndev-oss/goldenmatch",
+  "docs_url": "https://github.com/benseverndev-oss/goldenmatch",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

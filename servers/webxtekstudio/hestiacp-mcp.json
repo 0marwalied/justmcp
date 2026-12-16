@@ -1,0 +1,28 @@
+{
+  "name": "HestiaCP",
+  "repo": "https://github.com/webxtekstudio/hestiacp-mcp",
+  "summary_en": "Administer HestiaCP and the Linux host from an agent, refusing actions that are not allowed.",
+  "description_en": "This server administers HestiaCP and the Linux host, and it refuses actions outside the allowed set. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "HestiaCP admin",
+    "host administration"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "@webxtekstudio/hestiacp-mcp",
+    "args": [
+      "-y",
+      "@webxtekstudio/hestiacp-mcp"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.webxtekstudio/hestiacp-mcp",
+  "docs_url": "https://github.com/webxtekstudio/hestiacp-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

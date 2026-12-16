@@ -1,0 +1,29 @@
+{
+  "name": "NgElemental",
+  "repo": "https://github.com/AtulFalle/ng-elemental",
+  "summary_en": "Search copy-paste Angular UI components and add their source to the app.",
+  "description_en": "NgElemental finds Angular components you copy into the app, and the MCP server can install that source instead of inventing a widget. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "Angular components",
+    "copy component source"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "@ng-elemental/mcp",
+    "args": [
+      "-y",
+      "@ng-elemental/mcp"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.AtulFalle/ng-elemental",
+  "docs_url": "https://github.com/AtulFalle/ng-elemental",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "subfolder": "packages/mcp"
+}

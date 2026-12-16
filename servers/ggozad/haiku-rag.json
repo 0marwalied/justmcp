@@ -1,0 +1,27 @@
+{
+  "name": "haiku.rag",
+  "repo": "https://github.com/ggozad/haiku.rag",
+  "summary_en": "Search local documents with hybrid retrieval and return passages with citations.",
+  "description_en": "haiku.rag searches documents on a local or self-hosted index and returns passages with citations. JustMCP has not run this server.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "document search",
+    "cited passages"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "pypi": "haiku-rag",
+    "args": [
+      "haiku-rag"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.ggozad/haiku-rag",
+  "docs_url": "https://github.com/ggozad/haiku.rag",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

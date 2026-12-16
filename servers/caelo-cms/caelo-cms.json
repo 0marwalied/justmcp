@@ -1,0 +1,29 @@
+{
+  "name": "Caelo CMS",
+  "repo": "https://github.com/caelo-cms/caelo-cms",
+  "summary_en": "Draft edits to a self-hosted Caelo site from an agent. A person publishes them.",
+  "description_en": "Caelo CMS accepts site edits from an agent into a draft. Publishing stays with a person. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "edit a CMS site",
+    "draft then publish"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "@caelo-cms/mcp-server",
+    "args": [
+      "-y",
+      "@caelo-cms/mcp-server"
+    ]
+  },
+  "license": "MPL-2.0",
+  "registry_name": "io.github.caelo-cms/caelo",
+  "docs_url": "https://github.com/caelo-cms/caelo-cms",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "subfolder": "packages/mcp-server"
+}

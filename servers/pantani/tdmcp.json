@@ -1,0 +1,29 @@
+{
+  "name": "TouchDesigner MCP",
+  "repo": "https://github.com/Pantani/tdmcp",
+  "summary_en": "Build a TouchDesigner network from a description of the visual you want.",
+  "description_en": "TouchDesigner MCP turns a plain-language description into a node network in a running TouchDesigner project. JustMCP has not run this server.",
+  "categories": [
+    "media-food-hobby",
+    "developer-tools"
+  ],
+  "tasks": [
+    "TouchDesigner networks",
+    "build a visual"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "@dpantani/tdmcp",
+    "args": [
+      "-y",
+      "@dpantani/tdmcp"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.Pantani/tdmcp",
+  "docs_url": "https://github.com/Pantani/tdmcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

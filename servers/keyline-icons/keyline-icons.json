@@ -1,0 +1,29 @@
+{
+  "name": "Keyline Icons",
+  "repo": "https://github.com/keyline-icons/keyline-icons",
+  "summary_en": "Search Keyline icons and return one icon as SVG source or a React import.",
+  "description_en": "Keyline Icons serves a MIT icon set. The server looks up an icon and returns SVG source or a React import. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "find SVG icons",
+    "React icon import"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "@keyline-icons/mcp",
+    "args": [
+      "-y",
+      "@keyline-icons/mcp"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "com.keylineicons/mcp",
+  "docs_url": "https://github.com/keyline-icons/keyline-icons",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "subfolder": "packages/mcp"
+}

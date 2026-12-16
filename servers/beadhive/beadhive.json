@@ -1,0 +1,27 @@
+{
+  "name": "Beadhive",
+  "repo": "https://github.com/beadhive/beadhive",
+  "summary_en": "Read Beadhive work across repositories and check hive status from an agent.",
+  "description_en": "Beadhive exposes cross-repository beads work, hive status, and its workflows to an agent. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "cross-repo work",
+    "hive status"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "pypi": "beadhive",
+    "args": [
+      "beadhive"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.beadhive/beadhive",
+  "docs_url": "https://github.com/beadhive/beadhive",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

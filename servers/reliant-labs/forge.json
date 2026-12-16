@@ -1,0 +1,29 @@
+{
+  "name": "Reliant Forge",
+  "repo": "https://github.com/reliant-labs/forge",
+  "summary_en": "Deploy what a coding agent built and check that the release actually responds.",
+  "description_en": "Reliant Forge deploys an app an agent produced and gives the agent a way to check the release. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "deploy a release",
+    "check the deploy"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "@reliantlabs/forge",
+    "args": [
+      "-y",
+      "@reliantlabs/forge"
+    ]
+  },
+  "license": "Apache-2.0",
+  "registry_name": "io.github.reliant-labs/forge",
+  "docs_url": "https://github.com/reliant-labs/forge",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "subfolder": "npm"
+}

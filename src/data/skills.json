@@ -10390,5 +10390,73 @@
     "logo_source": "https://github.com/google.png?size=128",
     "added": "2026-12-16",
     "indexable": false
+  },
+  {
+    "slug": "documentation",
+    "name": "Documentation audit",
+    "group": "documents",
+    "summary_en": "Audit repository docs, spot drift, and draft or spell-check pages.",
+    "summary_zh": "审查仓库文档，找出过时内容，并起草或做拼写检查。",
+    "author": "Microsoft",
+    "repo": "https://github.com/microsoft/hve-core",
+    "path": "plugins/delivery/skills/documentation/SKILL.md",
+    "source_url": "https://github.com/microsoft/hve-core/blob/main/plugins/delivery/skills/documentation/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/microsoft/hve-core/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/documentation\ngit clone --depth 1 https://github.com/microsoft/hve-core.git /tmp/hve-core\ncp -R /tmp/hve-core/plugins/delivery/skills/documentation ~/.claude/skills/documentation\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "references/",
+      "templates/"
+    ],
+    "install_command": "npx skills add https://github.com/microsoft/hve-core/tree/main/plugins/delivery/skills/documentation",
+    "updated": "2026-12-16T01:18:57Z",
+    "added": "2026-12-16",
+    "indexable": false
+  },
+  {
+    "slug": "caveman",
+    "name": "Caveman replies",
+    "group": "practice",
+    "summary_en": "Answer in a very short style while keeping the technical point.",
+    "summary_zh": "用很短的说法回答，同时保住技术要点。",
+    "author": "Microsoft",
+    "repo": "https://github.com/microsoft/hve-core",
+    "path": "plugins/experimentation/skills/caveman/SKILL.md",
+    "source_url": "https://github.com/microsoft/hve-core/blob/main/plugins/experimentation/skills/caveman/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/microsoft/hve-core/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/caveman\ngit clone --depth 1 https://github.com/microsoft/hve-core.git /tmp/hve-core\ncp -R /tmp/hve-core/plugins/experimentation/skills/caveman ~/.claude/skills/caveman\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/microsoft/hve-core/tree/main/plugins/experimentation/skills/caveman",
+    "updated": "2026-12-16T01:18:57Z",
+    "added": "2026-12-16",
+    "indexable": false
+  },
+  {
+    "slug": "mural",
+    "name": "Mural boards",
+    "group": "design",
+    "summary_en": "Read and update Mural boards, rooms, and widgets from an agent.",
+    "summary_zh": "让 Agent 读取和更新 Mural 的画布、房间和组件。",
+    "author": "Microsoft",
+    "repo": "https://github.com/microsoft/hve-core",
+    "path": "plugins/experimentation/skills/mural/SKILL.md",
+    "source_url": "https://github.com/microsoft/hve-core/blob/main/plugins/experimentation/skills/mural/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/microsoft/hve-core/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/mural\ngit clone --depth 1 https://github.com/microsoft/hve-core.git /tmp/hve-core\ncp -R /tmp/hve-core/plugins/experimentation/skills/mural ~/.claude/skills/mural\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "assets/",
+      "references/",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/microsoft/hve-core/tree/main/plugins/experimentation/skills/mural",
+    "updated": "2026-12-16T01:18:57Z",
+    "added": "2026-12-16",
+    "indexable": false
   }
 ]

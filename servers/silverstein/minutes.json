@@ -1,0 +1,28 @@
+{
+  "name": "Minutes",
+  "repo": "https://github.com/silverstein/minutes",
+  "summary_en": "Record meetings and voice memos locally, then search the transcript from an agent.",
+  "description_en": "Minutes transcribes meetings, calls, and voice memos on the local machine and lets an MCP client search them. JustMCP has not run this server.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "meeting transcripts",
+    "search a recording"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "minutes-mcp",
+    "args": [
+      "-y",
+      "minutes-mcp"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.silverstein/minutes",
+  "docs_url": "https://github.com/silverstein/minutes",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

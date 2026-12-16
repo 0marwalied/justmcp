@@ -1,0 +1,28 @@
+{
+  "name": "Godot harness",
+  "repo": "https://github.com/Aureliolo/gdharness",
+  "summary_en": "Drive a Godot 4 editor and a running game from an agent through a local bridge and CLI.",
+  "description_en": "Godot harness puts an MCP server in front of Godot 4 editor addons and a runtime bridge into the running game. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "drive Godot",
+    "runtime bridge"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "gdharness",
+    "args": [
+      "-y",
+      "gdharness"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.Aureliolo/gdharness",
+  "docs_url": "https://github.com/Aureliolo/gdharness",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

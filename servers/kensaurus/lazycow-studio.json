@@ -1,0 +1,29 @@
+{
+  "name": "Lazycow Studio",
+  "repo": "https://github.com/kensaurus/lazycow-studio",
+  "summary_en": "Turn phone footage into short reels on your computer, and wait for approval before posting.",
+  "description_en": "Lazycow Studio edits local phone video into short reels or trip films and does not post until a person approves. JustMCP has not run this server.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "edit short video",
+    "approve before posting"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "lazycow",
+    "args": [
+      "-y",
+      "lazycow"
+    ]
+  },
+  "license": "Apache-2.0",
+  "registry_name": "io.github.kensaurus/lazycow",
+  "docs_url": "https://github.com/kensaurus/lazycow-studio",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "subfolder": "packages/lazycow"
+}

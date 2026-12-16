@@ -1,0 +1,28 @@
+{
+  "name": "Plurnk",
+  "repo": "https://github.com/plurnk/plurnk-service",
+  "summary_en": "Open durable agent sessions and workspaces through one MCP endpoint.",
+  "description_en": "Plurnk exposes durable sessions, skills, and workspaces over its MCP endpoint, with a SQLite journal of the work. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "agent sessions",
+    "durable workspaces"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "@plurnk/plurnk-service",
+    "args": [
+      "-y",
+      "@plurnk/plurnk-service"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.plurnk/plurnk-service",
+  "docs_url": "https://github.com/plurnk/plurnk-service",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

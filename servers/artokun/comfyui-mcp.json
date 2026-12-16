@@ -1,0 +1,28 @@
+{
+  "name": "ComfyUI",
+  "repo": "https://github.com/artokun/comfyui-mcp",
+  "summary_en": "Run ComfyUI workflows from an agent to generate images, video, or audio.",
+  "description_en": "This server drives a local ComfyUI install: run a workflow and generate images, video, or audio. JustMCP has not run this server.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "run ComfyUI workflows",
+    "generate images"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "comfyui-mcp",
+    "args": [
+      "-y",
+      "comfyui-mcp"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.artokun/comfyui-mcp",
+  "docs_url": "https://github.com/artokun/comfyui-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}
