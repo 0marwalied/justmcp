@@ -1,0 +1,26 @@
+{
+  "name": "Browsermcp",
+  "repo": "https://github.com/BrowserMCP/mcp",
+  "summary_en": "Let an MCP client use the signed-in Chrome profile on this machine.",
+  "description_en": "Let an MCP client use the signed-in Chrome profile on this machine. The README starts it with npx and the package @browsermcp/mcp. This directory has not run the server.",
+  "categories": [
+    "browser-automation"
+  ],
+  "tasks": [
+    "browser automation"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@browsermcp/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@browsermcp/mcp"
+    ]
+  },
+  "docs_url": "https://github.com/BrowserMCP/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "Apache-2.0"
+}

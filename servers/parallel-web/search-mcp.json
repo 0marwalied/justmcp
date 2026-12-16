@@ -14,7 +14,6 @@
     "url": "https://mcp.parallel.ai/mcp"
   },
   "registry_name": "ai.parallel/search-mcp",
-  "thin": true,
   "status": "active",
   "added": "2026-01-09",
   "description_en": "Parallel hosts web search and page fetch. The README says the current endpoint is the URL in the install block and that an older Search MCP host should be updated to it. Anonymous use needs no account. The README says that free tier is rate limited and that higher limits, Research, and custom settings need a Parallel account with OAuth or an API key on a separate connection. This directory has not called the server.",

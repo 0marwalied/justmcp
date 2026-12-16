@@ -1,0 +1,25 @@
+{
+  "name": "googleworkspacemcp",
+  "repo": "https://github.com/taylorwilsdon/google_workspace_mcp",
+  "summary_en": "Work with Google Calendar, Drive, Gmail, Docs, Sheets, and related Workspace apps.",
+  "description_en": "Work with Google Calendar, Drive, Gmail, Docs, Sheets, and related Workspace apps. The README starts it with uvx and the package workspace-mcp. This directory has not run the server.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "workspace-mcp",
+    "command": "uvx",
+    "args": [
+      "workspace-mcp"
+    ]
+  },
+  "docs_url": "https://github.com/taylorwilsdon/google_workspace_mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "MIT"
+}

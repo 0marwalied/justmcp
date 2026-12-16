@@ -1,0 +1,25 @@
+{
+  "name": "ableton-mcp",
+  "repo": "https://github.com/ahujasid/ableton-mcp",
+  "summary_en": "Control Ableton Live sessions and arrangement from an MCP client.",
+  "description_en": "Control Ableton Live sessions and arrangement from an MCP client. The README starts it with uvx and the package ableton-mcp. This directory has not run the server.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "ableton-mcp",
+    "command": "uvx",
+    "args": [
+      "ableton-mcp"
+    ]
+  },
+  "docs_url": "https://github.com/ahujasid/ableton-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "MIT"
+}

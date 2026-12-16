@@ -1,0 +1,26 @@
+{
+  "name": "mcp-server-mysql",
+  "repo": "https://github.com/benborla/mcp-server-mysql",
+  "summary_en": "Query a MySQL database from an MCP client.",
+  "description_en": "Query a MySQL database from an MCP client. The README starts it with npx and the package @benborla29/mcp-server-mysql. This directory has not run the server.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@benborla29/mcp-server-mysql",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@benborla29/mcp-server-mysql"
+    ]
+  },
+  "docs_url": "https://github.com/benborla/mcp-server-mysql",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "MIT"
+}

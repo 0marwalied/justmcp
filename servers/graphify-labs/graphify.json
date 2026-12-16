@@ -1,0 +1,21 @@
+{
+  "name": "graphify",
+  "repo": "https://github.com/Graphify-Labs/graphify",
+  "summary_en": "Query a codebase knowledge graph from Graphify's hosted MCP endpoint.",
+  "description_en": "Query a codebase knowledge graph from Graphify's hosted MCP endpoint. The README gives the hosted endpoint in the install block. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.graphify.com/mcp"
+  },
+  "docs_url": "https://github.com/Graphify-Labs/graphify",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "Apache-2.0",
+  "thin": true
+}

@@ -195,7 +195,11 @@ async function checkOnline(items) {
 
   await mapPool(packages, 6, async (pkg) => {
     const ok = pkg.type === "npm" ? await npmExists(pkg.name) : await pypiExists(pkg.name);
-    if (!ok) fail(`${pkg.label}: ${pkg.type} package not found: ${pkg.name}`);
+    if (ok === null) {
+      warn(`${pkg.label}: ${pkg.type} registry did not answer for ${pkg.name}; package check skipped`);
+    } else if (!ok) {
+      fail(`${pkg.label}: ${pkg.type} package not found: ${pkg.name}`);
+    }
   });
 
   await mapPool([...registries].map((line) => JSON.parse(line)), 4, async (entry) => {
@@ -241,29 +245,49 @@ async function checkRepo(entry, headers) {
   }
 }
 
+async function fetchRegistry(url, init) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      return await fetch(url, init);
+    } catch {
+      if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
+  }
+  return null;
+}
+
 async function npmExists(name) {
-  const response = await fetch(`https://registry.npmjs.org/${name.replace("/", "%2F")}`, {
-    method: "HEAD",
-  });
+  const url = `https://registry.npmjs.org/${name.replace("/", "%2F")}`;
+  const response = await fetchRegistry(url, { method: "HEAD" });
+  if (!response) return null;
   if (response.status === 404) return false;
   if (response.ok || response.status === 405) return true;
-  const get = await fetch(`https://registry.npmjs.org/${name.replace("/", "%2F")}`);
-  return get.ok;
+  const get = await fetchRegistry(url);
+  if (!get) return null;
+  if (get.status === 404) return false;
+  return get.ok ? true : null;
 }
 
 async function pypiExists(name) {
-  const response = await fetch(`https://pypi.org/pypi/${encodeURIComponent(name)}/json`, {
-    method: "HEAD",
-  });
+  const url = `https://pypi.org/pypi/${encodeURIComponent(name)}/json`;
+  const response = await fetchRegistry(url, { method: "HEAD" });
+  if (!response) return null;
   if (response.ok) return true;
   if (response.status === 404) return false;
-  const get = await fetch(`https://pypi.org/pypi/${encodeURIComponent(name)}/json`);
-  return get.ok;
+  const get = await fetchRegistry(url);
+  if (!get) return null;
+  if (get.status === 404) return false;
+  return get.ok ? true : null;
 }
 
 async function registryExists(name) {
   const url = `https://registry.modelcontextprotocol.io/v0/servers/${encodeURIComponent(name)}/versions/latest`;
-  const response = await fetch(url);
+  let response;
+  try {
+    response = await fetch(url);
+  } catch {
+    return "unknown";
+  }
   if (response.ok) return "ok";
   if (response.status === 404) return "missing";
   return "unknown";

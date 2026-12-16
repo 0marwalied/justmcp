@@ -1,0 +1,63 @@
+{
+  "name": "arxiv-mcp-server",
+  "repo": "https://github.com/blazickjp/arxiv-mcp-server",
+  "summary_en": "Search arXiv and read saved papers from a local MCP server.",
+  "description_en": "Search arXiv and read saved papers from a local MCP server. The README starts it with uvx and the package arxiv-mcp-server. This directory has not run the server.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "arxiv-mcp-server",
+    "command": "uvx",
+    "args": [
+      "arxiv-mcp-server"
+    ]
+  },
+  "docs_url": "https://github.com/blazickjp/arxiv-mcp-server",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "Apache-2.0",
+  "tools": [
+    {
+      "name": "search_papers",
+      "description": "Search arXiv by query, category, date."
+    },
+    {
+      "name": "get_abstract",
+      "description": "Fetch metadata and an abstract by arXiv ID"
+    },
+    {
+      "name": "download_paper",
+      "description": "Download and convert a paper to local Markdown"
+    },
+    {
+      "name": "list_papers",
+      "description": "List papers stored locally"
+    },
+    {
+      "name": "read_paper",
+      "description": "Read locally stored paper content"
+    },
+    {
+      "name": "get_paper_outline",
+      "description": "Paginated markdown heading outline"
+    },
+    {
+      "name": "read_paper_section",
+      "description": "Read one bounded markdown section"
+    },
+    {
+      "name": "search_paper_text",
+      "description": "Bounded passage search in a paper"
+    }
+  ],
+  "example_prompts": [
+    "Search arXiv for papers on retrieval-augmented generation from the last year.",
+    "Download the top result and give me the abstract.",
+    "List the papers already saved locally."
+  ]
+}

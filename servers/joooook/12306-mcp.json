@@ -1,0 +1,26 @@
+{
+  "name": "12306-mcp",
+  "repo": "https://github.com/Joooook/12306-mcp",
+  "summary_en": "Search China Railway 12306 tickets from an MCP client.",
+  "description_en": "Search China Railway 12306 tickets from an MCP client. The README starts it with npx and the package 12306-mcp. This directory has not run the server.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "12306-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "12306-mcp"
+    ]
+  },
+  "docs_url": "https://github.com/Joooook/12306-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "MIT"
+}

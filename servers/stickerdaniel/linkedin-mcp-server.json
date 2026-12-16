@@ -1,0 +1,63 @@
+{
+  "name": "linkedin-mcp-server",
+  "repo": "https://github.com/stickerdaniel/linkedin-mcp-server",
+  "summary_en": "Read LinkedIn profiles, companies, and inbox threads through your browser session.",
+  "description_en": "Read LinkedIn profiles, companies, and inbox threads through your browser session. The README starts it with uvx and the package mcp-server-linkedin. This directory has not run the server.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-server-linkedin",
+    "command": "uvx",
+    "args": [
+      "mcp-server-linkedin"
+    ]
+  },
+  "docs_url": "https://github.com/stickerdaniel/linkedin-mcp-server",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "Apache-2.0",
+  "tools": [
+    {
+      "name": "get_person_profile",
+      "description": "Read profile sections: experience, education, skills, projects, volunteering, posts."
+    },
+    {
+      "name": "get_my_profile",
+      "description": "Read your own profile, with the same section selection as other profiles."
+    },
+    {
+      "name": "connect_with_person",
+      "description": "Send a connection request with an optional note, or accept an incoming one."
+    },
+    {
+      "name": "get_sidebar_profiles",
+      "description": "Find recommended profile links, including people you may know."
+    },
+    {
+      "name": "get_inbox",
+      "description": "List recent inbox conversations, with links to open individual threads."
+    },
+    {
+      "name": "get_conversation",
+      "description": "Read a conversation's messages using a LinkedIn username or thread ID."
+    },
+    {
+      "name": "search_conversations",
+      "description": "Search messages by keyword and return links to matching conversation threads."
+    },
+    {
+      "name": "archive_conversation",
+      "description": "Archive a conversation by thread ID; a repeat call reports it already archived."
+    }
+  ],
+  "example_prompts": [
+    "Show my LinkedIn profile from the signed-in browser session.",
+    "Open the latest inbox conversation and summarize the last messages.",
+    "Look up this person's public LinkedIn profile and list their current role."
+  ]
+}

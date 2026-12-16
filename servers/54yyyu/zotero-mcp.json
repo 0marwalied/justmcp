@@ -1,0 +1,25 @@
+{
+  "name": "zotero-mcp",
+  "repo": "https://github.com/54yyyu/zotero-mcp",
+  "summary_en": "Search a local Zotero library and its saved papers from an MCP client.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "zotero-mcp-server",
+    "command": "uvx",
+    "args": [
+      "zotero-mcp-server"
+    ]
+  },
+  "docs_url": "https://github.com/54yyyu/zotero-mcp",
+  "status": "active",
+  "added": "2026-12-16",
+  "thin": true,
+  "license": "MIT",
+  "description_en": "Search a local Zotero library and its saved papers from an MCP client. The README starts it with uvx and the package zotero-mcp-server. This directory has not run the server."
+}

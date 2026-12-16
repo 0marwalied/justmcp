@@ -1,0 +1,56 @@
+{
+  "name": "brightdata-mcp",
+  "repo": "https://github.com/brightdata/brightdata-mcp",
+  "summary_en": "Search and fetch public web pages through Bright Data's MCP server.",
+  "description_en": "Search and fetch public web pages through Bright Data's MCP server. The README starts it with npx and the package @brightdata/mcp. This directory has not run the server.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@brightdata/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@brightdata/mcp"
+    ]
+  },
+  "docs_url": "https://github.com/brightdata/brightdata-mcp",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "MIT",
+  "tools": [
+    {
+      "name": "business_search",
+      "description": "Companies or people (category) by description or criteria. Up to 10 ranked records per call. Modes: instant (default, plain text), smart (plain text, AI reranking)."
+    },
+    {
+      "name": "search_engine",
+      "description": "Search Bing (default) or Google. Returns JSON (link, title, description), 10 results per page. Params: country, page (from 0), timerange (hour, day, week, month, year, any."
+    },
+    {
+      "name": "search_engine_batch",
+      "description": "Up to 5 search queries in one call. Searches not done within 55 s return a timeout error"
+    },
+    {
+      "name": "web_fetch",
+      "description": "Any URL. Returns the content as markdown (default), text, html or ldjson. No JavaScript rendering. Pages over 40,000 characters are cut; to read the rest at no extra cost."
+    },
+    {
+      "name": "scrape_batch",
+      "description": "Up to 5 URLs in one call. Returns the content as markdown (default), text, html or ldjson. 40,000 characters in total, shared between pages."
+    },
+    {
+      "name": "get_scraper_details",
+      "description": "Description, input fields."
+    }
+  ],
+  "example_prompts": [
+    "Search the public web for this product name and list the top results.",
+    "Fetch this public page and return the main text.",
+    "Run a batch search for these three queries."
+  ]
+}

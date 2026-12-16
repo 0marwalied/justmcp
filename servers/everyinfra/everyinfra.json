@@ -2,6 +2,7 @@
   "name": "EveryInfra",
   "repo": "https://github.com/everyinfra/everyinfra-agent-plugins",
   "summary_en": "Read structured data from 110 platforms (RedNote, Douyin, TikTok, Amazon), web search, CAPTCHA solving.",
+  "description_en": "The listing points at a hosted MCP endpoint. That endpoint did not answer the directory HTTPS check, and the README does not document a different public URL, so this listing is deprecated until the host responds.",
   "categories": [
     "search-scraping"
   ],
@@ -15,6 +16,6 @@
   },
   "registry_name": "com.everyinfra/everyinfra",
   "thin": true,
-  "status": "active",
+  "status": "deprecated",
   "added": "2026-11-28"
 }

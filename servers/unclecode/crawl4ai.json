@@ -1,0 +1,21 @@
+{
+  "name": "crawl4ai",
+  "repo": "https://github.com/unclecode/crawl4ai",
+  "summary_en": "Scrape and extract public pages through Crawl4AI's hosted MCP endpoint.",
+  "description_en": "Scrape and extract public pages through Crawl4AI's hosted MCP endpoint. The README gives the hosted endpoint in the install block. This directory has not run the server.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.crawl4ai.com/mcp"
+  },
+  "docs_url": "https://github.com/unclecode/crawl4ai",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "Apache-2.0"
+}
