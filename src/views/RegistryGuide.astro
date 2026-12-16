@@ -1,0 +1,182 @@
+---
+import Base from "../layouts/Base.astro";
+import CodeBlock from "../components/CodeBlock.astro";
+import { compactJsonLd, faqJsonLd, howToJsonLd } from "../lib/jsonld.ts";
+import { guidePath, registryGuidePath, withLocale } from "../lib/paths.ts";
+import { GALLERY_SERVICE_URL, gallerySettingsSnippet } from "../lib/registry/settings.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { site, type Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const path = "/use-with/mcp-registry/";
+const title = zh
+  ? "在 VS Code 和 GitHub Copilot 里把 JustMCP 用作 MCP 注册表"
+  : "Use JustMCP as an MCP registry in VS Code and GitHub Copilot";
+const description = zh
+  ? "把 chat.mcp.gallery.serviceUrl 设为 JustMCP 的站点地址。VS Code 和 GitHub Copilot 会自己请求 /v0.1/servers。"
+  : "Set chat.mcp.gallery.serviceUrl to the JustMCP origin. VS Code and GitHub Copilot request /v0.1/servers themselves.";
+const probe = `${GALLERY_SERVICE_URL}/v0.1/servers?limit=1`;
+const listUrl = `${GALLERY_SERVICE_URL}/v0.1/servers?limit=1&version=latest`;
+const steps = zh
+  ? [
+      { name: "打开用户 settings.json", text: "在默认配置文件下运行 Preferences: Open User Settings (JSON)。这个设置不出现在设置界面里。" },
+      { name: "写入站点地址", text: `加入 "chat.mcp.gallery.serviceUrl": "${GALLERY_SERVICE_URL}"。不要写成 /v0.1 或 /v0.1/servers。` },
+      { name: "打开画廊", text: "在扩展视图搜索框输入 @mcp。VS Code 会请求 /v0.1/servers?limit=…&version=latest。" },
+    ]
+  : [
+      { name: "Open user settings.json", text: "With the default profile active, run Preferences: Open User Settings (JSON). This setting does not appear in the Settings editor." },
+      { name: "Set the site origin", text: `Add "chat.mcp.gallery.serviceUrl": "${GALLERY_SERVICE_URL}". Do not append /v0.1 or /v0.1/servers.` },
+      { name: "Open the gallery", text: "In the Extensions view, type @mcp. VS Code requests /v0.1/servers?limit=…&version=latest." },
+    ];
+const faqs = zh
+  ? [
+      {
+        q: "设置值要带 /v0.1 吗？",
+        a: `不要。写入 ${GALLERY_SERVICE_URL}。VS Code 会去掉末尾斜杠，用 GET ${probe} 确认版本，然后自己访问 /v0.1/servers。GitHub 文档也写明，Copilot 会自动加上 MCP v0.1 路径，带上 /v0.1/servers 会让注册表报错。`,
+      },
+      {
+        q: "画廊里为什么看不到某台服务器？",
+        a: "注册表只收录可索引的条目，并且条目必须已有 npm、PyPI、OCI 包或远程地址。thin、noindex、已弃用，或只有无法写成包/远程的命令的条目不会出现。服务器页面上仍有安装说明。",
+      },
+      {
+        q: "安装之后流量经过 JustMCP 吗？",
+        a: "不经过。安装写入的是条目里的包或远程地址。之后客户端直接连接那台服务器。JustMCP 只回答画廊的列表、搜索和按名字查询。",
+      },
+      {
+        q: "团队怎么统一这个地址？",
+        a: `VS Code 策略名是 McpGalleryServiceUrl，值同样是 ${GALLERY_SERVICE_URL}。GitHub Copilot Business 或 Enterprise 的 MCP Registry URL 也填这个地址，不要带路径。Registry only 按服务器名字匹配，GitHub 将其标为公开预览，并建议用 allowlist 做访问限制。`,
+      },
+    ]
+  : [
+      {
+        q: "Does the setting include /v0.1?",
+        a: `No. Use ${GALLERY_SERVICE_URL}. VS Code drops a trailing slash, checks the API with GET ${probe}, then requests /v0.1/servers itself. GitHub's Copilot docs say the same: a suffix such as /v0.1/servers makes the registry fail, because Copilot appends the MCP v0.1 path.`,
+      },
+      {
+        q: "Why is a server on JustMCP missing from the gallery?",
+        a: "The registry includes a listing only when it is indexable and already has an npm, PyPI, or OCI package, or a remote URL. Thin, noindex, and deprecated listings are left out, as are listings whose install command cannot be written as a package or remote. The server page still has the install steps.",
+      },
+      {
+        q: "Does JustMCP see traffic after I install a server?",
+        a: "No. Install writes the listing's package or remote URL into your client. After that, the client talks to that server. JustMCP only answers gallery list, search, and name lookups.",
+      },
+      {
+        q: "How does a team set the same URL?",
+        a: `The VS Code policy is McpGalleryServiceUrl, with the same value ${GALLERY_SERVICE_URL}. Copilot Business and Copilot Enterprise use that origin in the MCP Registry URL field, with no path. Registry only matches server names. GitHub marks that control as a public preview and recommends an allowlist when the goal is to restrict access.`,
+      },
+    ];
+const profiles = zh
+  ? `"workbench.settings.applyToAllProfiles": ["chat.mcp.gallery.serviceUrl"]`
+  : `"workbench.settings.applyToAllProfiles": ["chat.mcp.gallery.serviceUrl"]`;
+const curl = `curl -sS -D - '${listUrl}' -H 'User-Agent: Visual Studio Code' -o /tmp/justmcp-registry.json`;
+const jsonLd = compactJsonLd([
+  howToJsonLd({ name: title, description, steps }),
+  faqJsonLd(faqs),
+]);
+---
+
+<Base
+  locale={locale}
+  title={`${title} — JustMCP`}
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  jsonLd={jsonLd}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: title, href: registryGuidePath(locale) },
+  ]}
+>
+  <h1>{title}</h1>
+  <p class="lede">{description}</p>
+
+  <h2>VS Code</h2>
+  <p>
+    {zh
+      ? "在默认配置文件里打开用户 settings.json，加入下面这一项。值是站点根地址。VS Code 源码里，自定义画廊地址会先请求 "
+      : "Open the user settings.json for the default profile and add this. The value is the site origin. In the VS Code source, a custom gallery URL is probed with "}
+    <code>GET {probe}</code>
+    {zh
+      ? "，成功后再把 /v0.1/servers 接到同一地址上。带上 /v0.1 会让探测打到错误的路径。"
+      : ", then /v0.1/servers is appended to that same origin. Including /v0.1 sends the probe to the wrong path."}
+  </p>
+  <CodeBlock id="registry-settings" code={gallerySettingsSnippet} zh={zh} />
+  <ol class="list">
+    {steps.map((step) => <li><strong>{step.name}.</strong> {step.text}</li>)}
+  </ol>
+  <p>
+    {zh
+      ? "其他配置文件默认不读这条隐藏设置。要每个配置文件都用 JustMCP，在默认配置文件的 settings.json 里再加上："
+      : "Other profiles skip this hidden setting unless you also add it to the default profile's settings.json:"}
+  </p>
+  <CodeBlock id="registry-profiles" code={profiles} zh={zh} />
+  <p>
+    {zh
+      ? "组织可以用策略 McpGalleryServiceUrl 下发同一个地址。策略会盖过用户设置。搜索框里的词会作为 search 参数发出，安装时写入的是服务器自己的包或远程地址。"
+      : "An organization can distribute the same origin with the McpGalleryServiceUrl policy. A policy overrides the user setting. Words typed in the gallery search go out as the search parameter. Install writes that server's own package or remote URL."}
+  </p>
+
+  <h2>GitHub Copilot</h2>
+  <p>
+    {zh
+      ? "在 Copilot Business 或 Copilot Enterprise 的策略里，MCP Registry URL 填 "
+      : "In Copilot Business or Copilot Enterprise policies, set the MCP Registry URL to "}
+    <code>{GALLERY_SERVICE_URL}</code>
+    {zh
+      ? "，不要带路径。GitHub 说明：像 /v0.1/servers 这样的后缀会出错，因为 Copilot 会自动补上 MCP v0.1 路径。GitHub 列出的客户端包括 VS Code、Visual Studio、Eclipse、JetBrains IDE、Xcode 和 Copilot CLI。"
+      : " with no path. GitHub's docs say a suffix such as /v0.1/servers causes an error, because Copilot appends the MCP v0.1 path. GitHub lists VS Code, Visual Studio, Eclipse, JetBrains IDEs, Xcode, and Copilot CLI."}
+  </p>
+  <p>
+    {zh
+      ? "Restrict MCP access 选 Registry only 时，允许运行的是注册表里的服务器，按名字匹配。GitHub 把自定义注册表标为公开预览，并写明这不是限制访问的推荐办法，企业更适合用 managed-settings.json 里的 allowlist。注册表适合用来选择开发者能浏览到的服务器。"
+      : "Registry only allows servers from the registry, matched by name. GitHub marks a custom registry as a public preview and says it is not the recommended way to restrict access. An allowlist in the enterprise managed-settings.json is the control GitHub recommends for that. A registry URL is a way to choose what people can browse."}
+  </p>
+  <p>
+    <a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-mcp-registry">docs.github.com/copilot/configure-mcp-registry</a>
+  </p>
+
+  <h2>{zh ? "画廊里有哪些服务器" : "Which servers the gallery lists"}</h2>
+  <p>
+    {zh
+      ? "接口只返回可索引、且已经写了安装方式的条目：npm、PyPI、OCI 包，或 http(s) 远程地址。不会补造版本号、包名或地址。没有上游版本时，server.version 用条目日期，并在 _meta 的 si.openany.justmcp/listing.versionSource 里标明 listing-date。JustMCP 页面地址放在同一段 _meta 的 page 字段，不写进 server.json 的安装字段。"
+      : "The API returns listings that are indexable and already have an install method: an npm, PyPI, or OCI package, or an http(s) remote URL. It does not invent versions, package names, or URLs. When a listing has no upstream version, server.version is the listing date and _meta si.openany.justmcp/listing.versionSource is listing-date. The JustMCP page URL is that same _meta object's page field, not an install field in server.json."}
+  </p>
+  <ul class="list">
+    <li><a href={withLocale(locale, "/connect/")}>{zh ? "把 Agent 接到 JustMCP" : "Connect your agent to JustMCP"}</a></li>
+    <li><a href={guidePath(locale, "vscode")}>{zh ? "在 VS Code 里接入一台 MCP 服务器" : "Use one MCP server with VS Code"}</a></li>
+  </ul>
+
+  <h2>{zh ? "自己请求一次" : "Request it yourself"}</h2>
+  <p>
+    {zh
+      ? "这是 VS Code 画廊会发的那一类 GET。响应是 JSON，并带 Access-Control-Allow-Origin: *。"
+      : "This is the kind of GET the VS Code gallery sends. The response is JSON and includes Access-Control-Allow-Origin: *."}
+  </p>
+  <CodeBlock id="registry-curl" code={curl} zh={zh} />
+  <p>
+    {zh ? "单台服务器用 URL 编码后的名字，例如 " : "One server uses the URL-encoded name, for example "}
+    <code>/v0.1/servers/com.example%2Fserver/versions/latest</code>.
+  </p>
+
+  <h2>{zh ? "常见问题" : "Questions"}</h2>
+  {faqs.map((item) => (
+    <div>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </div>
+  ))}
+  <p>
+    {zh ? "来源：" : "Sources: "}
+    <a href="https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/api/openapi.yaml">MCP Registry API</a>
+    {" · "}
+    <a href="https://code.visualstudio.com/docs/copilot/customization/mcp-servers">VS Code MCP servers</a>
+    {" · "}
+    <a href={site.repo}>siopenany/justmcp</a>
+  </p>
+</Base>

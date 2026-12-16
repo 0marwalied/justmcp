@@ -12,6 +12,7 @@ import {
   collectionPath,
   comparePath,
   guidePath,
+  registryGuidePath,
   serverPath,
   skillDetailPath,
   skillPath,
@@ -117,6 +118,17 @@ export function ogCards(): OgCard[] {
         description: zh ? "JustMCP 是一个中立、公开的 MCP 服务器目录。" : "JustMCP is a neutral, open directory of MCP servers.",
         pills: ["JustMCP"],
         alt: zh ? "关于 JustMCP" : "About JustMCP",
+      }),
+      card({
+        page: registryGuidePath(locale),
+        locale,
+        kind: "page",
+        title: zh ? "VS Code 里的 MCP 注册表" : "MCP registry in VS Code",
+        description: zh
+          ? "把 chat.mcp.gallery.serviceUrl 设为 JustMCP 的站点地址，在 VS Code 和 GitHub Copilot 里浏览目录中的服务器。"
+          : "Set chat.mcp.gallery.serviceUrl to the JustMCP origin and browse this directory from VS Code and GitHub Copilot.",
+        pills: ["JustMCP"],
+        alt: zh ? "在 VS Code 和 GitHub Copilot 里使用 JustMCP 注册表" : "Use JustMCP as an MCP registry in VS Code and GitHub Copilot",
       }),
       card({
         page: withLocale(locale, "/connect/"),

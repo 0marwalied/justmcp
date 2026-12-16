@@ -1,6 +1,9 @@
 import listingIds from "./listing-ids.json";
 import catalog from "./mcp-catalog.json";
+import registryCatalog from "./registry-catalog.json";
 import { handleMcp, type McpCatalog } from "../src/lib/mcp/server.ts";
+import { handleRegistry } from "../src/lib/registry/http.ts";
+import type { RegistryServer } from "../src/lib/registry/convert.ts";
 import { handleViews, type ViewsEnv } from "../src/lib/views.ts";
 
 const allow = new Set(listingIds);
@@ -20,6 +23,9 @@ export default {
     }
     if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
       return handleMcp(request, catalog as McpCatalog);
+    }
+    if (url.pathname === "/v0.1" || url.pathname.startsWith("/v0.1/")) {
+      return handleRegistry(request, registryCatalog.servers as RegistryServer[]);
     }
     if (url.pathname === "/api/views" || url.pathname.startsWith("/api/views/")) {
       return handleViews(request, env, allow);

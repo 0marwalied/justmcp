@@ -99,6 +99,7 @@ const robotsSitemap = fs.readFileSync(path.join(dist, "robots.txt"), "utf8");
 if (robotsSitemap.includes("sitemap-index.xml")) throw new Error("robots.txt should list sitemap.xml only");
 const catalogInfo = writeMcpCatalog();
 if (catalogInfo.servers < 1) throw new Error("MCP catalog is empty");
+execSync("node --experimental-strip-types scripts/write-registry-catalog.ts", { cwd: ROOT, stdio: "inherit" });
 if (!fs.existsSync(path.join(dist, "submit.md"))) throw new Error("submit.md missing from the build");
 if (!fs.existsSync(path.join(dist, "schema/server.v1.json"))) throw new Error("schema missing from the build");
 

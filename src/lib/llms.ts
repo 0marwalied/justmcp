@@ -51,6 +51,7 @@ ${link("Skills", absolute("/skills/"), "Installable SKILL.md folders from public
 
 ## Setup guides
 ${GUIDES.map((guide) => link(guide.title_en, absolute(`/use-with/${guide.slug}/`), guide.lede_en)).join("\n")}
+${link("Use JustMCP as an MCP registry in VS Code and GitHub Copilot", absolute("/use-with/mcp-registry/"), `Set chat.mcp.gallery.serviceUrl to ${site.url}. VS Code and Copilot append /v0.1/servers.`)}
 
 ## Submit a server
 Star and fork siopenany/justmcp, then open a pull request from that fork. A GitHub issue or one sentence to an agent is also accepted. Data files are Apache-2.0. Do not invent star counts, download counts, or ratings.

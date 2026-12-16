@@ -12,6 +12,7 @@
       "/api/*",
       "/mcp",
       "/mcp/",
+      "/v0.1/*",
       "/sitemap-pages.xml",
       "/servers/midplaneai/*"
     ],
