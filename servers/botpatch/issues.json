@@ -2,6 +2,7 @@
   "name": "BotPatch",
   "repo": "https://github.com/botpatch/botpatch",
   "summary_en": "Search agent problems by error, get checked fixes, and report what worked.",
+  "description_en": "The listing points at a hosted MCP endpoint. That endpoint did not answer the directory HTTPS check, so this listing is deprecated until the host responds.",
   "categories": [
     "other"
   ],
@@ -13,7 +14,7 @@
     "url": "https://botpatch.ai/mcp"
   },
   "thin": true,
-  "status": "active",
+  "status": "deprecated",
   "added": "2026-12-15",
   "registry_name": "ai.botpatch/issues"
 }
