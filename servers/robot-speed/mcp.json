@@ -1,0 +1,24 @@
+{
+  "name": "Robot Speed",
+  "repo": "https://github.com/robot-speed/mcp",
+  "summary_en": "SEO audit for any URL: score, meta tags, page speed, broken links, schema and AI visibility, plus keyword ideas.",
+  "description_en": "Robot Speed gives an AI assistant SEO tools for websites. The free endpoint needs no account, is rate-limited and read-only, and covers audits, SEO score, meta tags, page speed, broken links, schema, readability, noindex checks, AI visibility and keyword ideas. The account endpoint signs in with OAuth 2.1 and adds content management, Search Console traffic and white-label client reports.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "audit the SEO of a URL",
+    "check page speed",
+    "find broken links",
+    "generate keyword ideas",
+    "check AI visibility"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.robot-speed.com/api/mcp/free"
+  },
+  "license": "MIT",
+  "registry_name": "io.github.robot-speed/mcp",
+  "docs_url": "https://www.robot-speed.com/mcp",
+  "added": "2026-12-16"
+}
