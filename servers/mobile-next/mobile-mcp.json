@@ -114,5 +114,6 @@
     "JustMCP has not run this server.",
     "Anonymous telemetry is on unless MOBILEMCP_DISABLE_TELEMETRY or DO_NOT_TRACK is set.",
     "Cloud device tools need a separate login to the cloud provider named in the README."
-  ]
+  ],
+  "thin": true
 }
