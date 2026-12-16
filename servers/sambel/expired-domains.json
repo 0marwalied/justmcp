@@ -2,7 +2,7 @@
   "name": "CatchDoms — Expired Domains API",
   "repo": "https://github.com/Sambel/catchdoms-mcp",
   "summary_en": "Search 22 sources of expired domains with SEO metrics, 183,537 aged ccTLDs, and pending-delete.",
-  "description_en": "The listing points at https://catchdoms.com/mcp/catchdoms/free. That endpoint did not answer the directory HTTPS check. The README also lists https://catchdoms.com/mcp/catchdoms on the same host, and that URL did not answer either, so this listing is deprecated until the host responds.",
+  "description_en": "The listing points at a hosted MCP endpoint. That endpoint did not answer the directory HTTPS check. The README lists another path on the same host, and that URL did not answer either, so this listing is deprecated until the host responds.",
   "categories": [
     "seo-keywords"
   ],
