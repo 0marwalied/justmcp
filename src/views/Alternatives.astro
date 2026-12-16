@@ -78,6 +78,17 @@ const pairLinks = MATCH_PAIRS.filter((pair) => pair.left === page.server || pair
 >
   <h1>{heading}</h1>
   <p class="lede">{why}</p>
+  {pairLinks.length > 0 && (
+    <p>
+      {zh ? "并排对比：" : "Side-by-side comparisons: "}
+      {pairLinks.map((pair, index) => (
+        <>
+          {index > 0 && " · "}
+          <a href={comparePath(locale, pair.slug)}>{zh ? pair.title_zh : pair.title_en}</a>
+        </>
+      ))}
+    </p>
+  )}
   <p>
     <a href={serverPath(locale, focus)}>{displayName(focus, zh && focus.hasZh ? "zh" : "en")}</a>
   </p>

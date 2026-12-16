@@ -2,9 +2,10 @@
 import Base from "../layouts/Base.astro";
 import ServerCard from "../components/ServerCard.astro";
 import { type CollectionDef } from "../content/collections.ts";
+import { pairsTouching } from "../content/matchups.ts";
 import { allListings, displayName, type Listing } from "../lib/load.ts";
 import { compactJsonLd, faqJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
-import { collectionPath, guidePath, serverPath, withLocale } from "../lib/paths.ts";
+import { collectionPath, comparePath, guidePath, serverPath, withLocale } from "../lib/paths.ts";
 import { sortServers } from "../lib/rank.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { badgeEligible, badgePath, badgePhrase, verificationFor, verificationLines } from "../lib/verification.ts";
@@ -29,7 +30,14 @@ const ordered = sortServers(found.map((item) => item.server)).map((server) => {
 });
 const firstPartyCount = ordered.filter((item) => item.server.first_party).length;
 const title = zh ? collection.title_zh : collection.title_en;
+const documentTitle =
+  collection.slug === "web-search"
+    ? zh
+      ? "联网搜索 MCP 服务器 | JustMCP"
+      : "Web Search MCP Servers | JustMCP"
+    : `${title} — JustMCP`;
 const lede = zh ? collection.lede_zh : collection.lede_en;
+const relatedPairs = pairsTouching(collection.members.map((member) => member.id));
 const faqs = zh ? collection.faq_zh : collection.faq_en;
 const criteria = zh ? collection.criteria_zh : collection.criteria_en;
 const jsonLd = compactJsonLd([
@@ -53,7 +61,7 @@ function needsKey(server: Listing): string {
 
 <Base
   locale={locale}
-  title={`${title} — JustMCP`}
+  title={documentTitle}
   description={lede}
   canonical={canonicalFor(locale, path)}
   alternates={alternatesFor(path, true)}
@@ -68,6 +76,17 @@ function needsKey(server: Listing): string {
 >
   <h1>{title}</h1>
   <p class="lede">{lede}</p>
+  {relatedPairs.length > 0 && (
+    <p>
+      {zh ? "本页服务器的对比：" : "Comparisons that include a server on this page: "}
+      {relatedPairs.map((pair, index) => (
+        <>
+          {index > 0 && " · "}
+          <a href={comparePath(locale, pair.slug)}>{zh ? pair.title_zh : pair.title_en}</a>
+        </>
+      ))}
+    </p>
+  )}
   {collection.slug === "web-search" && (
     <p>
       {zh ? "联网搜索还可以对照" : "For web search, also read "}

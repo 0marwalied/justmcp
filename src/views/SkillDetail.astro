@@ -6,7 +6,7 @@ import { renderSkillMarkdown, skillOutline, skillTreeUrl } from "../lib/skill-md
 import { compactJsonLd, faqJsonLd, howToJsonLd, sourceCodeJsonLd } from "../lib/jsonld.ts";
 import WorktreeAnswer from "../components/WorktreeAnswer.astro";
 import { worktreeAnswer, worktreeFaqs } from "../content/git-worktree.ts";
-import { skillIntro, skillPageDescription, skillPageHeading, skillPageTitle, skillTitlePlain } from "../lib/titles.ts";
+import { skillIntro, skillPageDescription, skillPageHeading, skillPageLead, skillPageTitle, skillTitlePlain } from "../lib/titles.ts";
 import { relatedMcpForSkill } from "../content/skill-mcp-links.ts";
 import { allListings, displayName } from "../lib/load.ts";
 import HubLinks from "../components/HubLinks.astro";
@@ -43,6 +43,7 @@ const intro = skillIntro({
   summary,
   locale,
 });
+const lead = skillPageLead(skill.slug, locale) || summary;
 const worktree = skill.slug === "using-git-worktrees" ? worktreeAnswer(locale) : null;
 const reactFaqs =
   skill.slug === "react-best-practices"
@@ -80,6 +81,9 @@ const skillFaqs = [
 const stripeServer = relatedMcp.find((item) => item.owner === "stripe" && item.slug === "agent-toolkit");
 const showStripeCallout = skill.slug === "stripe-docs" && Boolean(stripeServer);
 const showPdfCallout = skill.slug === "pdf" && relatedMcp.length > 0;
+const showDocxCallout = skill.slug === "docx" && relatedMcp.length > 0;
+const cloudflareServer = relatedMcp.find((item) => item.owner === "cloudflare" && item.slug === "mcp");
+const showCloudflareCallout = skill.slug === "frameworks-on-cloudflare" && Boolean(cloudflareServer);
 const jsonLd = compactJsonLd([
   sourceCodeJsonLd({
     name: skill.name,
@@ -148,19 +152,40 @@ const hubLinks = hubsForSkill(skill);
     </span>
     <h1>{skillPageHeading(skill.slug, skill.name, locale)}</h1>
   </div>
-  <p class="lede">{summary}</p>
-  <HubLinks locale={locale} services={hubLinks.services} author={hubLinks.author} />
+  <p class="lede">{lead}</p>
   {showStripeCallout && stripeServer && (
     <p>
-      {zh
-        ? "要找 Stripe MCP 服务器？Stripe 的托管 MCP 在 mcp.stripe.com，使用 OAuth → "
-        : "Looking for the Stripe MCP server? Stripe's hosted MCP server is at mcp.stripe.com and uses OAuth → "}
+      {zh ? "要找 Stripe MCP 服务器？" : "Looking for a Stripe MCP server?"}
+      {" "}
       <a href={serverPath(locale, stripeServer)}>{displayName(stripeServer, locale)}</a>
       {zh
-        ? "。本页是 stripe-docs Agent Skill，用 Stripe CLI 阅读 Stripe 文档。"
-        : ". This page is the stripe-docs Agent Skill, which reads Stripe docs with the Stripe CLI."}
+        ? ` 是 Stripe 的托管 MCP，地址 ${stripeServer.install.url || "https://mcp.stripe.com"}，使用 OAuth。本页是 stripe-docs Agent Skill，用 Stripe CLI 阅读 Stripe 文档。`
+        : ` is Stripe's hosted MCP server at ${stripeServer.install.url || "https://mcp.stripe.com"} and uses OAuth. This page is the stripe-docs Agent Skill, which reads Stripe docs with the Stripe CLI.`}
     </p>
   )}
+  {showDocxCallout && (
+    <p>
+      {zh ? "要找 DOCX MCP 服务器？这些条目的名称或摘要写了 DOCX、Word 或 Office：" : "Looking for a DOCX MCP server? These listings mention DOCX, Word, or Office: "}
+      {relatedMcp.map((item, index) => (
+        <>
+          {index > 0 && " · "}
+          <a href={serverPath(locale, item)}>{displayName(item, locale)}</a>
+        </>
+      ))}
+      {zh ? "。本页是 DOCX Agent Skill，不是 MCP 服务器。" : ". This page is the DOCX Agent Skill, not an MCP server."}
+    </p>
+  )}
+  {showCloudflareCallout && cloudflareServer && (
+    <p>
+      {zh ? "要找 Cloudflare MCP 服务器？" : "Looking for a Cloudflare MCP server?"}
+      {" "}
+      <a href={serverPath(locale, cloudflareServer)}>{displayName(cloudflareServer, locale)}</a>
+      {zh
+        ? ` 的远程地址是 ${cloudflareServer.install.url}。条目写的是 Cloudflare API，不是 Cloudflare Workers MCP 服务器。本页是把 Web 框架部署到 Workers 的 Agent Skill。`
+        : ` is at ${cloudflareServer.install.url}. That listing is the Cloudflare API, not a Cloudflare Workers MCP server. This page is the Agent Skill for deploying a web framework onto Workers.`}
+    </p>
+  )}
+  <HubLinks locale={locale} services={hubLinks.services} author={hubLinks.author} />
   {showPdfCallout && (
     <p>
       {zh ? "要找 PDF MCP 服务器？ → " : "Looking for a PDF MCP server? → "}

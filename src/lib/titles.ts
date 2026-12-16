@@ -79,10 +79,16 @@ export function serverHeading(name: string, listingText = ""): string {
 }
 
 /** Visible H1. Fetch and Stack Overflow use the query phrase already in the listing. */
-export function serverPageHeading(owner: string, slug: string, name: string, listingText = ""): string {
+export function serverPageHeading(
+  owner: string,
+  slug: string,
+  name: string,
+  listingText = "",
+  locale: "en" | "zh" = "en",
+): string {
   if (owner === "modelcontextprotocol" && slug === "fetch") return "Fetch MCP Server (mcp-server-fetch)";
   if (owner === "siopenany" && slug === "stackoverflow-question-research-mcp") {
-    return "Stack Overflow Question Research MCP";
+    return locale === "zh" ? "Stack Overflow MCP：按标签搜索问题" : "Stack Overflow MCP: Question Research";
   }
   return serverHeading(name, listingText);
 }
@@ -102,7 +108,7 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
       `Stack Overflow MCP: Search Questions by Tag${BRAND}`,
     ],
     description:
-      "An MCP server that searches Stack Overflow questions by tag for sourced technical research. stdio, with setup for Claude Code, Cursor, Codex and more.",
+      "Stack Overflow MCP searches questions by tag. Connect over stdio with npx -y @openanysi/stackoverflow-question-research-mcp.",
   },
   "tavily-ai/tavily-mcp": {
     titles: [`Tavily MCP Server (tavily-mcp): Setup & API Key${BRAND}`],
@@ -114,7 +120,15 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
   },
 };
 
+const ZH_SERVER_QUERY: Record<string, string> = {
+  "siopenany/stackoverflow-question-research-mcp": `Stack Overflow MCP：按标签搜索问题${BRAND}`,
+};
+
 export function serverPageTitle(owner: string, slug: string, name: string, locale: "en" | "zh", listingText = ""): string {
+  if (locale === "zh") {
+    const zhTitle = ZH_SERVER_QUERY[`${owner}/${slug}`];
+    if (zhTitle) return fitTitle([zhTitle]);
+  }
   if (locale === "en") {
     const row = EN_QUERY_TITLES[`${owner}/${slug}`];
     if (row) return fitTitle(row.titles);
@@ -188,6 +202,26 @@ const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string
     describe: (summary) =>
       `Using Git Worktrees. git worktree add, git worktree list, git worktree remove, git worktree prune. ${summary}`,
   },
+  "stripe-docs": {
+    title: `Stripe Docs：用 CLI 查 Stripe 文档${BRAND}`,
+    describe: () => "Stripe docs 是一份 Agent Skill，用 Stripe CLI 的 stripe docs 查阅文档和 API 参考。它不是 Stripe MCP 服务器。",
+  },
+  "expo-native-ui": {
+    title: `Expo Native UI：原生 iOS 与 Android 界面${BRAND}`,
+    describe: () => "Expo Native UI 是一份 Agent Skill，用来按 iOS 和 Android 的原生习惯做 Expo 界面。它不是 MCP 服务器。",
+  },
+  "spec-driven-development": {
+    title: `Spec-Driven Development：先写规格再写代码${BRAND}`,
+    describe: () => "Spec-driven development 是给 AI agent 的 Agent Skill：先写规格，再计划、拆任务、实现。它不是 MCP 服务器。",
+  },
+  docx: {
+    title: `DOCX Skill：创建和编辑 Word 文档${BRAND}`,
+    describe: () => "DOCX Skill 用来创建、阅读和编辑 Word 文档（.docx 和 .dotx）。它是 Agent Skill，不是 DOCX MCP 服务器。",
+  },
+  "frameworks-on-cloudflare": {
+    title: `Cloudflare Workers 框架 Skill${BRAND}`,
+    describe: () => "Frameworks on Cloudflare 是一份 Agent Skill，把 Web 框架部署到 Cloudflare Workers。它不是 MCP 服务器。",
+  },
 };
 
 const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> = {
@@ -209,13 +243,47 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
   },
   "frameworks-on-cloudflare": {
     titles: [`Frameworks on Cloudflare Workers Agent Skill${BRAND}`],
-    description: "",
+    description:
+      "Frameworks on Cloudflare is an Agent Skill for deploying a web framework onto Cloudflare Workers. It is not an MCP server.",
+  },
+  "stripe-docs": {
+    titles: [`Stripe Docs Skill, Not the Stripe MCP${BRAND}`],
+    description:
+      "Stripe docs is an Agent Skill that looks up Stripe documentation with the Stripe CLI. It is not a Stripe MCP server.",
+  },
+  "expo-native-ui": {
+    titles: [`Expo Native UI Agent Skill${BRAND}`],
+    description:
+      "Expo Native UI is an Agent Skill for Expo screens that follow native iOS and Android patterns. It is not an MCP server.",
+  },
+  "spec-driven-development": {
+    titles: [`Spec-Driven Development for AI Agents${BRAND}`],
+    description:
+      "Spec-driven development here is an Agent Skill: write the spec before code. It is for AI agents, not an MCP server.",
+  },
+  docx: {
+    titles: [`DOCX Skill for Word Documents (.docx)${BRAND}`],
+    description:
+      "The DOCX skill creates, reads, and edits Word documents (.docx and .dotx). It is an Agent Skill, not a DOCX MCP server.",
   },
 };
 
 const EN_SKILL_HEADING: Record<string, string> = {
   "react-best-practices": "React Best Practices (Vercel Agent Skill)",
   "using-git-worktrees": "Git worktree: Using Git Worktrees skill",
+  "stripe-docs": "Stripe docs skill",
+  "expo-native-ui": "Expo Native UI",
+  "spec-driven-development": "Spec-driven development for AI agents",
+  docx: "DOCX skill for Word documents",
+  "frameworks-on-cloudflare": "Frameworks on Cloudflare Workers",
+};
+
+const ZH_SKILL_HEADING: Record<string, string> = {
+  "stripe-docs": "Stripe docs：查阅 Stripe 文档",
+  "expo-native-ui": "Expo Native UI：原生界面",
+  "spec-driven-development": "Spec-driven development：先写规格",
+  docx: "DOCX Skill：Word 文档",
+  "frameworks-on-cloudflare": "Cloudflare Workers 上的框架",
 };
 
 export function skillPageTitle(slug: string, name: string, locale: "en" | "zh"): string {
@@ -251,7 +319,80 @@ export function skillHeading(name: string, locale: "en" | "zh"): string {
 
 export function skillPageHeading(slug: string, name: string, locale: "en" | "zh"): string {
   if (locale === "en" && EN_SKILL_HEADING[slug]) return EN_SKILL_HEADING[slug];
+  if (locale === "zh" && ZH_SKILL_HEADING[slug]) return ZH_SKILL_HEADING[slug];
   return skillHeading(name, locale);
+}
+
+const SKILL_LEADS = new Set(["stripe-docs", "expo-native-ui", "spec-driven-development", "docx", "frameworks-on-cloudflare"]);
+
+/** First paragraph for a skill page when the summary alone does not answer the query. */
+export function skillPageLead(slug: string, locale: "en" | "zh"): string | undefined {
+  if (!SKILL_LEADS.has(slug)) return undefined;
+  if (locale === "zh") return ZH_SKILL_QUERY[slug]?.describe("");
+  return EN_SKILL_QUERY[slug]?.description || undefined;
+}
+
+/**
+ * Visible first paragraph for a server page. Facts are the listing summary,
+ * install command, and named secret. Returns undefined for the generic answer.
+ */
+export function serverPageLead(input: {
+  owner: string;
+  slug: string;
+  locale: "en" | "zh";
+  command: string;
+}): string | undefined {
+  const id = `${input.owner}/${input.slug}`;
+  const command = input.command.replace(/\s+/g, " ").trim();
+  if (id === "siopenany/stackoverflow-question-research-mcp") {
+    if (input.locale === "zh") {
+      return `Stack Overflow MCP 按标签搜索公开问题，用来做有来源的技术研究。用 stdio 连接：${command}。数据工具需要 OPENANY_API_KEY。`;
+    }
+    return `Stack Overflow MCP searches questions by tag. Connect over stdio: ${command}. Data tools need OPENANY_API_KEY.`;
+  }
+  if (id === "fortisil/gateco" && input.locale === "en") {
+    return `Gateco is an MCP server for permission-aware retrieval for AI systems. Connect with ${command}. It requires GATECO_API_KEY.`;
+  }
+  if (id === "midasai/finvector" && input.locale === "en") {
+    return `FinVector searches SEC filings by meaning and cites each result on sec.gov. Connect at ${command}. It does not mention Finviz.`;
+  }
+  return undefined;
+}
+
+/** One sentence naming only the listing fields that differ between two servers. */
+export function listingContrast(input: {
+  leftSummary: string;
+  rightSummary: string;
+  leftTransport: string;
+  rightTransport: string;
+  leftAuth: string;
+  rightAuth: string;
+  locale: "en" | "zh";
+}): string {
+  const zh = input.locale === "zh";
+  const bits: string[] = [];
+  if (input.leftTransport !== input.rightTransport) {
+    bits.push(
+      zh
+        ? `传输是 ${input.leftTransport} 与 ${input.rightTransport}`
+        : `transport is ${input.leftTransport} versus ${input.rightTransport}`,
+    );
+  } else {
+    bits.push(zh ? `传输都是 ${input.leftTransport}` : `both use ${input.leftTransport}`);
+  }
+  if (input.leftAuth !== input.rightAuth) {
+    bits.push(
+      zh
+        ? `密钥是 ${input.leftAuth} 与 ${input.rightAuth}`
+        : `the secrets named are ${input.leftAuth} versus ${input.rightAuth}`,
+    );
+  } else {
+    bits.push(zh ? `密钥字段相同（${input.leftAuth}）` : `the secret fields match (${input.leftAuth})`);
+  }
+  if (input.leftSummary.replace(/\s+/g, " ").trim() !== input.rightSummary.replace(/\s+/g, " ").trim()) {
+    bits.push(zh ? "条目摘要不同" : "the summaries are not the same");
+  }
+  return zh ? `条目对照：${bits.join("；")}。` : `In the listings, ${bits.join("; ")}.`;
 }
 
 export function skillIntro(input: {

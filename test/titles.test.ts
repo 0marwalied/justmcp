@@ -8,15 +8,18 @@ import {
   compareTitle,
   fetchLead,
   homeTitle,
+  listingContrast,
   serverAnswer,
   serverPageDescription,
   serverPageHeading,
+  serverPageLead,
   serverPageTitle,
   serverTitle,
   skillHeading,
   skillIntro,
   skillPageDescription,
   skillPageHeading,
+  skillPageLead,
   skillPageTitle,
   skillTitle,
 } from "../src/lib/titles.ts";
@@ -218,8 +221,13 @@ test("server H1 contains MCP", () => {
   assert.equal(serverPageHeading("modelcontextprotocol", "fetch", "Fetch", ""), "Fetch MCP Server (mcp-server-fetch)");
   assert.equal(
     serverPageHeading("siopenany", "stackoverflow-question-research-mcp", "Stackoverflow Question Research MCP", "Search Stack Overflow questions by tag."),
-    "Stack Overflow Question Research MCP",
+    "Stack Overflow MCP: Question Research",
   );
+  assert.equal(
+    serverPageHeading("siopenany", "stackoverflow-question-research-mcp", "按标签搜索", "", "zh"),
+    "Stack Overflow MCP：按标签搜索问题",
+  );
+  assert.match(serverPageTitle("siopenany", "stackoverflow-question-research-mcp", "按标签搜索", "zh"), /Stack Overflow MCP/);
   assert.equal(serverPageHeading("stripe", "agent-toolkit", "Stripe MCP", ""), "Stripe MCP Server");
   assert.equal(serverPageHeading("just-done", "just", "Just.", ""), "Just. MCP Server");
   for (const server of allListings()) {
@@ -280,6 +288,72 @@ test("skill to MCP links stay indexable and capped", () => {
   const view = readFileSync(new URL("../src/views/SkillDetail.astro", import.meta.url), "utf8");
   assert.match(view, /relatedMcp\.length > 0/);
   assert.doesNotMatch(view, /no related|没有相关/i);
+});
+
+test("query skill and server leads answer from listing text", () => {
+  const stripe = skillPageTitle("stripe-docs", "Stripe docs", "en");
+  const expo = skillPageTitle("expo-native-ui", "Expo Native Ui", "en");
+  const spec = skillPageTitle("spec-driven-development", "Spec Driven Development", "en");
+  const docx = skillPageTitle("docx", "Word documents", "en");
+  const cloudflare = skillPageTitle("frameworks-on-cloudflare", "Frameworks On Cloudflare", "en");
+  for (const title of [stripe, expo, spec, docx, cloudflare]) {
+    assert.ok(title.length <= 60, title);
+    assert.match(title, /MCP/);
+    assert.equal(banned.test(title), false, title);
+  }
+  assert.match(stripe, /Stripe Docs Skill/);
+  assert.match(stripe, /Not the Stripe MCP/);
+  assert.match(expo, /Expo Native UI/);
+  assert.match(spec, /Spec-Driven Development/);
+  assert.match(docx, /DOCX Skill/);
+  assert.match(cloudflare, /Cloudflare Workers/);
+  assert.equal(skillPageHeading("expo-native-ui", "Expo Native Ui", "en"), "Expo Native UI");
+  assert.equal(skillPageHeading("docx", "Word documents", "en"), "DOCX skill for Word documents");
+  assert.equal(skillPageHeading("frameworks-on-cloudflare", "Frameworks On Cloudflare", "en"), "Frameworks on Cloudflare Workers");
+  assert.match(skillPageHeading("spec-driven-development", "Spec Driven Development", "en"), /Spec-driven development/);
+  assert.match(skillPageHeading("expo-native-ui", "Expo Native Ui", "zh"), /Expo Native UI/);
+  const stripeLead = skillPageLead("stripe-docs", "en") || "";
+  assert.match(stripeLead, /Stripe CLI/);
+  assert.match(stripeLead, /not a Stripe MCP server/);
+  assert.match(skillPageLead("expo-native-ui", "en") || "", /native iOS and Android/);
+  assert.match(skillPageLead("spec-driven-development", "en") || "", /before code/);
+  assert.match(skillPageLead("docx", "en") || "", /\.docx/);
+  assert.match(skillPageLead("frameworks-on-cloudflare", "en") || "", /Cloudflare Workers/);
+  assert.match(skillPageLead("frameworks-on-cloudflare", "en") || "", /not an MCP server/);
+  const so = serverPageLead({
+    owner: "siopenany",
+    slug: "stackoverflow-question-research-mcp",
+    locale: "en",
+    command: "npx -y @openanysi/stackoverflow-question-research-mcp",
+  }) || "";
+  assert.match(so, /Stack Overflow MCP/);
+  assert.match(so, /npx -y @openanysi\/stackoverflow-question-research-mcp/);
+  assert.match(so, /OPENANY_API_KEY/);
+  assert.ok(so.length <= 155, so);
+  const gate = serverPageLead({ owner: "fortisil", slug: "gateco", locale: "en", command: "uvx gateco" }) || "";
+  assert.match(gate, /permission-aware retrieval/);
+  assert.match(gate, /uvx gateco/);
+  assert.match(gate, /GATECO_API_KEY/);
+  assert.doesNotMatch(gate, /gatekeeper|finviz/i);
+  assert.ok(gate.length <= 155, gate);
+  const fin = serverPageLead({ owner: "midasai", slug: "finvector", locale: "en", command: "https://api.finvector.ai/v1/mcp" }) || "";
+  assert.match(fin, /SEC filings/);
+  assert.match(fin, /does not mention Finviz/);
+  assert.doesNotMatch(fin, /Finviz integration|integrates with Finviz/i);
+  assert.ok(fin.length <= 155, fin);
+  const contrast = listingContrast({
+    leftSummary: "scrape and search",
+    rightSummary: "web search and extract",
+    leftTransport: "stdio",
+    rightTransport: "stdio",
+    leftAuth: "FIRECRAWL_API_KEY",
+    rightAuth: "TAVILY_API_KEY",
+    locale: "en",
+  });
+  assert.match(contrast, /stdio/);
+  assert.match(contrast, /FIRECRAWL_API_KEY versus TAVILY_API_KEY/);
+  assert.match(contrast, /summaries are not the same/);
+  assert.equal(banned.test(`${stripeLead} ${so} ${gate} ${fin} ${contrast}`), false);
 });
 
 test("site schema names Just MCP", () => {
