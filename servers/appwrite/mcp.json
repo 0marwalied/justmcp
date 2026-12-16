@@ -1,0 +1,28 @@
+{
+  "name": "Appwrite",
+  "repo": "https://github.com/appwrite/mcp",
+  "summary_en": "Create Appwrite auth, databases, storage, functions, and hosting from an agent.",
+  "description_en": "The Appwrite MCP server lets an agent work with auth, databases, storage, functions, and hosting in an Appwrite project. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools",
+    "databases-analytics"
+  ],
+  "tasks": [
+    "Appwrite backend",
+    "databases and storage"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "pypi": "mcp-server-appwrite",
+    "args": [
+      "mcp-server-appwrite"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.appwrite/mcp",
+  "docs_url": "https://github.com/appwrite/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

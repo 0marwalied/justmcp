@@ -1,0 +1,28 @@
+{
+  "name": "EPI recorder",
+  "repo": "https://github.com/mohdibrahimaiml/epi-recorder",
+  "summary_en": "Seal what an agent saw and decided into a signed file that can be checked offline.",
+  "description_en": "EPI recorder writes one signed file per agent decision, covering inputs, tool calls, and approvals, and that file can be checked without an account. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "decision records",
+    "verify a signed file"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "pypi": "epi-recorder-mcp",
+    "args": [
+      "epi-recorder-mcp"
+    ]
+  },
+  "license": "Apache-2.0",
+  "registry_name": "io.github.mohdibrahimaiml/epi-recorder-mcp",
+  "docs_url": "https://github.com/mohdibrahimaiml/epi-recorder",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "subfolder": "mcp_package"
+}

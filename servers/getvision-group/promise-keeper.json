@@ -1,0 +1,27 @@
+{
+  "name": "Promise Keeper",
+  "repo": "https://github.com/getvision-group/promise-keeper",
+  "summary_en": "Track promises from email and meeting notes, and show which ones are still open.",
+  "description_en": "Promise Keeper reads promises in mail and meeting transcripts and keeps a list of the ones still open. JustMCP has not run this server.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "track commitments",
+    "meeting follow-ups"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "promise-keeper",
+    "command": "pipx",
+    "args": [
+      "install",
+      "promise-keeper[all]"
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/getvision-group/promise-keeper",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

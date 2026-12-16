@@ -1,0 +1,26 @@
+{
+  "name": "Sparemouse",
+  "repo": "https://github.com/wind127/sparemouse",
+  "summary_en": "Give an agent its own local browser or Linux desktop, and keep using the computer yourself.",
+  "description_en": "Sparemouse starts a separate browser or Linux desktop for an agent on this computer, with its own profile, while you keep typing. JustMCP has not run this server.",
+  "categories": [
+    "browser-automation"
+  ],
+  "tasks": [
+    "local browser for an agent",
+    "separate desktop session"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "https://github.com/wind127/sparemouse/releases/download/v0.3.0/sparemouse-0.3.0.tgz"
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/wind127/sparemouse",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

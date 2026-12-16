@@ -1,0 +1,27 @@
+{
+  "name": "Kraft",
+  "repo": "https://github.com/itsOmidKarami/kraft",
+  "summary_en": "Carry a coding task from a written spec to a pull request, and stop for a human decision.",
+  "description_en": "Kraft is a local orchestrator that files work, reads the board, and stops when a gate needs a person. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "spec to pull request",
+    "human gates"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "pypi": "kraft-sdlc",
+    "args": [
+      "kraft-sdlc"
+    ]
+  },
+  "license": "Apache-2.0",
+  "registry_name": "io.github.itsOmidKarami/kraft",
+  "docs_url": "https://github.com/itsOmidKarami/kraft",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

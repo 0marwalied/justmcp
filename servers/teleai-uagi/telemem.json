@@ -1,0 +1,27 @@
+{
+  "name": "TeleMem",
+  "repo": "https://github.com/TeleAI-UAGI/telemem",
+  "summary_en": "Store long-term agent memory with semantic deduplication, including a fully local option.",
+  "description_en": "TeleMem keeps dialogue memory for an agent, drops repeated memories, and can run fully on the local machine. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "agent memory",
+    "semantic dedup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "pypi": "telemem",
+    "args": [
+      "telemem"
+    ]
+  },
+  "license": "Apache-2.0",
+  "registry_name": "io.github.TeleAI-UAGI/telemem",
+  "docs_url": "https://github.com/TeleAI-UAGI/telemem",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

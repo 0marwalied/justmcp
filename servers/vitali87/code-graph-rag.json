@@ -1,0 +1,27 @@
+{
+  "name": "Code-Graph-RAG",
+  "repo": "https://github.com/vitali87/code-graph-rag",
+  "summary_en": "Query and edit a multi-language codebase through a graph of its structure.",
+  "description_en": "Code-Graph-RAG parses a repository, builds a graph of its structure, and lets an agent query that graph. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "code graph query",
+    "multi-language repo"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "pypi": "code-graph-rag",
+    "args": [
+      "code-graph-rag"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.vitali87/code-graph-rag",
+  "docs_url": "https://github.com/vitali87/code-graph-rag",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

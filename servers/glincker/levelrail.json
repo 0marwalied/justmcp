@@ -1,0 +1,28 @@
+{
+  "name": "Levelrail",
+  "repo": "https://github.com/glincker/levelrail",
+  "summary_en": "Deploy an app to servers you run, and manage domains, databases, and rollbacks.",
+  "description_en": "Levelrail's MCP server talks to a self-hosted Levelrail install for deployments, servers, databases, and domains. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "deploy an app",
+    "rollbacks and domains"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "levelrail-mcp",
+    "args": [
+      "-y",
+      "levelrail-mcp"
+    ]
+  },
+  "license": "Apache-2.0",
+  "registry_name": "io.github.glincker/levelrail",
+  "docs_url": "https://github.com/glincker/levelrail",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

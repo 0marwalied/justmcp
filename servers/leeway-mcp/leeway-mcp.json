@@ -1,0 +1,29 @@
+{
+  "name": "Leeway",
+  "repo": "https://github.com/Leeway-mcp/Leeway-mcp",
+  "summary_en": "Put spending limits and approval checks in front of an agent that pays from a wallet.",
+  "description_en": "Leeway sits in front of a wallet so an agent can pay only inside a limit, and so a person can approve the payment. JustMCP has not run this server.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "spending limits",
+    "payment approval"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "npx",
+    "npm": "leeway-mcp",
+    "args": [
+      "-y",
+      "leeway-mcp"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.Leeway-mcp/leeway-mcp",
+  "docs_url": "https://github.com/Leeway-mcp/Leeway-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16",
+  "subfolder": "server"
+}

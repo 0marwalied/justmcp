@@ -1,0 +1,28 @@
+{
+  "name": "StatsPAI",
+  "repo": "https://github.com/brycewang-stanford/StatsPAI",
+  "summary_en": "Run causal inference and econometrics such as difference-in-differences, IV, and RD.",
+  "description_en": "StatsPAI is a Python library for causal inference and applied econometrics, with an MCP server in front of those methods. JustMCP has not run this server.",
+  "categories": [
+    "databases-analytics",
+    "research-knowledge"
+  ],
+  "tasks": [
+    "causal inference",
+    "econometrics"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "pypi": "statspai",
+    "args": [
+      "statspai"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.brycewang-stanford/statspai",
+  "docs_url": "https://github.com/brycewang-stanford/StatsPAI",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

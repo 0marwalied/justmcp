@@ -1,0 +1,27 @@
+{
+  "name": "TeX comments",
+  "repo": "https://github.com/MiiKiyoshi/tex-mcp-web",
+  "summary_en": "Apply notes left on a LaTeX PDF to the project source, and sync the result with Overleaf.",
+  "description_en": "TeX comments lets an agent read notes on a paper PDF and edit the LaTeX that produced it, including a sync back to Overleaf. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "edit LaTeX source",
+    "sync with Overleaf"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "uvx",
+    "pypi": "tex-mcp-web",
+    "args": [
+      "tex-mcp-web"
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "io.github.MiiKiyoshi/tex-mcp-web",
+  "docs_url": "https://github.com/MiiKiyoshi/tex-mcp-web",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}
