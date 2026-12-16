@@ -393,8 +393,8 @@ export const COLLECTIONS: CollectionDef[] = [
     title_en: "Web search MCP servers",
     title_zh: "联网搜索 MCP 服务器",
     lede_en:
-      "Web search MCP servers on this page are Tavily, Exa, and Brave Search. Each listing documents a web-search tool. Keys and plan limits differ, and this directory has not called them.",
-    lede_zh: "这一页的联网搜索 MCP 服务器是 Tavily、Exa 和 Brave Search。每条说明都写了网页搜索工具。密钥和套餐限制不一样，本站没有调用它们。",
+      "These are web search MCP servers. Tavily, Exa, and Brave Search each document a web-search tool. Keys and plan limits differ, and this directory has not called them.",
+    lede_zh: "这一页收录联网搜索 MCP 服务器。Tavily、Exa 和 Brave Search 的说明都写了网页搜索工具。密钥和套餐限制不一样，本站没有调用它们。",
     card_en: "Web search from Tavily, Exa, or Brave Search. Keys and plans differ.",
     card_zh: "用 Tavily、Exa 或 Brave Search 做网页搜索。密钥和套餐各自不同。",
     updated: "2026-12-16",

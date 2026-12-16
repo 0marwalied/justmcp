@@ -5,7 +5,7 @@
 - Direct answers and query titles for Stack Overflow MCP, Stripe docs, Expo Native UI, spec-driven development, DOCX, and Cloudflare Workers.
 - English hub links point at the English skill URLs for those pages.
 - Compare pages gain a listing-field contrast sentence and links from both server pages, task pages, and alternatives pages.
-- Web search task page title and opening sentence use "web search MCP servers". Gateco and FinVector opening sentences use only their listing text.
+- Web search task page title and opening sentence use "web search MCP servers". The sentence does not claim the page lists only Tavily, Exa, and Brave Search. Gateco and FinVector opening sentences use only their listing text.
 
 ## 2026-12-13 Wave 1
 

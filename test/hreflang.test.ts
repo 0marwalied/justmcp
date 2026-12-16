@@ -78,7 +78,7 @@ test("each compare page is linked from both servers and from a best or alternati
   }
   const web = siteCollections().find((page) => page.slug === "web-search");
   assert.ok(web);
-  assert.match(web.lede_en, /^Web search MCP servers/);
+  assert.match(web.lede_en, /web search MCP servers/i);
   assert.match(web.title_en, /Web search MCP servers/);
   const touched = pairsTouching(web.members.map((member) => member.id)).map((pair) => pair.slug);
   assert.ok(touched.includes("exa-vs-brave-search"), touched.join(","));
