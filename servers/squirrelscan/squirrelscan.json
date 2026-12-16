@@ -1,0 +1,21 @@
+{
+  "name": "squirrelscan",
+  "repo": "https://github.com/squirrelscan/squirrelscan",
+  "summary_en": "Audit a site for SEO, performance, accessibility, and security from the hosted MCP endpoint.",
+  "description_en": "The README adds the hosted server with claude mcp add --transport http and the URL in the install block. Codex uses an mcp_servers entry with that URL. The same repository's CLI is installed with npm install -g squirrelscan or npx squirrelscan audit. This directory has not called the hosted endpoint.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "site audit"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.squirrelscan.com/mcp"
+  },
+  "docs_url": "https://github.com/squirrelscan/squirrelscan",
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

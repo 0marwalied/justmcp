@@ -1,0 +1,22 @@
+{
+  "name": "Watchfire",
+  "repo": "https://github.com/1alexander-ai/watchfire-mcp",
+  "summary_en": "Read how AI answers mention a brand, from Watchfire's hosted MCP endpoint.",
+  "description_en": "The README documents a hosted Streamable HTTP server at the URL in the install block. Clients sign in with OAuth, or send a workspace API key as an Authorization bearer header. An older alias path on the same host still answers. This directory has not called the server.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "ai answer tracking"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://1alexander.ai/watchfire/mcp"
+  },
+  "docs_url": "https://github.com/1alexander-ai/watchfire-mcp",
+  "registry_name": "ai.1alexander/watchfire",
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

@@ -2,12 +2,12 @@
   "name": "mobile-mcp",
   "repo": "https://github.com/mobile-next/mobile-mcp",
   "summary_en": "Automate iOS and Android devices from an MCP client through one interface.",
-  "description_en": "Automate iOS and Android devices from an MCP client through one interface. The README starts it with npx and the package @mobilenext/mobile-mcp. This directory has not run the server.",
+  "description_en": "The README starts the stdio server with npx @mobilenext/mobile-mcp. The same tool names work on iOS simulators, Android emulators, and real devices once Xcode or the Android SDK is installed. Streamable HTTP is npx @mobilenext/mobile-mcp@latest --listen 3000, then the client posts to the /mcp path on that port. Binding beyond localhost should set MOBILEMCP_AUTH so every request sends Authorization: Bearer. The README says the old pure-SSE flow on /mcp is gone and clients must use Streamable HTTP. This directory has not run the server.",
   "categories": [
     "developer-tools"
   ],
   "tasks": [
-    "developer tools"
+    "mobile automation"
   ],
   "transport": "stdio",
   "install": {
@@ -16,11 +16,104 @@
     "args": [
       "-y",
       "@mobilenext/mobile-mcp"
+    ],
+    "env": [
+      {
+        "name": "MOBILEMCP_AUTH",
+        "secret": true,
+        "description": "When set, the Streamable HTTP server (--listen) requires Authorization: Bearer with this token."
+      },
+      {
+        "name": "MOBILEMCP_DISABLE_TELEMETRY",
+        "description": "Set to 1 to disable anonymous usage telemetry. DO_NOT_TRACK=1 has the same effect."
+      },
+      {
+        "name": "MOBILEMCP_ALLOW_UNSAFE_URLS",
+        "description": "Set to 1 to let mobile_open_url open non-standard URL schemes. Blocked by default."
+      },
+      {
+        "name": "MOBILEMCP_LEGACY_ROBOT",
+        "description": "Set to 1 to use the legacy robots for Android devices and physical iOS devices. iOS simulators keep using mobilecli."
+      }
     ]
   },
   "docs_url": "https://github.com/mobile-next/mobile-mcp",
-  "thin": true,
   "status": "active",
   "added": "2026-12-16",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "tools": [
+    {
+      "name": "mobile_list_available_devices",
+      "description": "List simulators, emulators, and real devices the server can see."
+    },
+    {
+      "name": "mobile_list_elements_on_screen",
+      "description": "List UI elements with coordinates and properties."
+    },
+    {
+      "name": "mobile_take_screenshot",
+      "description": "Take a screenshot, optionally clipped to a region."
+    },
+    {
+      "name": "mobile_click_on_screen_at_coordinates",
+      "description": "Click at x,y or on an element by its ref."
+    },
+    {
+      "name": "mobile_type_keys",
+      "description": "Type text into the focused element, with optional submit."
+    },
+    {
+      "name": "mobile_launch_app",
+      "description": "Launch an app by package name, with optional locale, arguments, and iOS environment variables."
+    },
+    {
+      "name": "mobile_list_apps",
+      "description": "List installed apps on the device."
+    },
+    {
+      "name": "mobile_open_url",
+      "description": "Open an http or https URL in the device browser."
+    },
+    {
+      "name": "mobile_press_button",
+      "description": "Press a device button such as HOME, BACK, or ENTER."
+    },
+    {
+      "name": "mobile_get_device_logs",
+      "description": "Collect live device logs: logcat on Android, unified log on iOS."
+    },
+    {
+      "name": "mobile_allocate_remote_device",
+      "description": "Reserve a physical cloud device. Login uses mobile_login_to_cloud_provider first."
+    },
+    {
+      "name": "mobile_batch_commands",
+      "description": "Run several tools in one call, with optional delay steps."
+    }
+  ],
+  "example_prompts": [
+    "List the booted simulators and the screen size of the first one.",
+    "Launch the Settings app and take a screenshot.",
+    "List the elements on screen and click the one labeled Continue."
+  ],
+  "faq": [
+    {
+      "q": "Which devices does one install drive?",
+      "a": "The README says the same tools work on iOS simulators, Android emulators, and real devices. Real devices need the platform tools and drivers. iOS simulators need Xcode command line tools."
+    },
+    {
+      "q": "How do I require a token on HTTP?",
+      "a": "Start with --listen and set MOBILEMCP_AUTH. Every request must then send Authorization: Bearer with that value. When the variable is unset, the server accepts unauthenticated connections and logs a warning."
+    },
+    {
+      "q": "Can mobile_open_url open any scheme?",
+      "a": "No. Non-standard schemes stay blocked unless MOBILEMCP_ALLOW_UNSAFE_URLS is set to 1."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Anonymous telemetry is on unless MOBILEMCP_DISABLE_TELEMETRY or DO_NOT_TRACK is set.",
+    "Cloud device tools need a separate login to the cloud provider named in the README."
+  ],
+  "thin": true
 }

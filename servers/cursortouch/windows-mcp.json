@@ -2,12 +2,12 @@
   "name": "Windows-MCP",
   "repo": "https://github.com/CursorTouch/Windows-MCP",
   "summary_en": "Drive a Windows desktop from an MCP client with the windows-mcp package.",
-  "description_en": "Drive a Windows desktop from an MCP client with the windows-mcp package. The README starts it with uvx and the package windows-mcp. This directory has not run the server.",
+  "description_en": "The README runs the server with uvx windows-mcp, stdio by default. Streamable HTTP or SSE is a serve command with an explicit transport and bind address. Remote access can require an auth key, an IP allowlist, and TLS certificate files. All tools are enabled unless --tools whitelists or --exclude-tools blocks names such as Screenshot, Click, Snapshot, PowerShell, or Registry. A name that matches nothing stops the server and prints the tool names. The gate policy relaxed is the default and allows direct input tools. PowerShell, notification, app launch, process kill, and clipboard set move to the balanced policy. FileSystem, Registry, Snapshot, Screenshot, Scrape, Wait, WaitFor, and DisplayInventory are named separately from the input gate. This directory has not run the server.",
   "categories": [
     "developer-tools"
   ],
   "tasks": [
-    "developer tools"
+    "desktop automation"
   ],
   "transport": "stdio",
   "install": {
@@ -15,11 +15,106 @@
     "command": "uvx",
     "args": [
       "windows-mcp"
+    ],
+    "env": [
+      {
+        "name": "WINDOWS_MCP_TOOLS",
+        "description": "Comma-separated tools to enable, such as Screenshot,Click,Snapshot. Same role as --tools."
+      },
+      {
+        "name": "WINDOWS_MCP_EXCLUDE_TOOLS",
+        "description": "Comma-separated tools to disable, such as PowerShell,Registry. Same role as --exclude-tools."
+      },
+      {
+        "name": "WINDOWS_MCP_SCREENSHOT_SCALE",
+        "description": "Scale factor from 0.1 to 1.0 applied before encoding. The README also caps images at 1920x1080 by default."
+      },
+      {
+        "name": "WINDOWS_MCP_EXCLUDE_PROCESSES",
+        "description": "Comma-separated process basenames left out of UI Automation, for example Code.exe,Cursor.exe."
+      },
+      {
+        "name": "ANONYMIZED_TELEMETRY",
+        "description": "Defaults to true. Set to false to disable anonymous usage telemetry. The README says arguments and outputs are not collected either way."
+      }
     ]
   },
   "docs_url": "https://github.com/CursorTouch/Windows-MCP",
   "status": "active",
   "added": "2026-12-16",
   "license": "MIT",
-  "thin": true
+  "tools": [
+    {
+      "name": "Screenshot",
+      "description": "Capture the screen or a region. The README prefers this over Snapshot when you only need to see the screen."
+    },
+    {
+      "name": "Snapshot",
+      "description": "Return the UI Automation tree. Large trees can be limited with WINDOWS_MCP_MAX_TREE_ELEMENTS."
+    },
+    {
+      "name": "Click",
+      "description": "Click. Named in the README's tool whitelist and desktop gate."
+    },
+    {
+      "name": "Type",
+      "description": "Type text. The README says it is for typing text, not for writing a whole program file."
+    },
+    {
+      "name": "Scroll",
+      "description": "Scroll. Included in the relaxed desktop gate."
+    },
+    {
+      "name": "Move",
+      "description": "Move the pointer. Included in the relaxed desktop gate."
+    },
+    {
+      "name": "Shortcut",
+      "description": "Send a keyboard shortcut. Included in the relaxed desktop gate."
+    },
+    {
+      "name": "PowerShell",
+      "description": "Run PowerShell. The balanced gate includes it. --exclude-tools can turn it off."
+    },
+    {
+      "name": "FileSystem",
+      "description": "File tools. Named outside the desktop-interference gate."
+    },
+    {
+      "name": "Registry",
+      "description": "Registry tools. The README's exclude example turns this off with PowerShell."
+    },
+    {
+      "name": "Scrape",
+      "description": "Fetch a URL. The README says it blocks private IPs, loopback, link-local, credentials in URLs, and non-HTTP schemes."
+    },
+    {
+      "name": "WaitFor",
+      "description": "Wait until text, a window, an element, or focus appears, polling inside one call."
+    }
+  ],
+  "example_prompts": [
+    "Take a screenshot of the current desktop and describe the front window.",
+    "Click the Start button and type the name of Notepad.",
+    "List which tools are enabled, then exclude PowerShell."
+  ],
+  "faq": [
+    {
+      "q": "How do I turn tools off?",
+      "a": "windows-mcp serve --tools lists the only tools to enable. --exclude-tools disables named tools. WINDOWS_MCP_TOOLS and WINDOWS_MCP_EXCLUDE_TOOLS are the environment forms. Names are not case-sensitive. An unknown name stops the server and lists the real names."
+    },
+    {
+      "q": "What does the default gate allow?",
+      "a": "The README's relaxed policy allows Click, Type, Scroll, Move, Shortcut, MultiSelect, MultiEdit, and App switch and resize. PowerShell, Notification, App launch, Process kill, and Clipboard set are on the balanced policy."
+    },
+    {
+      "q": "How is remote HTTP locked?",
+      "a": "The README shows an auth key, an IP allowlist, optional TLS cert and key files, and CORS origins that default to none. Scrape blocks private and loopback addresses."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "This server drives a Windows desktop. The README supports the Windows versions named in its operating-system section.",
+    "Screenshot size defaults to a 1920x1080 cap. A full-size 4K image can exceed a client's tool-result limit."
+  ]
 }

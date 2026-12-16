@@ -1,0 +1,21 @@
+{
+  "name": "Pascal Editor",
+  "repo": "https://github.com/pascalorg/editor",
+  "summary_en": "Drive the Pascal architecture editor from an MCP client on the hosted endpoint.",
+  "description_en": "The README documents a hosted Streamable HTTP endpoint for an account or an API key in an Authorization bearer header. Claude Code can instead register a local server with pascal mcp connect after npx @pascal-app/cli editor. This directory has not called the hosted endpoint.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "3d modeling"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://editor.pascal.app/api/mcp"
+  },
+  "docs_url": "https://github.com/pascalorg/editor",
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

@@ -2,24 +2,121 @@
   "name": "excel-mcp-server",
   "repo": "https://github.com/haris-musa/excel-mcp-server",
   "summary_en": "Create and edit Excel workbooks from an MCP client, inside folders you allow.",
-  "description_en": "Create and edit Excel workbooks from an MCP client, inside folders you allow. The README starts it with uvx and the package excel-mcp-server. This directory has not run the server.",
+  "description_en": "The README starts the stdio server with uvx excel-mcp-server stdio and --allow-dir for the folder the server may use. Claude Code uses claude mcp add with that command. Cursor uses an mcpServers entry with command uvx. VS Code uses a servers entry with type stdio. Codex uses codex mcp add. Without --allow-dir, any absolute path to an Excel file works, and the server only touches Excel files. Streamable HTTP is uvx excel-mcp-server streamable-http, listening on localhost port 8017 unless EXCEL_MCP_HOST and EXCEL_MCP_PORT change it. A non-local host needs EXCEL_MCP_AUTH_TOKEN and an Authorization bearer header. Desktop apps often cannot find uvx; the README says to use the full path from which uvx. This directory has not run the server.",
   "categories": [
     "databases-analytics"
   ],
   "tasks": [
-    "database query"
+    "excel workbooks"
   ],
   "transport": "stdio",
   "install": {
     "pypi": "excel-mcp-server",
     "command": "uvx",
     "args": [
-      "excel-mcp-server"
+      "excel-mcp-server",
+      "stdio"
+    ],
+    "env": [
+      {
+        "name": "EXCEL_FILES_PATH",
+        "description": "Folders workbooks must be in. The README says to separate folders with a colon on macOS and Linux and a semicolon on Windows. Same role as --allow-dir."
+      },
+      {
+        "name": "EXCEL_MCP_READ_ONLY",
+        "description": "Set to 1 to offer only tools that do not change files. Same role as --read-only."
+      },
+      {
+        "name": "EXCEL_MCP_ALLOW_VBA_WRITE",
+        "description": "Set to 1 to add tools that write VBA macros. Ignored when read-only is on."
+      },
+      {
+        "name": "EXCEL_MCP_TOOLS",
+        "description": "Comma-separated areas to offer besides the core tools, to save context. Same role as --tools."
+      },
+      {
+        "name": "EXCEL_MCP_AUTH_TOKEN",
+        "secret": true,
+        "description": "Bearer token required on HTTP requests when the server is not local-only."
+      }
     ]
   },
   "docs_url": "https://github.com/haris-musa/excel-mcp-server",
   "status": "active",
   "added": "2026-12-16",
   "license": "MIT",
-  "thin": true
+  "tools": [
+    {
+      "name": "describe_workbook",
+      "description": "Describe a workbook. Always offered, including when --tools limits the other areas."
+    },
+    {
+      "name": "describe_sheet",
+      "description": "Describe one sheet. Always offered with the core tools."
+    },
+    {
+      "name": "read_range",
+      "description": "Read a cell range. The README says reads come back in pages and stay within --max-cells."
+    },
+    {
+      "name": "create_workbook",
+      "description": "Create a workbook in an allowed folder."
+    },
+    {
+      "name": "list_workbooks",
+      "description": "List workbooks the server can see."
+    },
+    {
+      "name": "write_range",
+      "description": "Write a cell range. Offered in the data area."
+    },
+    {
+      "name": "import_csv",
+      "description": "Read a CSV or TSV file into a sheet at a cell."
+    },
+    {
+      "name": "export_csv",
+      "description": "Write a range out as CSV."
+    },
+    {
+      "name": "create_chart",
+      "description": "Create a chart. Offered in the charts area."
+    },
+    {
+      "name": "create_pivot_table",
+      "description": "Create a PivotTable. The README bounds the source size with --max-pivot-cells."
+    },
+    {
+      "name": "trace_formula",
+      "description": "Trace a formula. Offered in the formulas area."
+    },
+    {
+      "name": "read_vba",
+      "description": "Read VBA. Writing modules needs --allow-vba-write and the vba area."
+    }
+  ],
+  "example_prompts": [
+    "Describe this workbook and list its sheets.",
+    "Read the range A1:D20 and tell me which column looks like a date.",
+    "Create a workbook in the allowed folder and write these rows into the first sheet."
+  ],
+  "faq": [
+    {
+      "q": "Which folder can it open?",
+      "a": "Pass --allow-dir or set EXCEL_FILES_PATH. Relative paths start in that folder. Without --allow-dir, the README says any absolute path to an Excel file works. The server only touches Excel files and does not silently overwrite an existing workbook."
+    },
+    {
+      "q": "How do I offer fewer tools?",
+      "a": "The README says every tool costs context. --tools or EXCEL_MCP_TOOLS keeps the core tools (describe_workbook, describe_sheet, read_range) plus the areas you name, such as data,charts. An unknown area stops the server."
+    },
+    {
+      "q": "How does a remote client connect?",
+      "a": "uvx excel-mcp-server streamable-http listens on 127.0.0.1:8017 by default. To bind another host, set EXCEL_MCP_AUTH_TOKEN. Clients send Authorization: Bearer with that token. The README says to put TLS in front for use across networks."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README default max file size is 100 MB, max cells per call is 100000, and a workbook that must be fully loaded is refused above the loaded-cell cap.",
+    "VBA write tools stay off unless --allow-vba-write is set, and they are ignored in read-only mode."
+  ]
 }

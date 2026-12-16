@@ -1,0 +1,21 @@
+{
+  "name": "ArtifactKit",
+  "repo": "https://github.com/lefthookhq/artifactkit",
+  "summary_en": "Publish HTML artifacts from an agent through ArtifactKit's hosted MCP endpoint.",
+  "description_en": "The README connects an agent to the hosted Streamable HTTP endpoint in the install block. Claude Code uses claude mcp add --transport http. Codex uses codex mcp add with that URL. The repository is a self-hosted core you can also run locally. This directory has not called the hosted endpoint.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "publish html"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.artifactkit.dev/mcp"
+  },
+  "docs_url": "https://github.com/lefthookhq/artifactkit",
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

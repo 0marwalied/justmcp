@@ -1,0 +1,28 @@
+{
+  "name": "ruflo",
+  "repo": "https://github.com/ruvnet/ruflo",
+  "summary_en": "Start ruflo's MCP server so an agent can use its local workflows and memory.",
+  "description_en": "The README initializes a project with npx ruflo@latest init, which adds the MCP server for Claude Code. Other clients use the command npx with arguments -y, ruflo@latest, mcp, start. Claude Code can also run claude mcp add claude-flow -- npx ruflo@latest mcp start. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "agent workflows"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "ruflo",
+    "command": "npx",
+    "args": [
+      "-y",
+      "ruflo@latest",
+      "mcp",
+      "start"
+    ]
+  },
+  "docs_url": "https://github.com/ruvnet/ruflo",
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}

@@ -88,14 +88,17 @@ if (online) {
   await checkOnline(targets);
 }
 
-if (warnings.length) {
-  console.log(`\nWarnings (${warnings.length}):`);
-  for (const message of warnings) console.log(`  - ${message}`);
+// One stream, in order. stdout and stderr are buffered separately in CI, so a
+// warning printed first can show up inside the failure list.
+function writeBlock(title, lines) {
+  process.stderr.write(`\n${title}\n`);
+  for (const message of lines) process.stderr.write(`  - ${message}\n`);
 }
 
+if (warnings.length) writeBlock(`Warnings (${warnings.length}):`, warnings);
+
 if (failures.length) {
-  console.error(`\nValidation failed (${failures.length}):`);
-  for (const message of failures) console.error(`  - ${message}`);
+  writeBlock(`Validation failed (${failures.length}):`, failures);
   process.exit(1);
 }
 
@@ -282,34 +285,60 @@ async function pypiExists(name) {
 
 async function registryExists(name) {
   const url = `https://registry.modelcontextprotocol.io/v0/servers/${encodeURIComponent(name)}/versions/latest`;
-  let response;
-  try {
-    response = await fetch(url);
-  } catch {
-    return "unknown";
+  // One retry, same idea as the npm and PyPI package check. A timeout, 429,
+  // or 5xx stays "unknown" (a warning). Only a 404 is a missing registry name.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+      if (response.ok) return "ok";
+      if (response.status === 404) return "missing";
+      const retryable = response.status === 429 || response.status >= 500;
+      if (attempt === 0 && retryable) {
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        continue;
+      }
+      return "unknown";
+    } catch {
+      if (attempt === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        continue;
+      }
+      return "unknown";
+    }
   }
-  if (response.ok) return "ok";
-  if (response.status === 404) return "missing";
   return "unknown";
 }
 
-async function remoteReachable(url) {
-  if (!url.startsWith("https://")) return false;
+async function probeRemote(url) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
   try {
     const reachable = [200, 201, 204, 301, 302, 303, 307, 308, 401, 402, 403, 405];
     const response = await fetch(url, { method: "HEAD", redirect: "follow", signal: controller.signal });
     if (reachable.includes(response.status)) return true;
+    if (response.status === 408 || response.status === 429 || response.status >= 500) return null;
     // HEAD 404 is not final: some hosts answer GET with 401. 402 means the
     // endpoint is there and expects payment.
     const get = await fetch(url, { method: "GET", redirect: "follow", signal: controller.signal });
-    return reachable.includes(get.status);
-  } catch {
+    if (reachable.includes(get.status)) return true;
+    if (get.status === 408 || get.status === 429 || get.status >= 500) return null;
     return false;
+  } catch {
+    return null;
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function remoteReachable(url) {
+  if (!url.startsWith("https://")) return false;
+  const first = await probeRemote(url);
+  if (first === true) return true;
+  // A 404 or other definitive miss fails immediately. A timeout, 429, or 5xx
+  // gets one retry so a single blip does not fail a host that answers next.
+  if (first === false) return false;
+  await new Promise((resolve) => setTimeout(resolve, 1500));
+  return (await probeRemote(url)) === true;
 }
 
 async function mapPool(items, size, fn) {

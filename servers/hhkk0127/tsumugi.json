@@ -1,0 +1,26 @@
+{
+  "name": "Tsumugi",
+  "repo": "https://github.com/HHKK0127/Tsumugi",
+  "summary_en": "Track local todos in SQLite and expose them to an MCP client through the tsumugi binary.",
+  "description_en": "The README installs the Rust binary with cargo install tsumugi --locked. The MCP server name in its client snippet is tsumugi. It stores tasks in SQLite and is not a hosted service. This directory has not run the server.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "task tracking"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "cargo",
+    "args": [
+      "install",
+      "tsumugi",
+      "--locked"
+    ]
+  },
+  "docs_url": "https://github.com/HHKK0127/Tsumugi",
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-16"
+}
