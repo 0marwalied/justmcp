@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-16
+
+- Direct answers and query titles for Stack Overflow MCP, Stripe docs, Expo Native UI, spec-driven development, DOCX, and Cloudflare Workers.
+- English hub links point at the English skill URLs for those pages.
+- Compare pages gain a listing-field contrast sentence and links from both server pages, task pages, and alternatives pages.
+- Web search task page title and opening sentence use "web search MCP servers". Gateco and FinVector opening sentences use only their listing text.
+
 ## 2026-12-13 Wave 1
 
 - Titles and answer blocks for server, skill, compare, alternatives, and client pages.

@@ -340,6 +340,12 @@ export function comparesFor(id: string): MatchPair[] {
   return MATCH_PAIRS.filter((pair) => pair.left === id || pair.right === id);
 }
 
+/** Compare pages that name at least one of these listing ids. */
+export function pairsTouching(ids: string[]): MatchPair[] {
+  const set = new Set(ids);
+  return MATCH_PAIRS.filter((pair) => set.has(pair.left) || set.has(pair.right));
+}
+
 export function alternativesFor(id: string): AlternativePage[] {
   return ALTERNATIVE_PAGES.filter((page) => page.server === id || page.also.includes(id));
 }

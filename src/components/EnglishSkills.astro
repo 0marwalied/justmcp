@@ -1,4 +1,5 @@
 ---
+import { ENGLISH_HUB_SKILLS } from "../content/english-skills.ts";
 import { skillBySlug } from "../data/skills.ts";
 import { skillDetailPath, skillPath } from "../lib/paths.ts";
 import { skillPageHeading } from "../lib/titles.ts";
@@ -9,7 +10,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const zh = locale === "zh";
-const featured = ["react-best-practices", "using-git-worktrees", "browser-testing-with-devtools"]
+const featured = ENGLISH_HUB_SKILLS
   .map((slug) => {
     const skill = skillBySlug(slug);
     return skill ? { href: skillDetailPath("en", skill.slug), name: skillPageHeading(skill.slug, skill.name, "en") } : null;

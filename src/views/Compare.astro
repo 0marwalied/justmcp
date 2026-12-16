@@ -7,7 +7,7 @@ import { alternativePath, comparePath, serverPath, withLocale } from "../lib/pat
 import { compactJsonLd, faqJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { alternatesFor, canonicalFor, switchHref, absolute } from "../lib/seo.ts";
 import { verificationFor, verificationLines } from "../lib/verification.ts";
-import { compareTitle, metaDescription } from "../lib/titles.ts";
+import { compareTitle, listingContrast, metaDescription } from "../lib/titles.ts";
 import { siteCollections } from "../content/collections.ts";
 import { collectionPath } from "../lib/paths.ts";
 import type { Locale } from "../site.config.ts";
@@ -59,6 +59,15 @@ const rows = [
     ),
   },
 ];
+const contrast = listingContrast({
+  leftSummary: zh && left.summary_zh ? left.summary_zh : left.summary_en,
+  rightSummary: zh && right.summary_zh ? right.summary_zh : right.summary_en,
+  leftTransport: left.transport,
+  rightTransport: right.transport,
+  leftAuth: auth(left),
+  rightAuth: auth(right),
+  locale,
+});
 const altPage = ALTERNATIVE_PAGES.find((item) => item.server === pair.left || item.server === pair.right);
 const taskLinks = siteCollections().filter((collection) =>
   collection.members.some((member) => member.id === pair.left || member.id === pair.right),
@@ -99,6 +108,7 @@ const compareFaqs = [
 >
   <h1>{heading}</h1>
   <p class="lede">{verdict}</p>
+  <p>{contrast}</p>
   {pair.slug === "firecrawl-vs-tavily" && (
     <>
       <p>

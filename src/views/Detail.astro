@@ -5,7 +5,7 @@ import EnvVars from "../components/EnvVars.astro";
 import InstallTabs from "../components/InstallTabs.astro";
 import Logo from "../components/Logo.astro";
 import Views from "../components/Views.astro";
-import { categoryBySlug, displayName, relatedListings, type Listing } from "../lib/load.ts";
+import { allListings, categoryBySlug, displayName, relatedListings, type Listing } from "../lib/load.ts";
 import { primaryInstallCommand } from "../lib/install.ts";
 import { alternativesFor, comparesFor } from "../content/matchups.ts";
 import HubLinks from "../components/HubLinks.astro";
@@ -13,7 +13,7 @@ import { hubsForServer } from "../lib/hubs.ts";
 import { alternativePath, categoryPath, collectionPath, comparePath, guidePath, serverPath, skillDetailPath, skillPath, withLocale } from "../lib/paths.ts";
 import { relatedSkillsForListing } from "../content/skill-mcp-links.ts";
 import { compactJsonLd, faqJsonLd, howToJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
-import { fetchLead, metaDescription, serverAnswer, serverPageDescription, serverPageHeading, serverPageTitle } from "../lib/titles.ts";
+import { fetchLead, metaDescription, serverAnswer, serverPageDescription, serverPageHeading, serverPageLead, serverPageTitle } from "../lib/titles.ts";
 import { siteCollections } from "../content/collections.ts";
 import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
@@ -44,15 +44,18 @@ const crumbs = [
 ];
 const listingText = [server.summary_en, server.description_en, server.summary_zh, server.description_zh].filter(Boolean).join(" ");
 const title = serverPageTitle(server.owner, server.slug, name, locale, listingText);
-const heading = serverPageHeading(server.owner, server.slug, name, listingText);
+const heading = serverPageHeading(server.owner, server.slug, name, listingText, locale);
 const command = primaryInstallCommand(server);
 const fetchPage = !zh && server.owner === "modelcontextprotocol" && server.slug === "fetch";
 const fetchSource = (server.docs_url?.startsWith("https://") ? server.docs_url : server.repo) || "";
 const fetchText = fetchPage ? fetchLead({ summary, command, pypi: server.install.pypi }) : "";
 const queryDescription = serverPageDescription(server.owner, server.slug, locale);
-const answer = fetchPage
-  ? fetchText
-  : queryDescription || serverAnswer({ name, summary, transport: server.transport, secrets: (server.install.env ?? []).filter((item) => item.secret).map((item) => item.name), locale });
+const customLead = serverPageLead({ owner: server.owner, slug: server.slug, locale, command });
+const answer = customLead
+  ? customLead
+  : fetchPage
+    ? fetchText
+    : queryDescription || serverAnswer({ name, summary, transport: server.transport, secrets: (server.install.env ?? []).filter((item) => item.secret).map((item) => item.name), locale });
 const pageUrl = absolute(serverPath(locale, server));
 const listingFaqs = [
   {
@@ -107,6 +110,12 @@ const tavilyFaqs =
       ]
     : [];
 const extraFaqs = [...fetchFaqs, ...tavilyFaqs];
+const ownFaqs = (server.faq || [])
+  .filter((item) => item?.q && item?.a)
+  .map((item) => ({
+    q: zh && item.q_zh ? item.q_zh : item.q,
+    a: zh && item.a_zh ? item.a_zh : item.a,
+  }));
 const relatedSkills = relatedSkillsForListing(server);
 const jsonLd = compactJsonLd([
   softwareAppJsonLd({
@@ -118,7 +127,7 @@ const jsonLd = compactJsonLd([
     license: server.license,
     dateModified: (server.last_updated || server.registry_updated || server.added || "").slice(0, 10) || undefined,
   }),
-  faqJsonLd([...listingFaqs, ...extraFaqs]),
+  faqJsonLd([...ownFaqs, ...listingFaqs, ...extraFaqs]),
   howToJsonLd({
     name: zh ? `安装 ${name}` : `Install ${name}`,
     description: answer,
@@ -196,6 +205,19 @@ const hubLinks = hubsForServer(server);
   ) : (
     <p class="lede">{answer}</p>
   )}
+  {compareLinks.map((pair) => {
+    const otherId = pair.left === listingId ? pair.right : pair.left;
+    const [otherOwner, otherSlug] = otherId.split("/");
+    const other = allListings().find((item) => item.owner === otherOwner && item.slug === otherSlug);
+    const otherName = other ? displayName(other, locale) : otherId;
+    return (
+      <p>
+        {zh ? `把 ${name} 和 ${otherName} 放在一起看：` : `Compare ${name} with ${otherName}: `}
+        <a href={comparePath(locale, pair.slug)}>{zh ? pair.title_zh : pair.title_en}</a>
+        {zh ? "。" : "."}
+      </p>
+    );
+  })}
   <div class="tags">
     {openAny && <span class="tag">{zh ? "OpenAny 出品" : "By OpenAny"}</span>}
     {server.source === "community" && <span class="tag plain">{zh ? "社区收录" : "Community listing"}</span>}

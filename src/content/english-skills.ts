@@ -1,0 +1,14 @@
+/**
+ * Skill pages that should be linked from English hubs.
+ * The href is always the English URL so an English query is not sent to /zh/.
+ */
+export const ENGLISH_HUB_SKILLS = [
+  "react-best-practices",
+  "using-git-worktrees",
+  "browser-testing-with-devtools",
+  "stripe-docs",
+  "expo-native-ui",
+  "spec-driven-development",
+  "docx",
+  "frameworks-on-cloudflare",
+] as const;
