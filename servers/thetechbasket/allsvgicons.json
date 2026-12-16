@@ -1,0 +1,22 @@
+{
+  "name": "All SVG Icons",
+  "repo": "https://github.com/TheTechBasket/allsvgicons-skills",
+  "summary_en": "Search and fetch free SVG icons and brand logos from 230+ open-source icon sets, ready for HTML, React, Vue or Svelte.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "find SVG icons",
+    "get brand logos",
+    "add icons to a UI"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://i.allsvgicons.com/mcp"
+  },
+  "limits_en": [
+    "Sign-in with email required. Free plan: 20 tool calls a day. Pro removes the cap."
+  ],
+  "registry_name": "com.allsvgicons/icons",
+  "added": "2026-12-16"
+}
