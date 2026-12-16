@@ -5,6 +5,7 @@ import { GUIDES } from "../content/guides.ts";
 import { SKILLS } from "../data/skills.ts";
 import { authorHubPages, serviceHubPages } from "./hubs.ts";
 import { allListings, CATEGORIES, categoryIndexable, listingsInCategory } from "./load.ts";
+import { digestIndexable, issuesForSitemap, newPageEntries, weeklyIssues } from "./digest.ts";
 import { latestDay, urlEntry, utcDay } from "./sitemap.ts";
 
 export function sitemapGroups(today = utcDay()) {
@@ -35,9 +36,25 @@ export function sitemapGroups(today = utcDay()) {
     path === "/best/pdf/";
   const byId = new Map(listings.map((server) => [`${server.owner}/${server.slug}`, server]));
   const dayFor = (path: string, fallback?: string) => (touched(path) ? today : fallback);
+  const fresh = newPageEntries(today);
+  const freshDay = latestDay(
+    fresh.flatMap((entry) => [entry.added, entry.verified]),
+    today,
+  );
+  const issues = weeklyIssues(today);
+  const issueRows = issuesForSitemap(issues.map((issue) => ({ id: issue.id, count: issue.entries.length, lastmod: issue.lastmod })));
+  const weeklyDay = latestDay(issueRows.map((issue) => issue.lastmod), today);
+  const digestUrls = digestIndexable()
+    ? [
+        urlEntry("/new/", true, freshDay || contentDay),
+        urlEntry("/weekly/", true, weeklyDay || contentDay),
+        ...issueRows.map((issue) => urlEntry(`/weekly/${issue.id}/`, true, issue.lastmod)),
+      ]
+    : [];
   const core = [
     urlEntry("/", true, dayFor("/")),
     urlEntry("/all/", true, contentDay),
+    ...digestUrls,
     urlEntry("/collections/", true, dayFor("/collections/")),
     urlEntry("/best/", true, dayFor("/best/")),
     urlEntry("/skills/", true, dayFor("/skills/")),

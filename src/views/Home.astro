@@ -16,6 +16,7 @@ import {
   listedServerCount,
 } from "../lib/load.ts";
 import { allMcpPath, categoryPath, collectionPath, serverPath, withLocale } from "../lib/paths.ts";
+import { FEED_PATH } from "../lib/digest.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { homeTitle } from "../lib/titles.ts";
 import type { Locale } from "../site.config.ts";
@@ -139,6 +140,7 @@ const jsonLd = compactJsonLd([
   indexable={true}
   wide={true}
   jsonLd={jsonLd}
+  feed={variant === "home" ? { href: absolute(FEED_PATH), title: zh ? "新收录" : "New listings" } : undefined}
 >
   <section class="hero hero-home">
     <div class="hero-top">

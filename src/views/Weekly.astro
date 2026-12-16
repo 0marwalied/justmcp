@@ -1,0 +1,111 @@
+---
+import DigestList from "../components/DigestList.astro";
+import Base from "../layouts/Base.astro";
+import {
+  compareDigest,
+  digestHref,
+  digestIndexable,
+  issueIndexable,
+  issueSentence,
+  newListingsPath,
+  weeklyIndexPath,
+  weeklyIssuePath,
+  weeklyIssues,
+  type WeeklyIssue,
+} from "../lib/digest.ts";
+import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  issue?: WeeklyIssue;
+}
+const { locale, issue } = Astro.props;
+const zh = locale === "zh";
+const issues = [...weeklyIssues()].reverse();
+const path = issue ? `/weekly/${issue.id}/` : "/weekly/";
+const sentence = issue ? issueSentence(issue, zh) : "";
+const description = issue
+  ? sentence
+  : zh
+    ? "从 2026-W50 起，每个 ISO 周单独一页，列出该周新收录或有安装核对日期的条目。"
+    : "One page per ISO week, from 2026-W50 on, for listings added or install-checked that week.";
+const title = issue
+  ? zh
+    ? `${issue.id} 收录 — JustMCP`
+    : `Week ${issue.id} — JustMCP`
+  : zh
+    ? "每周收录 — JustMCP"
+    : "Weekly listings — JustMCP";
+const jsonLd = issue
+  ? compactJsonLd([
+      itemListJsonLd(
+        issue.id,
+        [...issue.entries].sort(compareDigest).slice(0, 50).map((entry) => ({
+          name: zh && entry.hasZh ? entry.nameZh : entry.name,
+          url: absolute(digestHref(entry, locale)),
+        })),
+      ),
+    ])
+  : [];
+---
+
+<Base
+  locale={locale}
+  title={title}
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={issue ? issueIndexable(issue.entries.length) : digestIndexable()}
+  jsonLd={jsonLd}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "每周" : "Weekly", href: weeklyIndexPath(locale) },
+    ...(issue ? [{ name: issue.id, href: weeklyIssuePath(locale, issue.id) }] : []),
+  ]}
+>
+  {issue ? (
+    <>
+      <h1>{issue.id}</h1>
+      <p class="lede">{sentence}</p>
+      <p class="muted">
+        <time datetime={issue.start}>{issue.start}</time>
+        {" – "}
+        <time datetime={issue.end}>{issue.end}</time>
+      </p>
+      <p>
+        <a href={newListingsPath(locale)}>{zh ? "新收录" : "New listings"}</a>
+        {" · "}
+        <a href={weeklyIndexPath(locale)}>{zh ? "全部周次" : "All weeks"}</a>
+      </p>
+      <DigestList locale={locale} entries={issue.entries} />
+    </>
+  ) : (
+    <>
+      <h1>{zh ? "每周收录" : "Weekly listings"}</h1>
+      <p class="lede">{description}</p>
+      <p><a href={newListingsPath(locale)}>{zh ? "新收录" : "New listings"}</a></p>
+      {issues.length === 0 ? (
+        <p>{zh ? "还没有周次。" : "No weeks yet."}</p>
+      ) : (
+        <ul class="list">
+          {issues.map((item) => (
+            <li>
+              <a href={weeklyIssuePath(locale, item.id)}>{item.id}</a>
+              {" "}
+              <span class="muted">
+                <time datetime={item.start}>{item.start}</time>
+                {" – "}
+                <time datetime={item.end}>{item.end}</time>
+                {" · "}
+                {zh ? `${item.entries.length} 条` : `${item.entries.length} listings`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  )}
+</Base>

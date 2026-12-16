@@ -1,0 +1,62 @@
+---
+import {
+  digestHref,
+  groupByStatus,
+  statusLabel,
+  type DigestEntry,
+} from "../lib/digest.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  entries: DigestEntry[];
+}
+const { locale, entries } = Astro.props;
+const zh = locale === "zh";
+const groups = groupByStatus(entries);
+
+function kindLabel(kind: DigestEntry["kind"]): string {
+  if (kind === "skill") return zh ? "技能" : "Skill";
+  return zh ? "服务器" : "Server";
+}
+---
+
+{groups.length === 0 && <p>{zh ? "这一段还没有收录。" : "Nothing is listed for this span."}</p>}
+{groups.map((group) => (
+  <section>
+    <h2>{statusLabel(group.status, zh)}</h2>
+    <ul class="list">
+      {group.entries.map((entry) => {
+        const href = digestHref(entry, locale);
+        const name = zh && entry.hasZh ? entry.nameZh : entry.name;
+        const summary = zh && entry.hasZh ? entry.summaryZh : entry.summary;
+        return (
+          <li>
+            <a href={href}>{name}</a>
+            {summary && <> — {summary}</>}
+            {" "}
+            <span class="tag plain">{kindLabel(entry.kind)}</span>
+            {entry.added && (
+              <>
+                {" "}
+                <span class="muted">{zh ? "收录" : "Added"} <time datetime={entry.added}>{entry.added}</time></span>
+              </>
+            )}
+            {entry.verified && (
+              <>
+                {" "}
+                <span class="muted">{zh ? "核对" : "Checked"} <time datetime={entry.verified}>{entry.verified}</time></span>
+              </>
+            )}
+            {entry.badgePath && (
+              <>
+                {" "}
+                <a href={entry.badgePath}>{zh ? "徽章" : "Badge"}</a>
+              </>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+))}

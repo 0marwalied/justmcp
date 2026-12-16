@@ -1,0 +1,14 @@
+---
+import Weekly from "../../views/Weekly.astro";
+import { weeklyIssues } from "../../lib/digest.ts";
+
+export function getStaticPaths() {
+  return weeklyIssues().map((issue) => ({
+    params: { issue: issue.id },
+    props: { issue },
+  }));
+}
+
+const { issue } = Astro.props;
+---
+<Weekly locale="en" issue={issue} />

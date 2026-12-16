@@ -1,0 +1,53 @@
+---
+import DigestList from "../components/DigestList.astro";
+import Base from "../layouts/Base.astro";
+import { compareDigest, digestHref, digestIndexable, FEED_PATH, newListingsPath, newPageEntries, weeklyIndexPath } from "../lib/digest.ts";
+import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const path = "/new/";
+const entries = newPageEntries();
+const description = zh
+  ? "自 2026-W50 起新收录的 MCP 服务器和技能，以及同期有安装核对日期的条目。按核对状态分组。薄页面、noindex 和已停用的条目不在这里。"
+  : "MCP servers and skills added since 2026-W50, plus listings with an install check in that span, grouped by what the check recorded. Thin, noindex, and deprecated listings are left out.";
+const jsonLd = compactJsonLd([
+  itemListJsonLd(
+    zh ? "新收录" : "New listings",
+    [...entries].sort(compareDigest).slice(0, 50).map((entry) => ({
+      name: zh && entry.hasZh ? entry.nameZh : entry.name,
+      url: absolute(digestHref(entry, locale)),
+    })),
+  ),
+]);
+---
+
+<Base
+  locale={locale}
+  title={zh ? "新收录 — JustMCP" : "New listings — JustMCP"}
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={digestIndexable()}
+  feed={{ href: absolute(FEED_PATH), title: zh ? "新收录" : "New listings" }}
+  jsonLd={jsonLd}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "新收录" : "New listings", href: newListingsPath(locale) },
+  ]}
+>
+  <h1>{zh ? "新收录" : "New listings"}</h1>
+  <p class="lede">{description}</p>
+  <p>
+    <a href={FEED_PATH}>{zh ? "Atom 订阅" : "Atom feed"}</a>
+    {" · "}
+    <a href={weeklyIndexPath(locale)}>{zh ? "每周" : "Weekly"}</a>
+  </p>
+  <DigestList locale={locale} entries={entries} />
+</Base>
