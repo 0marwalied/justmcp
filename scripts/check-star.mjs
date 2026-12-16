@@ -1,7 +1,8 @@
 /**
- * Pull-request check: a fork PR must show a public star on siopenany/justmcp.
- * Maintainer and bot pull requests are skipped. Rate limits and incomplete
- * pages do not fail the check.
+ * Pull-request check for siopenany/justmcp.
+ * A missing public star on a fork pull request is a warning and does not fail
+ * the check. Bots, maintainers, and pull requests that are not from a fork
+ * are skipped, as before. Rate limits and incomplete pages do not fail the check.
  *
  *   PR_AUTHOR, PR_AUTHOR_TYPE, PR_IS_FORK, PR_HEAD_REPO, GITHUB_TOKEN
  */
@@ -67,10 +68,9 @@ function note(message) {
   console.log(`::notice::${message}`);
 }
 
-function fail(message) {
-  console.error(message);
-  console.log(`::error::${message}`);
-  process.exitCode = 1;
+function warn(message) {
+  console.log(message);
+  console.log(`::warning::${message}`);
 }
 
 export async function main(env = process.env, fetchImpl = fetch) {
@@ -108,8 +108,8 @@ export async function main(env = process.env, fetchImpl = fetch) {
     note("Star check skipped because the public star list was longer than this check reads.");
     return;
   }
-  fail(
-    `${author} has not starred ${REPO} in their public stars. Star https://github.com/${REPO} and run this check again. A private star list is not visible here.`,
+  warn(
+    `${author} has not starred ${REPO} in their public stars. A star on https://github.com/${REPO} helps and is optional. A private star list is not visible here.`,
   );
 }
 
