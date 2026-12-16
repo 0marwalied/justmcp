@@ -10,6 +10,10 @@ const noindex = process.env.SITE_NOINDEX === "true";
 execSync("npx pagefind --site dist", { cwd: ROOT, stdio: "inherit" });
 
 const headers = [
+  "/feeds/new.xml",
+  "  Content-Type: application/atom+xml; charset=utf-8",
+  "  X-Content-Type-Options: nosniff",
+  "",
   "/submit.md",
   "  X-Robots-Tag: noindex",
   "",
@@ -94,7 +98,23 @@ if (!llms.includes("https://justmcp.openany.si/mcp")) throw new Error("llms.txt 
 for (const file of ["sitemap.xml", "sitemap-core.xml", "sitemap-servers.xml", "sitemap-skills.xml", "sitemap-guides.xml"]) {
   const sitemap = fs.readFileSync(path.join(dist, file), "utf8");
   if (!sitemap.includes("<lastmod>")) throw new Error(`${file} is missing lastmod`);
+  if (sitemap.includes("/feeds/new.xml")) throw new Error(`${file} includes the Atom feed`);
 }
+const feedPath = path.join(dist, "feeds/new.xml");
+if (!fs.existsSync(feedPath)) throw new Error("Missing feeds/new.xml");
+const feed = fs.readFileSync(feedPath, "utf8");
+if (!feed.includes("<feed xmlns=\"http://www.w3.org/2005/Atom\">")) throw new Error("feeds/new.xml is not an Atom feed");
+if (feed.includes("<html")) throw new Error("feeds/new.xml must not be an HTML page");
+if (/marketplace/i.test(feed)) throw new Error("feeds/new.xml must not say marketplace");
+const builtHeaders = fs.readFileSync(path.join(dist, "_headers"), "utf8");
+if (!builtHeaders.includes("/feeds/new.xml") || !builtHeaders.includes("application/atom+xml")) {
+  throw new Error("_headers is missing the Atom content type");
+}
+const newPage = fs.readFileSync(path.join(dist, "new/index.html"), "utf8");
+if (!newPage.includes('rel="alternate" type="application/atom+xml"')) throw new Error("/new/ is missing the Atom link");
+if (!newPage.includes("index, follow")) throw new Error("/new/ should be indexable");
+const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+if (!home.includes('rel="alternate" type="application/atom+xml"')) throw new Error("Home is missing the Atom link");
 const robotsSitemap = fs.readFileSync(path.join(dist, "robots.txt"), "utf8");
 if (robotsSitemap.includes("sitemap-index.xml")) throw new Error("robots.txt should list sitemap.xml only");
 const stripeHub = fs.readFileSync(path.join(dist, "mcp/stripe/index.html"), "utf8");

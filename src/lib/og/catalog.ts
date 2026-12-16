@@ -21,6 +21,7 @@ import {
   skillPath,
   withLocale,
 } from "../paths.ts";
+import { newListingsPath, weeklyIndexPath, weeklyIssuePath, weeklyIssues } from "../digest.ts";
 import { OG_FOOTER, sanitizeCardText } from "./text.ts";
 import type { Locale } from "../../site.config.ts";
 
@@ -122,6 +123,39 @@ export function ogCards(): OgCard[] {
         pills: ["JustMCP"],
         alt: zh ? "关于 JustMCP" : "About JustMCP",
       }),
+      card({
+        page: newListingsPath(locale),
+        locale,
+        kind: "index",
+        title: zh ? "新收录" : "New listings",
+        description: zh
+          ? "自 2026-W50 起新收录的服务器和技能，以及同期有安装核对日期的条目。"
+          : "Servers and skills added since 2026-W50, plus listings with an install check in that span.",
+        pills: [zh ? "目录" : "Directory"],
+        alt: zh ? "JustMCP 新收录" : "New listings on JustMCP",
+      }),
+      card({
+        page: weeklyIndexPath(locale),
+        locale,
+        kind: "index",
+        title: zh ? "每周收录" : "Weekly listings",
+        description: zh
+          ? "从 2026-W50 起，每个 ISO 周单独一页。"
+          : "One page per ISO week, from 2026-W50 on.",
+        pills: [zh ? "目录" : "Directory"],
+        alt: zh ? "JustMCP 每周收录" : "Weekly listings on JustMCP",
+      }),
+      ...weeklyIssues().map((issue) =>
+        card({
+          page: weeklyIssuePath(locale, issue.id),
+          locale,
+          kind: "page",
+          title: issue.id,
+          description: zh ? `${issue.id} 新收录或有安装核对日期的条目。` : `Listings added or install-checked in ${issue.id}.`,
+          pills: [zh ? "每周" : "Weekly"],
+          alt: zh ? `JustMCP ${issue.id}` : `JustMCP listings for ${issue.id}`,
+        }),
+      ),
       card({
         page: registryGuidePath(locale),
         locale,
