@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import CopyButton from "../components/CopyButton.astro";
 import ServerCard from "../components/ServerCard.astro";
 import { type CollectionDef } from "../content/collections.ts";
 import { pairsTouching } from "../content/matchups.ts";
@@ -24,10 +25,12 @@ const found = collection.members.map((member) => {
   if (!server) throw new Error(`Missing listing for collection ${collection.slug}: ${member.id}`);
   return { member, server };
 });
-const ordered = sortServers(found.map((item) => item.server)).map((server) => {
-  const member = found.find((item) => item.server.owner === server.owner && item.server.slug === server.slug)!;
-  return { ...member, server };
-});
+const ordered = collection.listed_order
+  ? found
+  : sortServers(found.map((item) => item.server)).map((server) => {
+      const member = found.find((item) => item.server.owner === server.owner && item.server.slug === server.slug)!;
+      return { ...member, server };
+    });
 const firstPartyCount = ordered.filter((item) => item.server.first_party).length;
 const title = zh ? collection.title_zh : collection.title_en;
 const documentTitle =
@@ -75,7 +78,21 @@ function needsKey(server: Listing): string {
   ]}
 >
   <h1>{title}</h1>
-  <p class="lede">{lede}</p>
+  <p class="lede">
+    {lede}
+    {collection.lead_links && collection.lead_links.length > 0 && (
+      <>
+        {" "}
+        {collection.lead_links.map((link, index) => (
+          <>
+            {index > 0 && " · "}
+            <a href={link.href}>{zh ? link.label_zh : link.label_en}</a>
+          </>
+        ))}
+      </>
+    )}
+  </p>
+  {(zh ? collection.detail_zh : collection.detail_en) && <p>{zh ? collection.detail_zh : collection.detail_en}</p>}
   {relatedPairs.length > 0 && (
     <p>
       {zh ? "本页服务器的对比：" : "Comparisons that include a server on this page: "}
@@ -159,6 +176,20 @@ function needsKey(server: Listing): string {
         <ServerCard server={server} locale={zh ? "zh" : "en"} embedded />
         {server.first_party && <p class="tag">{zh ? "OpenAny 出品" : "By OpenAny"}</p>}
         <p>{zh ? member.note_zh : member.note_en}</p>
+        {(member.posts_en || member.access_en || member.risk_en) && (
+          <ul>
+            {member.posts_en && <li><strong>{zh ? "发帖" : "Posting"}:</strong> {zh ? member.posts_zh : member.posts_en}</li>}
+            {member.access_en && <li><strong>{zh ? "登录" : "Login"}:</strong> {zh ? member.access_zh : member.access_en}</li>}
+            {member.risk_en && <li><strong>{zh ? "费用与风险" : "Cost and risk"}:</strong> {zh ? member.risk_zh : member.risk_en}</li>}
+            {member.commit && <li><strong>{zh ? "最近提交" : "Last commit"}:</strong> {member.commit}{zh ? `（${collection.updated} 核对）` : ` (checked ${collection.updated})`}</li>}
+          </ul>
+        )}
+        {(zh ? member.install_zh : member.install_en) && (
+          <div class="code-block">
+            <CopyButton target={`install-${server.owner}-${server.slug}`} zh={zh} />
+            <pre id={`install-${server.owner}-${server.slug}`}><code>{zh ? member.install_zh : member.install_en}</code></pre>
+          </div>
+        )}
       </article>
     ))}
   </section>
@@ -166,9 +197,13 @@ function needsKey(server: Listing): string {
   <section class="section callout">
     <h2>{zh ? "披露" : "Disclosure"}</h2>
     <p>
-      {zh
-        ? `本页包含 ${firstPartyCount} 个 OpenAny 出品的 MCP，已标注。排序只按上面的标准：先看信息完整度，再看收录时间。OpenAny 出品不会因此靠前。`
-        : `This page includes ${firstPartyCount} MCP server${firstPartyCount === 1 ? "" : "s"} published by OpenAny. They are labeled. Order follows the criteria above: completeness, then the date listed. Publishing through OpenAny does not move a row up.`}
+      {collection.listed_order
+        ? zh
+          ? `本页包含 ${firstPartyCount} 个 OpenAny 出品的 MCP，已标注。顺序按对照来写，不是名次。OpenAny 出品不会因此靠前。`
+          : `This page includes ${firstPartyCount} MCP server${firstPartyCount === 1 ? "" : "s"} published by OpenAny. They are labeled. The order is the comparison written above, not a rank. Publishing through OpenAny does not move a row up.`
+        : zh
+          ? `本页包含 ${firstPartyCount} 个 OpenAny 出品的 MCP，已标注。排序只按上面的标准：先看信息完整度，再看收录时间。OpenAny 出品不会因此靠前。`
+          : `This page includes ${firstPartyCount} MCP server${firstPartyCount === 1 ? "" : "s"} published by OpenAny. They are labeled. Order follows the criteria above: completeness, then the date listed. Publishing through OpenAny does not move a row up.`}
     </p>
   </section>
 

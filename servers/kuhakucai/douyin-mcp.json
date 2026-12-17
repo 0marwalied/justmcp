@@ -1,0 +1,69 @@
+{
+  "name": "Douyin creator data MCP",
+  "name_zh": "抖音创作者数据 MCP",
+  "repo": "https://github.com/Kuhakucai/douyin-mcp",
+  "summary_en": "Read one logged-in Douyin creator account's visible metrics into a local database.",
+  "summary_zh": "把已登录抖音创作者账号里可见的作品指标读进本机数据库。",
+  "description_en": "The README says this unofficial tool drives a local Chrome profile, stores visible creator-center metrics in SQLite, and can transcribe a public video's soundtrack on the same machine. It states one account, macOS or Windows, and no posting tool. It warns that reading visible account data may violate platform terms or trigger risk controls. JustMCP has not run this server.",
+  "description_zh": "README 写这是非官方工具：用本机专用 Chrome 读取创作者中心可见指标，存进 SQLite，并可在本机转写公开视频的音轨。范围是单账号、macOS 或 Windows，工具列表里没有投稿。README 警告即使只读可见数据，也可能违反平台条款或触发风控。本站没有运行过这台服务器。",
+  "categories": ["social-content"],
+  "tasks": ["douyin", "creator analytics"],
+  "transport": "stdio",
+  "install": {
+    "command": "python",
+    "args": ["-m", "douyin_creator_mcp.server"]
+  },
+  "tools": [
+    {"name": "douyin_browser_login_start", "description": "Open the project Chrome so the account can scan a QR code."},
+    {"name": "douyin_browser_login_status", "description": "Report whether the local creator session is logged in."},
+    {"name": "douyin_browser_get_status", "description": "Read local cache status before deciding to sync again."},
+    {"name": "douyin_browser_sync_if_needed", "description": "Sync the creator list when the local cache is stale."},
+    {"name": "douyin_browser_sync_creator_data", "description": "Read visible creator-center metrics into the local database."},
+    {"name": "douyin_browser_sync_video_details", "description": "Read visible per-video detail fields, such as completion rate when the page shows it."},
+    {"name": "douyin_browser_list_videos", "description": "List videos already stored in the local database."},
+    {"name": "douyin_browser_get_video_performance", "description": "Read stored performance fields for videos in the local database."},
+    {"name": "douyin_browser_compare_videos", "description": "Compare stored videos. The README asks for evidence next to each conclusion."},
+    {"name": "douyin_browser_generate_review", "description": "Draft a review from stored metrics. Missing fields stay missing."},
+    {"name": "douyin_browser_submit_transcript_run", "description": "Queue a local soundtrack transcript. The README says this is optional and off at install."},
+    {"name": "douyin_browser_get_transcript_capabilities", "description": "Report whether local transcription is enabled on this machine."}
+  ],
+  "example_prompts": [
+    "找出最近 30 天互动率最高的 5 条作品，并说明共同点。",
+    "对比这 3 条视频的完播率、收藏率和涨粉表现。",
+    "检查我的抖音数据状态。只在缓存过期时更新作品列表和最近 20 条详情。"
+  ],
+  "example_prompts_zh": [
+    "找出最近 30 天互动率最高的 5 条作品，并说明共同点。",
+    "对比这 3 条视频的完播率、收藏率和涨粉表现。",
+    "检查我的抖音数据状态。只在缓存过期时更新作品列表和最近 20 条详情。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README says even a read of visible data in your own account may violate platform terms or trigger risk controls.",
+    "Cookies stay in a local Chrome profile. The README says the MCP does not return cookies to the agent.",
+    "No publish tool is defined in the server source checked on 2026-12-17. The default branch last commit was 2026-07-29.",
+    "init prints the client JSON. The command must be that virtualenv interpreter, not an unrelated system Python."
+  ],
+  "limits_zh": [
+    "本站没有运行过这台服务器。",
+    "README 写即使只读取本人账号里可见的数据，也可能违反平台条款或触发风控。",
+    "Cookie 留在本机 Chrome profile。README 写 MCP 不把 Cookie 返回给 Agent。",
+    "2026-12-17 核对的源码里没有投稿工具。默认分支最近提交是 2026-07-29。",
+    "客户端 JSON 由 init 打印。command 必须是那个虚拟环境的解释器，而不是另一套系统 Python。"
+  ],
+  "faq": [
+    {
+      "q": "Does it publish a Douyin video?",
+      "a": "The tool list checked on 2026-12-17 does not include a publish tool. It syncs and reads creator-center data for one logged-in account."
+    },
+    {
+      "q": "What account risk does the README state?",
+      "a": "It says reading visible data in your own account may violate platform terms or trigger risk controls. It does not give a ban count. Use requires reading PLATFORM_COMPLIANCE.md and confirming the risk."
+    }
+  ],
+  "license": "AGPL-3.0",
+  "docs_url": "https://github.com/Kuhakucai/douyin-mcp",
+  "status": "active",
+  "added": "2026-12-17",
+  "thin": true
+}

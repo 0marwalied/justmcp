@@ -9,6 +9,23 @@ export interface CollectionMember {
   note_zh: string;
   fit_en: string;
   fit_zh: string;
+  /** Read-only or posting, copied from the README or listing. */
+  posts_en?: string;
+  posts_zh?: string;
+  access_en?: string;
+  access_zh?: string;
+  risk_en?: string;
+  risk_zh?: string;
+  /** Default-branch commit date checked on the collection's updated day. */
+  commit?: string;
+  install_en?: string;
+  install_zh?: string;
+}
+
+export interface LeadLink {
+  href: string;
+  label_en: string;
+  label_zh: string;
 }
 
 export interface CollectionDef {
@@ -29,6 +46,13 @@ export interface CollectionDef {
   /** How to read the table. Written from the listings, not a ranking claim. */
   decision_en?: string;
   decision_zh?: string;
+  /** Keep the members array order. Used when completeness would place a publisher row above the others. */
+  listed_order?: boolean;
+  /** Links that belong in the lead paragraph. */
+  lead_links?: LeadLink[];
+  /** Second paragraph under the lead. */
+  detail_en?: string;
+  detail_zh?: string;
 }
 
 const criteriaEn = [
@@ -122,42 +146,206 @@ export const COLLECTIONS: CollectionDef[] = [
     title_en: "Xiaohongshu (RedNote) MCP servers",
     title_zh: "小红书 MCP",
     lede_en:
-      "A Xiaohongshu MCP should search public notes and read note or comment samples you can cite. It should not post, like, or message for you.",
-    lede_zh: "小红书 MCP 应该能搜索公开笔记，并读取可引用的笔记或评论样本。它不应该替你发帖、点赞或发私信。",
-    card_en: "Search public notes and read one note or a short comment sample.",
-    card_zh: "搜索公开笔记，并读取一条笔记或一小段评论。",
-    updated: "2026-12-10",
-    members: [
+      "Xiaohongshu does not publish a public MCP for reading or posting notes. The open-platform quick start documents OAuth login and the authorized user's basic profile, and an app has to be reviewed. Those pages do not show a note MCP an individual can paste into an agent. Last checked 2026-12-17.",
+    lede_zh:
+      "小红书没有公开发布、可供外部 Agent 读取或发布笔记的官方 MCP。开放平台快速接入写的是 OAuth 登录和授权用户的基本信息，应用要审核。这些页面没有给出个人能粘贴进 Agent 的笔记 MCP。最后核对 2026-12-17。",
+    card_en: "Compare the official login docs, login-based publishers, and a read-only research server.",
+    card_zh: "对照官方登录文档、要登录的发布工具，和一台只读调研服务器。",
+    updated: "2026-12-17",
+    listed_order: true,
+    lead_links: [
       {
-        id: "siopenany/xiaohongshu-research-mcp",
-        fit_en: "Keyword note search, note details, and a small comment sample without a Xiaohongshu cookie.",
-        fit_zh: "不使用小红书 Cookie，按关键词搜笔记、读笔记详情和一小页评论。",
-        note_en:
-          "Searches notes by keyword, reads one note, and returns a short comment sample. Use it for a sourced comparison of public posts or for questions that show up in comments. It does not post, like, or reach private content, and a missing note in the sample is not proof the note does not exist.",
-        note_zh:
-          "按关键词搜索笔记，读取单条笔记，并返回一小段评论样本。适合整理公开帖子的对照，或查看评论里反复出现的问题。它不会发帖、点赞，也读不到私密内容。样本里没有某条笔记，不能说明那条笔记不存在。",
+        href: "https://openaccount.xiaohongshu.com/docs/quick-start",
+        label_en: "Open platform quick start",
+        label_zh: "开放平台快速接入",
+      },
+      {
+        href: "https://miniapp.xiaohongshu.com/doc/DC358293",
+        label_en: "In-platform agent introduction",
+        label_zh: "站内智能体介绍",
+      },
+      {
+        href: "https://mcpcoverage.com/",
+        label_en: "MCP Coverage index",
+        label_zh: "MCP 开放观察首页",
       },
     ],
-    criteria_en: criteriaEn,
-    criteria_zh: criteriaZh,
-    faq_en: [
+    detail_en:
+      "The agent introduction, updated 2026-02-05, describes note search, publishing, and an in-site trend MCP plugin for agents deployed as Xiaohongshu cloud functions. That page does not give a public MCP URL for Cursor, and it does not say whether a personal developer can turn the plugins on. A REDSkill rank page loads, but this check did not read a skill list from it, and that page is not a note MCP. MCP Coverage's Xiaohongshu row says that, through 2026-12-07, no public content MCP was found. Its /apps/xiaohongshu/ path returned 404 on 2026-12-17. A sandbox mini-tool document describes a CLI that can configure a developer MCP. This check did not find that document on the production mini-app host, so whether individuals can use it in production is unclear.",
+    detail_zh:
+      "智能体介绍的更新时间是 2026-02-05。它写了部署在小红书云函数上的智能体可以使用笔记检索、发布和站内趋势检索 MCP 插件。该页没有给出能粘贴到 Cursor 的公开 MCP 地址，也没有写个人开发者能否开通这些插件。REDSkill 排行榜页面能打开，这次核对没有从上面读到技能列表，那个页面也不是笔记 MCP。MCP 开放观察首页的小红书一行写，截至 2026-12-07 没有找到公开的内容 MCP。它的 /apps/xiaohongshu/ 在 2026-12-17 返回 404。一份沙箱小工具文档写了可以配置开发用 MCP 的 CLI。这次核对没有在正式小程序站点上找到同一份文档，所以个人能否在正式环境使用，并不清楚。",
+    members: [
       {
-        q: "Can this post to Xiaohongshu?",
-        a: "No. The listed server only reads public note and comment samples. Publishing, likes, and messages are out of scope.",
+        id: "xpzouying/xiaohongshu-mcp",
+        fit_en: "Log in locally, then search, publish image or video notes, comment, like, and save.",
+        fit_zh: "本机登录后搜索，并发布图文或视频、评论、点赞和收藏。",
+        note_en:
+          "Use this when the agent should act as your Xiaohongshu account. The README's client config is an HTTP URL on localhost port 18060. Login is a separate binary or QR tool, and the same account cannot stay signed in on another web client.",
+        note_zh:
+          "要让 Agent 以你的小红书账号操作时用这台。README 的客户端配置是本机 18060 端口上的 HTTP 地址。登录是单独的二进制或二维码工具，同一账号不能同时留在另一个网页端。",
+        posts_en: "Can publish. The README names publish_content, publish_with_video, post_comment_to_feed, reply_comment_in_feed, like_feed, and favorite_feed, plus search and detail reads.",
+        posts_zh: "能发。README 列出 publish_content、publish_with_video、post_comment_to_feed、reply_comment_in_feed、like_feed、favorite_feed，同时可以搜索和读详情。",
+        access_en: "Needs a Xiaohongshu login. The README stores cookies locally and includes a tool that deletes them. It does not use an open-platform app secret.",
+        access_zh: "需要小红书登录。README 把 Cookie 存在本机，并有删除 Cookie 的工具。它不用开放平台的应用密钥。",
+        risk_en:
+          "The author writes that an earlier project ran for over a year without a ban and saw cookie expiry, and that a real-name prompt on a new account is not a ban. That is the author's report. The README does not quote a platform rule or a measured ban rate. There is no call fee in the README. The binary path downloads a headless browser on the run.",
+        risk_zh:
+          "作者写前一个项目跑了一年多没有封号，只遇到 Cookie 过期；新号被要求实名时，作者认为那不是封号。这是作者自述。README 没有引用平台规则，也没有给出封号比例。README 没有写调用费用。二进制方式在运行时会下载无头浏览器。",
+        commit: "2026-12-12",
+        install_en: `# In a clone. Docker path from the README:
+docker compose -f docker/docker-compose.yml up -d
+
+# Binary path from the README, macOS Apple Silicon. Log in, then start the server:
+chmod +x xiaohongshu-login-darwin-arm64
+./xiaohongshu-login-darwin-arm64
+chmod +x xiaohongshu-mcp-darwin-arm64
+./xiaohongshu-mcp-darwin-arm64
+
+# Cursor .cursor/mcp.json from the README:
+{
+  "mcpServers": {
+    "xiaohongshu-mcp": {
+      "url": "http://localhost:18060/mcp",
+      "description": "小红书内容发布服务 - MCP Streamable HTTP"
+    }
+  }
+}`,
+        install_zh: `# 在克隆的仓库里。README 的 Docker 方式：
+docker compose -f docker/docker-compose.yml up -d
+
+# README 的二进制方式，以 macOS Apple Silicon 为例。先登录，再启动：
+chmod +x xiaohongshu-login-darwin-arm64
+./xiaohongshu-login-darwin-arm64
+chmod +x xiaohongshu-mcp-darwin-arm64
+./xiaohongshu-mcp-darwin-arm64
+
+# README 里的 Cursor .cursor/mcp.json：
+{
+  "mcpServers": {
+    "xiaohongshu-mcp": {
+      "url": "http://localhost:18060/mcp",
+      "description": "小红书内容发布服务 - MCP Streamable HTTP"
+    }
+  }
+}`,
       },
       {
-        q: "Do I need a Xiaohongshu cookie?",
-        a: "Not for this server. Data tools use an API key from the publisher. Utility tools that show the schema run without that key.",
+        id: "algovate/xhs-mcp",
+        fit_en: "QR login, then search, read, comment, publish, or delete a creator-center note.",
+        fit_zh: "扫码登录后搜索、阅读、评论、发布，或删除创作者中心的笔记。",
+        note_en:
+          "A Node rewrite of xpzouying/xiaohongshu-mcp. The README requires Node.js 20.19 or newer. The stdio client starts npx xhs-mcp mcp. From 0.8.16 it can read an existing cookie.",
+        note_zh:
+          "这是 xpzouying/xiaohongshu-mcp 的 Node 重构。README 要求 Node.js 20.19 或更高版本。stdio 客户端启动 npx xhs-mcp mcp。从 0.8.16 起可以读取已有 Cookie。",
+        posts_en: "Can publish. The MCP guide names xhs_publish_content, xhs_comment_on_note, and xhs_delete_note, plus search and read tools.",
+        posts_zh: "能发。MCP 指南列出 xhs_publish_content、xhs_comment_on_note 和 xhs_delete_note，同时可以搜索和阅读。",
+        access_en: "Needs a QR login. The guide says to call xhs_auth_qrcode and then xhs_auth_status. It can reuse a saved cookie.",
+        access_zh: "需要扫码登录。指南写先调用 xhs_auth_qrcode，再用 xhs_auth_status 核对。它可以复用已保存的 Cookie。",
+        risk_en:
+          "The README does not state a ban rate. Publish, comment, and delete run as the logged-in account. No call fee is stated. npm package xhs-mcp existed as 0.9.0 when checked.",
+        risk_zh:
+          "README 没有写封号比例。发布、评论和删除都用已登录账号执行。没有写调用费用。核定时 npm 上的 xhs-mcp 版本是 0.9.0。",
+        commit: "2026-12-10",
+        install_en: `# README quick start. Node.js 20.19 or newer:
+npx xhs-mcp browser
+npx xhs-mcp login --timeout 120
+npx xhs-mcp status
+
+# stdio client config from the README:
+{
+  "mcpServers": {
+    "xhs-mcp": {
+      "command": "npx",
+      "args": ["-y", "xhs-mcp", "mcp"]
+    }
+  }
+}`,
+        install_zh: `# README 的快速开始。需要 Node.js 20.19 或更高版本：
+npx xhs-mcp browser
+npx xhs-mcp login --timeout 120
+npx xhs-mcp status
+
+# README 的 stdio 客户端配置：
+{
+  "mcpServers": {
+    "xhs-mcp": {
+      "command": "npx",
+      "args": ["-y", "xhs-mcp", "mcp"]
+    }
+  }
+}`,
+      },
+      {
+        id: "siopenany/xiaohongshu-research-mcp",
+        fit_en: "Keyword note search, one note, and a short comment sample. No Xiaohongshu cookie.",
+        fit_zh: "按关键词搜笔记、读一条笔记和一小段评论。不使用小红书 Cookie。",
+        note_en:
+          "OpenAny publishes this server. It searches public note samples and does not post, like, or send messages. A missing note in the sample is not proof the note does not exist. Data tools need OPENANY_API_KEY. get_tool_info, get_workflow, and search_openany_capabilities do not.",
+        note_zh:
+          "这是 OpenAny 出品。它搜索公开笔记样本，不发帖、不点赞、不发私信。样本里没有某条笔记，不能说明那条笔记不存在。数据工具需要 OPENANY_API_KEY。get_tool_info、get_workflow 和 search_openany_capabilities 不需要。",
+        posts_en: "Read-only. The listing limits name publishing, likes, saves, and direct messages as out of scope. Tools are search_notes, get_note, and get_comments.",
+        posts_zh: "只读。条目限制写明不自动发帖、点赞、收藏或发私信。工具是 search_notes、get_note 和 get_comments。",
+        access_en: "No Xiaohongshu cookie. Data tools use OPENANY_API_KEY. The three utility tools run without that key.",
+        access_zh: "不需要小红书 Cookie。数据工具使用 OPENANY_API_KEY。三个辅助工具不需要这把密钥。",
+        risk_en:
+          "Requests are not made as your Xiaohongshu login, so the listing does not describe a platform-account ban. The package has no MCP subscription. Data tools are billed per OpenAny API call. Read get_tool_info for the current rate. This page does not copy a price.",
+        risk_zh:
+          "请求不使用你的小红书登录，条目因此没有写平台账号封号。开源包不收 MCP 订阅。数据工具按 OpenAny API 当次调用计费。当前费率用 get_tool_info 查看。本页不抄写价格。",
+        commit: "2026-12-10",
+        install_en: `{
+  "mcpServers": {
+    "xiaohongshu-research-mcp": {
+      "command": "npx",
+      "args": ["-y", "@openanysi/xiaohongshu-research-mcp"],
+      "env": { "OPENANY_API_KEY": "" }
+    }
+  }
+}`,
+        install_zh: `{
+  "mcpServers": {
+    "xiaohongshu-research-mcp": {
+      "command": "npx",
+      "args": ["-y", "@openanysi/xiaohongshu-research-mcp"],
+      "env": { "OPENANY_API_KEY": "" }
+    }
+  }
+}`,
+      },
+    ],
+    criteria_en: [
+      "A server that can publish is labeled as such. A read-only server is labeled the same way. Posting is not a reason to leave a maintained server off this page.",
+      "Login, cookies, account risk, and price are copied from the README or the listing. A missing ban rate or price stays unstated.",
+      "Install commands are copied from the README or the listing. Commit dates are the default-branch commit read on 2026-12-17.",
+      "The OpenAny server stays on the page and is labeled. It is not placed above the others because OpenAny published it.",
+    ],
+    criteria_zh: [
+      "能发布的服务器标明能发布。只读的服务器同样标明。能发帖不是把一台仍在维护的服务器移出本页的理由。",
+      "登录、Cookie、账号风险和价格都来自 README 或条目。README 没写封号比例或价格，本页就不补。",
+      "安装命令来自 README 或条目。提交日期是 2026-12-17 读到的默认分支提交。",
+      "OpenAny 出品的服务器留在本页并单独标注。不因为它是 OpenAny 出品就排到前面。",
+    ],
+    decision_en:
+      "To publish, comment, or like as your own account, use a server whose README says it logs in. xpzouying/xiaohongshu-mcp and xhs-mcp both name publish tools. To search a public sample without a Xiaohongshu cookie, use xiaohongshu-research-mcp. That row is OpenAny's own server. The list order is this comparison, not a rank.",
+    decision_zh:
+      "要用你自己的账号发笔记、评论或点赞，选 README 写明会登录的服务器。xpzouying/xiaohongshu-mcp 和 xhs-mcp 都写了发布工具。不想交出小红书 Cookie、只要公开样本时，用 xiaohongshu-research-mcp。那一行是 OpenAny 自己的服务器。这里的顺序是对照顺序，不是名次。",
+    faq_en: [
+      {
+        q: "Is there an official Xiaohongshu MCP for notes?",
+        a: "Not a public one for an external agent, as checked on 2026-12-17. The open platform documents OAuth login and basic profile data. An in-platform agent document mentions MCP plugins for cloud-hosted agents and does not give a Cursor URL. Whether a person can enable those plugins is unclear.",
+      },
+      {
+        q: "Which rows can post, and what is the account risk?",
+        a: "xpzouying/xiaohongshu-mcp and xhs-mcp can publish and need your login. Their READMEs do not give a ban rate. xiaohongshu-research-mcp is read-only, uses an API key, and does not take a Xiaohongshu cookie. Its data tools bill per call. The current rate is in get_tool_info, not on this page.",
       },
     ],
     faq_zh: [
       {
-        q: "它能发小红书吗？",
-        a: "不能。这里列出的服务器只读取公开笔记和评论样本。发帖、点赞和私信都不在范围内。",
+        q: "小红书有官方笔记 MCP 吗？",
+        a: "截至 2026-12-17，没有一份给外部 Agent 用的公开笔记 MCP。开放平台写的是 OAuth 登录和基本资料。站内智能体文档提到云端智能体的 MCP 插件，但没有 Cursor 地址。个人能否开通那些插件，并不清楚。",
       },
       {
-        q: "需要小红书 Cookie 吗？",
-        a: "这个服务器不需要。数据工具使用发布方的 API Key。只查看参数的工具可以不填密钥。",
+        q: "哪些能发帖，账号风险是什么？",
+        a: "xpzouying/xiaohongshu-mcp 和 xhs-mcp 能发布，并且需要你的登录。两份 README 都没有给出封号比例。xiaohongshu-research-mcp 只读，使用 API Key，不收小红书 Cookie。它的数据工具按次计费，当前费率在 get_tool_info，不在本页。",
       },
     ],
   },
@@ -231,54 +419,228 @@ export const COLLECTIONS: CollectionDef[] = [
   },
   {
     slug: "douyin-tiktok",
-    title_en: "Douyin and TikTok content research MCP servers",
-    title_zh: "抖音与 TikTok 内容研究 MCP",
+    title_en: "Douyin and TikTok MCP servers",
+    title_zh: "抖音与 TikTok MCP",
     lede_en:
-      "Use one server for Douyin video search and comments, and a different server for international TikTok. They read public samples. They do not post or download video files.",
-    lede_zh: "抖音和国际版 TikTok 是两个服务器。它们读取公开的视频和评论样本，不发帖，也不下载视频文件。",
-    card_en: "Search Douyin or international TikTok videos and read a comment sample.",
-    card_zh: "搜索抖音或 TikTok 国际版视频，并读取评论样本。",
-    updated: "2026-12-10",
+      "Douyin has an official MCP. The service-square document gives the SSE address https://open.douyin.com/sse and requires a token. Official capabilities need an application, and the document says review finishes within 5 business days. The join table lists mini apps for a personal subject and lists mobile and website apps on the enterprise row. It does not say a personal subject can open the app where this MCP lives, so whether an individual can use it is unclear. Last checked 2026-12-17.",
+    lede_zh:
+      "抖音有官方 MCP。服务广场文档给出的 SSE 地址是 https://open.douyin.com/sse，并且要求 token。官方能力要申请，文档写审批在 5 个工作日内完成。入驻表里个人主体对应小程序一类，移动应用和网站应用写在企业一行。表上没有写个人主体可以创建这个 MCP 所在的应用，所以个人能否使用并不清楚。最后核对 2026-12-17。",
+    card_en: "Compare Douyin's official MCP, self-hosted readers, and OpenAny's research servers.",
+    card_zh: "对照抖音官方 MCP、自建读取工具，和 OpenAny 的调研服务器。",
+    updated: "2026-12-17",
+    listed_order: true,
+    lead_links: [
+      {
+        href: "https://developer.open-douyin.com/docs/resource/zh-CN/dop/ability/mcp-service/mcp-service-desc",
+        label_en: "Douyin MCP service square",
+        label_zh: "抖音 MCP 服务广场",
+      },
+      {
+        href: "https://developer.open-douyin.com/docs/resource/zh-CN/developer/join/join-into-developer-platform",
+        label_en: "Douyin developer join rules",
+        label_zh: "抖音开放平台入驻",
+      },
+      {
+        href: "https://mcpcoverage.com/apps/douyin/",
+        label_en: "MCP Coverage: Douyin",
+        label_zh: "MCP 开放观察：抖音",
+      },
+    ],
+    detail_en:
+      "The service-square introduction names Douyin video search, image-text search, jump links, and the business task system. That page does not say video search is closed. MCP Coverage, with its own check date 2026-12-05, says video search is experimental and not offered publicly. The same page answers personal use with 仅企业, and describes the threshold as a business or sole proprietorship with a license and corporate-account verification. The join document also lists 个体工商户. In the table fetched on 2026-12-17, that row's cell for which apps it can create was empty, so this page does not say whether a sole proprietorship can create the mobile or website app. This page did not submit an application. A separate Douyin Open CLI is documented as a CLI and skill, not as this MCP. Its current command set was not re-run here. International TikTok is a different network and stays in its own row.",
+    detail_zh:
+      "服务广场的功能介绍写了抖音视频搜索、图文搜索、跳转链接和经营任务系统。该页没有写视频搜索是否关闭。MCP 开放观察自己的核对日期是 2026-12-05，它写视频搜索是实验能力、暂不对外；同一页把个人能否用答成「仅企业」，门槛写成企业或个体户，需要营业执照和对公验证。入驻文档另有个体工商户一行。2026-12-17 取到的表格里，这一行「支持创建应用」是空的，所以本页不判断个体户能否创建移动应用或网站应用。本页没有提交开通申请。抖音开放 CLI 的文档写的是 CLI 和 Skill，不是这个 MCP。这次没有重跑它的当前命令。TikTok 国际版是另一个网络，单独成行。",
     members: [
       {
-        id: "siopenany/douyin-content-research-mcp",
-        fit_en: "Douyin video search, one video's details, and a comment sample.",
-        fit_zh: "搜索抖音视频，读取一条视频的详情和评论样本。",
+        id: "evil0ctal/douyin-tiktok-download-api",
+        fit_en: "Self-host a reader for Douyin and TikTok posts, authors, and comments, and store media locally.",
+        fit_zh: "自建服务，读取抖音和 TikTok 的作品、作者和评论，并把媒体存到本机。",
         note_en:
-          "Searches Douyin videos, reads one video's details, and reads a comment sample. A missing video in the sample is not proof it does not exist. Data tools need an API key; the schema, workflow, and capability-search tools do not.",
+          "The Chinese README says the software is open source and free to run on your machine. MCP does not publish a post. Search is on the REST API, not in the ten MCP tools. v5 mints guest identities. A logged-in cookie is optional.",
         note_zh:
-          "搜索抖音视频，读取单条视频详情和评论样本。样本里没有某条视频，不能说明它不存在。数据工具需要 API Key；查看参数、任务指南和能力搜索不需要。",
+          "中文 README 写软件开源，在你自己的机器上运行，不收费。MCP 不投稿。搜索在 REST，不在这十个 MCP 工具里。v5 签发游客身份。已登录 Cookie 是可选的。",
+        posts_en: "Does not publish. download_media and transcribe_video write files on the operator's machine. The other tools read.",
+        posts_zh: "不投稿。download_media 和 transcribe_video 把文件写在运行者的机器上。其余工具是读取。",
+        access_en:
+          "Default v5 does not need your Douyin cookie. The MCP client needs a key created in the local console, sent as Authorization: Bearer. That key is not a Douyin open-platform token.",
+        access_zh:
+          "默认的 v5 不需要你的抖音 Cookie。MCP 客户端需要本机控制台签发的密钥，放在 Authorization: Bearer。这不是抖音开放平台的 token。",
+        risk_en:
+          "The Chinese README says importing a logged-in cookie is your own risk: platforms rarely ban an account for reading, but a ban cannot be ruled out. Guest identities do not use your Douyin account. The public demo is described as read-only and not a service to build on.",
+        risk_zh:
+          "中文 README 写：导入已登录 Cookie 的后果自行承担；各平台一般不会因为读取数据而封号，但不排除封号。游客身份不使用你的抖音账号。公开演示被写成只读，并写明不要拿它当正式服务。",
+        commit: "2026-12-06",
+        install_en: `# In a clone. Chinese README:
+docker compose -p dtk -f docker/compose.yml up -d
+
+# Claude Code example from the README. Create the key in the local console.
+# Do not paste a real key into a file.
+claude mcp add --transport http dtk http://127.0.0.1:8000/mcp/ \\
+  --header "Authorization: Bearer dtk_YOUR_API_KEY"`,
+        install_zh: `# 在克隆的仓库里。中文 README：
+docker compose -p dtk -f docker/compose.yml up -d
+
+# README 的 Claude Code 例子。密钥在本机控制台创建。
+# 不要把真密钥写进文件。
+claude mcp add --transport http dtk http://127.0.0.1:8000/mcp/ \\
+  --header "Authorization: Bearer dtk_YOUR_API_KEY"`,
+      },
+      {
+        id: "kuhakucai/douyin-mcp",
+        fit_en: "Read one logged-in Douyin creator account's visible metrics on your own computer.",
+        fit_zh: "在你自己的电脑上读取一个已登录抖音创作者账号的可见指标。",
+        note_en:
+          "Unofficial, and the README says so. It drives a dedicated Chrome profile, stores metrics in local SQLite, and can transcribe a soundtrack later. macOS or Windows, one account. The default branch last moved on 2026-07-29.",
+        note_zh:
+          "README 写明这是非官方工具。它使用专用 Chrome profile，把指标存进本机 SQLite，之后可以转写音轨。范围是 macOS 或 Windows、一个账号。默认分支最近一次提交是 2026-07-29。",
+        posts_en: "Does not publish. The tools checked on 2026-12-17 sync, compare, review, and optionally transcribe. No publish tool is in that list.",
+        posts_zh: "不发帖。2026-12-17 核对的工具是同步、对比、复盘，以及可选的音轨转写。列表里没有投稿工具。",
+        access_en: "Needs your Douyin account to scan a QR code in the project's Chrome. Cookies stay in that local profile. The README says the MCP does not return cookies to the agent.",
+        access_zh: "需要你的抖音账号在项目专用 Chrome 里扫码。Cookie 留在那个本机 profile。README 写 MCP 不把 Cookie 返回给 Agent。",
+        risk_en:
+          "The README says reading visible data in your own account may violate platform terms or trigger risk controls. It does not give a ban count. Confirm PLATFORM_COMPLIANCE.md before use. No call fee is stated. The license is AGPL-3.0.",
+        risk_zh:
+          "README 写即使只读取本人账号里可见的数据，也可能违反平台条款或触发风控。它没有给出封号次数。使用前要确认 PLATFORM_COMPLIANCE.md。没有写调用费用。许可证是 AGPL-3.0。",
+        commit: "2026-07-29",
+        install_en: `git clone https://github.com/Kuhakucai/douyin-mcp.git
+cd douyin-mcp
+bash ./easy-install.sh
+
+# Windows, from the README:
+# powershell -ExecutionPolicy Bypass -File .\\easy-install.ps1
+
+# init prints mcp_config. The source shape is:
+{
+  "mcpServers": {
+    "douyin-creator": {
+      "command": "<Python path printed by init>",
+      "args": ["-m", "douyin_creator_mcp.server"]
+    }
+  }
+}`,
+        install_zh: `git clone https://github.com/Kuhakucai/douyin-mcp.git
+cd douyin-mcp
+bash ./easy-install.sh
+
+# Windows，来自 README：
+# powershell -ExecutionPolicy Bypass -File .\\easy-install.ps1
+
+# init 会打印 mcp_config。源码里的结构是：
+{
+  "mcpServers": {
+    "douyin-creator": {
+      "command": "<init 打印的 Python 路径>",
+      "args": ["-m", "douyin_creator_mcp.server"]
+    }
+  }
+}`,
+      },
+      {
+        id: "siopenany/douyin-content-research-mcp",
+        fit_en: "Search Douyin videos and read one video plus a comment sample. No Douyin cookie.",
+        fit_zh: "搜索抖音视频，读取一条视频和评论样本。不使用抖音 Cookie。",
+        note_en:
+          "OpenAny publishes this server. It searches video records and comment samples. A missing video in the sample is not proof it does not exist. Data tools need OPENANY_API_KEY. get_tool_info, get_workflow, and search_openany_capabilities do not.",
+        note_zh:
+          "这是 OpenAny 出品。它搜索视频记录和评论样本。样本里没有某条视频，不能说明它不存在。数据工具需要 OPENANY_API_KEY。get_tool_info、get_workflow 和 search_openany_capabilities 不需要。",
+        posts_en: "Read-only. The tool list is search_videos, get_video, and get_video_comments. It does not publish or download a video file.",
+        posts_zh: "只读。工具是 search_videos、get_video 和 get_video_comments。它不投稿，也不下载视频文件。",
+        access_en: "No Douyin cookie. Data tools use OPENANY_API_KEY. The utility tools run without that key.",
+        access_zh: "不需要抖音 Cookie。数据工具使用 OPENANY_API_KEY。辅助工具不需要这把密钥。",
+        risk_en:
+          "Requests are not made as your Douyin login, so the listing does not describe a platform-account ban. Data tools bill per OpenAny API call. Read get_tool_info for the current rate. This page does not copy a price.",
+        risk_zh:
+          "请求不使用你的抖音登录，条目因此没有写平台账号封号。数据工具按 OpenAny API 当次调用计费。当前费率用 get_tool_info 查看。本页不抄写价格。",
+        commit: "2026-12-10",
+        install_en: `{
+  "mcpServers": {
+    "douyin-content-research-mcp": {
+      "command": "npx",
+      "args": ["-y", "@openanysi/douyin-content-research-mcp"],
+      "env": { "OPENANY_API_KEY": "" }
+    }
+  }
+}`,
+        install_zh: `{
+  "mcpServers": {
+    "douyin-content-research-mcp": {
+      "command": "npx",
+      "args": ["-y", "@openanysi/douyin-content-research-mcp"],
+      "env": { "OPENANY_API_KEY": "" }
+    }
+  }
+}`,
       },
       {
         id: "siopenany/tiktok-content-research-mcp",
-        fit_en: "International TikTok video search and comment samples.",
-        fit_zh: "搜索 TikTok 国际版视频并读取评论样本。",
+        fit_en: "International TikTok search and comment samples. This row is not Douyin.",
+        fit_zh: "搜索 TikTok 国际版并读取评论样本。这一行不是抖音。",
         note_en:
-          "Searches international TikTok videos and reads comment samples. It is not the Douyin server and it does not cover TikTok Shop. Data tools need an API key; the utility tools do not.",
+          "OpenAny publishes this server. It reads international TikTok, not Douyin, and it does not cover TikTok Shop. Data tools need OPENANY_API_KEY. The utility tools do not.",
         note_zh:
-          "搜索 TikTok 国际版视频并读取评论样本。它不是抖音服务器，也不覆盖 TikTok Shop。数据工具需要 API Key；工具信息不需要。",
+          "这是 OpenAny 出品。它读 TikTok 国际版，不是抖音，也不覆盖 TikTok Shop。数据工具需要 OPENANY_API_KEY。辅助工具不需要。",
+        posts_en: "Read-only. Tools are search_videos and get_video_comments. It does not publish or download a video file.",
+        posts_zh: "只读。工具是 search_videos 和 get_video_comments。它不投稿，也不下载视频文件。",
+        access_en: "No TikTok cookie. Data tools use OPENANY_API_KEY.",
+        access_zh: "不需要 TikTok Cookie。数据工具使用 OPENANY_API_KEY。",
+        risk_en:
+          "The listing does not describe a platform-account ban. Data tools bill per OpenAny API call. Read get_tool_info for the current rate. This page does not copy a price.",
+        risk_zh: "条目没有写平台账号封号。数据工具按 OpenAny API 当次调用计费。当前费率用 get_tool_info 查看。本页不抄写价格。",
+        commit: "2026-12-10",
+        install_en: `{
+  "mcpServers": {
+    "tiktok-content-research-mcp": {
+      "command": "npx",
+      "args": ["-y", "@openanysi/tiktok-content-research-mcp"],
+      "env": { "OPENANY_API_KEY": "" }
+    }
+  }
+}`,
+        install_zh: `{
+  "mcpServers": {
+    "tiktok-content-research-mcp": {
+      "command": "npx",
+      "args": ["-y", "@openanysi/tiktok-content-research-mcp"],
+      "env": { "OPENANY_API_KEY": "" }
+    }
+  }
+}`,
       },
     ],
-    criteria_en: criteriaEn,
-    criteria_zh: criteriaZh,
+    criteria_en: [
+      "A server that can publish is labeled as such. A read-only server is labeled the same way. Posting is not a reason to leave a maintained server off this page.",
+      "Login, cookies, account risk, and price are copied from the README or the listing. A missing ban rate or price stays unstated.",
+      "Install commands are copied from the README or the listing. Commit dates are the default-branch commit read on 2026-12-17.",
+      "OpenAny's servers stay on the page and are labeled. They are not placed above the others because OpenAny published them.",
+    ],
+    criteria_zh: [
+      "能发布的服务器标明能发布。只读的服务器同样标明。能发帖不是把一台仍在维护的服务器移出本页的理由。",
+      "登录、Cookie、账号风险和价格都来自 README 或条目。README 没写封号比例或价格，本页就不补。",
+      "安装命令来自 README 或条目。提交日期是 2026-12-17 读到的默认分支提交。",
+      "OpenAny 出品的服务器留在本页并单独标注。不因为它是 OpenAny 出品就排到前面。",
+    ],
+    decision_en:
+      "For a self-hosted Douyin and TikTok reader, start with Douyin_TikTok_Download_API. Its MCP tools do not publish. For your own creator-center metrics, douyin-mcp needs a QR login and states a platform-risk warning. For a Douyin search without your cookie, use douyin-content-research-mcp. tiktok-content-research-mcp is international TikTok, not Douyin. Both of those are OpenAny's own servers. The list order is this comparison, not a rank.",
+    decision_zh:
+      "要在自己的机器上读抖音和 TikTok，从 Douyin_TikTok_Download_API 开始。它的 MCP 工具不投稿。要读你自己的创作者中心指标，用 douyin-mcp，它需要扫码，并写了平台风险。不想交出抖音 Cookie 时，用 douyin-content-research-mcp。tiktok-content-research-mcp 是 TikTok 国际版，不是抖音。后两台是 OpenAny 自己的服务器。这里的顺序是对照顺序，不是名次。",
     faq_en: [
       {
-        q: "Is Douyin the same server as TikTok?",
-        a: "No. douyin-content-research-mcp reads Douyin. tiktok-content-research-mcp reads international TikTok. TikTok Shop is a third package.",
+        q: "Can an individual use Douyin's official MCP?",
+        a: "Unclear from the pages checked on 2026-12-17. The MCP lives under a mobile or website app. The join table lists those apps on the enterprise row and lists mini apps for a personal subject. It does not say a personal subject can create the mobile or website app. The sole-proprietorship cell for creatable apps was empty in that table. MCP Coverage's Douyin page, dated 2026-12-05, answers personal use with 仅企业 and describes a business or sole proprietorship with a license and corporate-account verification. This page did not submit an application.",
       },
       {
-        q: "Can these download or post videos?",
-        a: "No. The tool lists are search, video details, and comments. They do not publish posts or save video files.",
+        q: "Which rows post, download, or stay read-only?",
+        a: "None of the rows publish a Douyin post. Douyin_TikTok_Download_API can store media on your machine. douyin-mcp reads one creator account after QR login and warns about platform risk. The two OpenAny servers are read-only, use an API key, and bill data tools per call. The current rate is in get_tool_info.",
       },
     ],
     faq_zh: [
       {
-        q: "抖音和 TikTok 是同一个服务器吗？",
-        a: "不是。douyin-content-research-mcp 读抖音。tiktok-content-research-mcp 读 TikTok 国际版。TikTok Shop 是另一个包。",
+        q: "个人能用抖音官方 MCP 吗？",
+        a: "按 2026-12-17 核对的页面，并不清楚。这个 MCP 在移动应用或网站应用里。入驻表把这两类应用写在企业一行，个人一行写的是小程序一类。表上没有写个人可以创建移动应用或网站应用。个体工商户那一格在取到的表格里是空的。MCP 开放观察的抖音页（它自己的日期是 2026-12-05）把个人能否用答成「仅企业」，门槛写成企业或个体户加营业执照和对公验证。本页没有提交开通申请。",
       },
       {
-        q: "能下载或发布视频吗？",
-        a: "不能。工具是搜索、视频详情和评论。它们不发帖，也不保存视频文件。",
+        q: "哪些会发帖、下载，或保持只读？",
+        a: "本页没有一行会向抖音投稿。Douyin_TikTok_Download_API 可以把媒体存到你的机器。douyin-mcp 在扫码后读取一个创作者账号，并写了平台风险。两台 OpenAny 服务器只读，使用 API Key，数据工具按次计费。当前费率在 get_tool_info。",
       },
     ],
   },
