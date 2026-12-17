@@ -447,9 +447,9 @@ npx xhs-mcp status
       },
     ],
     detail_en:
-      "The service-square introduction names Douyin video search, image-text search, jump links, and the business task system. That page does not say video search is closed. MCP Coverage says video search is experimental and not offered publicly, and labels personal use as enterprise-scoped, with its own check date 2026-12-05. This page did not submit an application, so those two public pages are both cited and the gap is left open. A separate Douyin Open CLI is documented as a CLI and skill, not as this MCP. Its current command set was not re-run here. International TikTok is a different network and stays in its own row.",
+      "The service-square introduction names Douyin video search, image-text search, jump links, and the business task system. That page does not say video search is closed. MCP Coverage, with its own check date 2026-12-05, says video search is experimental and not offered publicly. The same page answers personal use with 仅企业, and describes the threshold as a business or sole proprietorship with a license and corporate-account verification. The join document also lists 个体工商户. In the table fetched on 2026-12-17, that row's cell for which apps it can create was empty, so this page does not say whether a sole proprietorship can create the mobile or website app. This page did not submit an application. A separate Douyin Open CLI is documented as a CLI and skill, not as this MCP. Its current command set was not re-run here. International TikTok is a different network and stays in its own row.",
     detail_zh:
-      "服务广场的功能介绍写了抖音视频搜索、图文搜索、跳转链接和经营任务系统。该页没有写视频搜索是否关闭。MCP 开放观察写视频搜索是实验能力、暂不对外，并把个人能否用标成企业范围，它自己的核对日期是 2026-12-05。本页没有提交开通申请，所以两份公开页面都列在这里，差异保持原样。抖音开放 CLI 的文档写的是 CLI 和 Skill，不是这个 MCP。这次没有重跑它的当前命令。TikTok 国际版是另一个网络，单独成行。",
+      "服务广场的功能介绍写了抖音视频搜索、图文搜索、跳转链接和经营任务系统。该页没有写视频搜索是否关闭。MCP 开放观察自己的核对日期是 2026-12-05，它写视频搜索是实验能力、暂不对外；同一页把个人能否用答成「仅企业」，门槛写成企业或个体户，需要营业执照和对公验证。入驻文档另有个体工商户一行。2026-12-17 取到的表格里，这一行「支持创建应用」是空的，所以本页不判断个体户能否创建移动应用或网站应用。本页没有提交开通申请。抖音开放 CLI 的文档写的是 CLI 和 Skill，不是这个 MCP。这次没有重跑它的当前命令。TikTok 国际版是另一个网络，单独成行。",
     members: [
       {
         id: "evil0ctal/douyin-tiktok-download-api",
@@ -626,7 +626,7 @@ bash ./easy-install.sh
     faq_en: [
       {
         q: "Can an individual use Douyin's official MCP?",
-        a: "Unclear from the pages checked on 2026-12-17. The MCP lives under a mobile or website app. The join table lists those apps on the enterprise row and lists mini apps for a personal subject. It does not say a personal subject can create the mobile or website app. MCP Coverage labels personal use as enterprise-scoped. This page did not submit an application.",
+        a: "Unclear from the pages checked on 2026-12-17. The MCP lives under a mobile or website app. The join table lists those apps on the enterprise row and lists mini apps for a personal subject. It does not say a personal subject can create the mobile or website app. The sole-proprietorship cell for creatable apps was empty in that table. MCP Coverage's Douyin page, dated 2026-12-05, answers personal use with 仅企业 and describes a business or sole proprietorship with a license and corporate-account verification. This page did not submit an application.",
       },
       {
         q: "Which rows post, download, or stay read-only?",
@@ -636,7 +636,7 @@ bash ./easy-install.sh
     faq_zh: [
       {
         q: "个人能用抖音官方 MCP 吗？",
-        a: "按 2026-12-17 核对的页面，并不清楚。这个 MCP 在移动应用或网站应用里。入驻表把这两类应用写在企业一行，个人一行写的是小程序一类。表上没有写个人可以创建移动应用或网站应用。MCP 开放观察把个人使用标成企业范围。本页没有提交开通申请。",
+        a: "按 2026-12-17 核对的页面，并不清楚。这个 MCP 在移动应用或网站应用里。入驻表把这两类应用写在企业一行，个人一行写的是小程序一类。表上没有写个人可以创建移动应用或网站应用。个体工商户那一格在取到的表格里是空的。MCP 开放观察的抖音页（它自己的日期是 2026-12-05）把个人能否用答成「仅企业」，门槛写成企业或个体户加营业执照和对公验证。本页没有提交开通申请。",
       },
       {
         q: "哪些会发帖、下载，或保持只读？",
