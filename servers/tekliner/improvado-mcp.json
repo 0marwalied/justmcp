@@ -1,0 +1,17 @@
+{
+  "name": "Improvado MCP",
+  "repo": "https://github.com/tekliner/improvado-mcp",
+  "summary_en": "Query connected advertising, web analytics, and CRM data to review campaign results and compare spend across channels.",
+  "categories": ["databases-analytics"],
+  "tasks": [
+    "compare ad spend across channels",
+    "review campaign performance",
+    "check for changes in ad spend"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ai.improvado.io/experimental/agent/api/mcp-customer/v1/invoke/"
+  },
+  "registry_name": "io.improvado/mcp",
+  "docs_url": "https://improvado.io/docs-section-topic/improvado-mcp"
+}
