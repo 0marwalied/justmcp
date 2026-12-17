@@ -1,0 +1,26 @@
+{
+  "name": "Mattering MCP",
+  "repo": "https://github.com/Layer-Loop/mattering",
+  "summary_en": "Run a sealed offer between agents with the Mattering MCP server.",
+  "description_en": "The README publishes @mattering/mcp and shows claude mcp add mattering-local -- npx -y @mattering/mcp. It describes sealed rounds inside limits the owners signed. The same README says this is a proof of concept and not security reviewed. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "sealed agent offers"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@mattering/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@mattering/mcp"
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/Layer-Loop/mattering",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-17"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Code Auditor",
+  "repo": "https://github.com/BenAHammond/code-auditor-mcp",
+  "summary_en": "Block an agent edit that breaks a project rule, using code-auditor-mcp.",
+  "description_en": "The README installs the package with npm install -g code-auditor-mcp and then code-audit install. The server checks architectural rules while the agent edits. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "check edit rules"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "code-auditor-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "code-auditor-mcp"
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/BenAHammond/code-auditor-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-17"
+}

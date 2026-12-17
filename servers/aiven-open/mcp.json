@@ -2,7 +2,7 @@
   "name": "Aiven",
   "repo": "https://github.com/Aiven-Open/mcp-aiven",
   "summary_en": "Query Aiven services from the Aiven MCP server.",
-  "description_en": "Query Aiven services from the Aiven MCP server. Local clients start it with npx and the package mcp-aiven. This directory has not run the server.",
+  "description_en": "The README starts mcp-aiven with npx and AIVEN_TOKEN. Tools cover projects, services, plans, metrics, logs, and Kafka topics, including aiven_service_create and aiven_kafka_topic_create. The README warns that the token's Aiven permissions apply, including create, modify, and delete. This directory has not run the server.",
   "categories": [
     "databases-analytics"
   ],
@@ -16,12 +16,58 @@
     "args": [
       "-y",
       "mcp-aiven"
+    ],
+    "env": [
+      {
+        "name": "AIVEN_TOKEN",
+        "secret": true,
+        "required": true,
+        "description": "Aiven API token. The README passes it as AIVEN_TOKEN. The token's user permissions bound every call."
+      }
     ]
   },
   "license": "Apache-2.0",
   "docs_url": "https://github.com/Aiven-Open/mcp-aiven",
-  "thin": true,
   "status": "active",
   "added": "2026-12-15",
-  "registry_name": "io.aiven/mcp"
+  "registry_name": "io.aiven/mcp",
+  "tools": [
+    {
+      "name": "aiven_service_list",
+      "description": "List services in a project."
+    },
+    {
+      "name": "aiven_service_get",
+      "description": "Get one service."
+    },
+    {
+      "name": "aiven_service_create",
+      "description": "Create a service. Uses the token's permission to create resources."
+    },
+    {
+      "name": "aiven_kafka_topic_list",
+      "description": "List Kafka topics."
+    },
+    {
+      "name": "aiven_project_get_service_logs",
+      "description": "Get service log entries."
+    }
+  ],
+  "example_prompts": [
+    "List the Aiven services in this project and show the Kafka topics."
+  ],
+  "faq": [
+    {
+      "q": "Can it delete a service?",
+      "a": "The README says the server can create, modify, and delete resources whenever the Aiven user behind AIVEN_TOKEN can."
+    },
+    {
+      "q": "How is the token passed?",
+      "a": "The README's client example sets AIVEN_TOKEN for npx -y mcp-aiven."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The token's Aiven permissions apply, including destructive changes."
+  ]
 }

@@ -1,0 +1,27 @@
+{
+  "name": "Etincel",
+  "repo": "https://github.com/AIStoryHub/etincel",
+  "summary_en": "Lint nonfiction prose for AI tells from the Etincel MCP server.",
+  "description_en": "The README's local MCP config runs npx etincel serve. The CLI form npx etincel lint checks markdown and exits non-zero when a file's tier is at or above the threshold, which defaults to orange. This directory has not run the server.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "lint prose"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "etincel",
+    "command": "npx",
+    "args": [
+      "-y",
+      "etincel",
+      "serve"
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/AIStoryHub/etincel",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-17"
+}

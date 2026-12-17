@@ -2,7 +2,7 @@
   "name": "Safari MCP",
   "repo": "https://github.com/achiya-automation/safari-mcp",
   "summary_en": "Control the logged-in Safari browser on macOS, without launching a separate Chrome instance.",
-  "description_en": "Control the logged-in Safari browser on macOS, without launching a separate Chrome instance. Local clients start it with npx and the package safari-mcp. This directory has not run the server.",
+  "description_en": "The README starts safari-mcp with npx safari-mcp on macOS and drives the installed Safari, including its logged-in sessions. safari_snapshot returns element refs. safari_click, safari_fill, and safari_type_text act on those refs. A snapshot can be filtered with find or interactiveOnly, and long pages can be written to a private file. This directory has not run the server.",
   "categories": [
     "browser-automation"
   ],
@@ -20,8 +20,46 @@
   },
   "license": "MIT",
   "docs_url": "https://github.com/achiya-automation/safari-mcp",
-  "thin": true,
   "status": "active",
   "added": "2026-12-15",
-  "registry_name": "io.github.achiya-automation/safari-mcp"
+  "registry_name": "io.github.achiya-automation/safari-mcp",
+  "tools": [
+    {
+      "name": "safari_snapshot",
+      "description": "Return the page structure and element refs. find and interactiveOnly shorten it."
+    },
+    {
+      "name": "safari_click",
+      "description": "Click a ref, selector, or text. Waits up to 3 seconds for a selector or text."
+    },
+    {
+      "name": "safari_fill",
+      "description": "Fill a field. The README groups this with the tools that wait for a selector."
+    },
+    {
+      "name": "safari_type_text",
+      "description": "Type text. A ref is not waited for; it names an element from one snapshot."
+    },
+    {
+      "name": "safari_read_page",
+      "description": "Read page text, 20,000 characters at a time, with an offset for the next part."
+    }
+  ],
+  "example_prompts": [
+    "Open Safari, snapshot the page, and click the Sign in control."
+  ],
+  "faq": [
+    {
+      "q": "Does it launch a separate browser?",
+      "a": "No. The README says it drives the Safari already installed on the Mac, including logged-in sessions."
+    },
+    {
+      "q": "How do long pages come back?",
+      "a": "safari_read_page returns 20,000 characters and an offset. toFile writes the full reply under ~/.safari-mcp/output and returns the path."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "macOS only. The tools act on the local Safari profile, including sites that profile is signed into."
+  ]
 }

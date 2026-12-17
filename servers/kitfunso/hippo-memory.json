@@ -1,0 +1,25 @@
+{
+  "name": "Hippo Memory",
+  "repo": "https://github.com/kitfunso/hippo-memory",
+  "summary_en": "Store notes a coding agent should remember, and read them from hippo mcp.",
+  "description_en": "The README installs the CLI with npm install -g hippo-memory. hippo init writes the MCP entry for the agents it detects. Any other client runs hippo mcp, which the README says exposes 13 tools. The graph lives in the project. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "agent memory"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "hippo-memory",
+    "command": "hippo",
+    "args": [
+      "mcp"
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/kitfunso/hippo-memory",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-17"
+}

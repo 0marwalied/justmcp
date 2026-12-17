@@ -1,0 +1,44 @@
+{
+  "name": "Argent",
+  "repo": "https://github.com/software-mansion/argent",
+  "summary_en": "Tap, replay, and profile a mobile or web app from a coding agent.",
+  "description_en": "The README installs Argent with npx argent@latest init. It drives taps, swipes, typing, and hardware buttons, records a sequence and replays it, compares screenshots, and profiles with Hermes, React DevTools, Instruments, or Perfetto. It names React Native, Expo, and Flutter among supported frameworks. The source is Apache-2.0. The README says the per-platform simulator binaries are separately licensed. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "app UI checks"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "argent",
+    "command": "npx",
+    "args": [
+      "-y",
+      "argent@latest",
+      "init"
+    ]
+  },
+  "example_prompts": [
+    "What can Argent do?",
+    "Replay the last recorded sequence and tell me if the screen matches the baseline."
+  ],
+  "faq": [
+    {
+      "q": "How is it installed?",
+      "a": "The README's install line is npx argent@latest init. pnpm users run pnpm dlx argent@latest init."
+    },
+    {
+      "q": "How is telemetry turned off?",
+      "a": "The README says telemetry is on by default and argent telemetry disable turns it off."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Source code is Apache-2.0. The README says the bundled simulator binaries have a separate license and may not be redistributed."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/software-mansion/argent",
+  "status": "active",
+  "added": "2026-12-17"
+}

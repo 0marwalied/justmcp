@@ -1,0 +1,77 @@
+{
+  "name": "Apideck MCP",
+  "repo": "https://github.com/apideck-libraries/mcp",
+  "summary_en": "Call Apideck accounting, HR, CRM, and file connectors from one MCP server.",
+  "description_en": "The README starts the local server with npx -y @apideck/mcp start and requires APIDECK_API_KEY, APIDECK_CONSUMER_ID, and APIDECK_APP_ID. Dynamic mode is the default and exposes four meta-tools, including list_tools. Code mode exposes apideck_search and apideck_run. The official registry name in the README badge is com.apideck/mcp. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "unified API calls"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@apideck/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@apideck/mcp",
+      "start"
+    ],
+    "env": [
+      {
+        "name": "APIDECK_API_KEY",
+        "secret": true,
+        "required": true,
+        "description": "Apideck API key. The README marks it required for the local server."
+      },
+      {
+        "name": "APIDECK_CONSUMER_ID",
+        "required": true,
+        "description": "Consumer id sent with Apideck calls. The README includes it in the local config."
+      },
+      {
+        "name": "APIDECK_APP_ID",
+        "required": true,
+        "description": "Apideck app id. The README includes it in the local config."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_tools",
+      "description": "Dynamic mode. Lists domains or searches tool names, such as invoices."
+    },
+    {
+      "name": "apideck_search",
+      "description": "Code mode. The README pairs this with apideck_run for programmatic endpoint calls."
+    },
+    {
+      "name": "apideck_run",
+      "description": "Code mode. Runs an endpoint the agent selected."
+    }
+  ],
+  "example_prompts": [
+    "List Apideck tools for invoices.",
+    "Search accounting connectors and add an invoice."
+  ],
+  "faq": [
+    {
+      "q": "Which mode is the default?",
+      "a": "The README's table says dynamic mode is the default and exposes four meta-tools. Code mode exposes apideck_search and apideck_run."
+    },
+    {
+      "q": "Can the agent switch consumer per call?",
+      "a": "Only when identity is unlocked. The README says --lock-identity pins the consumer and service from the boot environment."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Consumer-scoped endpoints need a consumer id or they return Apideck's consumer-required error."
+  ],
+  "license": "MIT",
+  "registry_name": "com.apideck/mcp",
+  "docs_url": "https://github.com/apideck-libraries/mcp",
+  "status": "active",
+  "added": "2026-12-17"
+}

@@ -16,10 +16,55 @@
     "args": [
       "-y",
       "@kaiva/postgres-mcp"
+    ],
+    "env": [
+      {
+        "name": "DATABASE_URL",
+        "secret": true,
+        "description": "PostgreSQL URL. The README also accepts the URL as the first argument to npx."
+      }
     ]
   },
   "registry_name": "ai.kaiv/postgres",
-  "thin": true,
   "status": "active",
-  "added": "2026-12-07"
+  "added": "2026-12-07",
+  "description_en": "The README starts @kaiva/postgres-mcp with npx and a PostgreSQL URL, or DATABASE_URL. query runs one read-only statement and returns at most 1,000 rows by default, inside a read-only transaction that is rolled back. list_tables, describe_table, and database_health are the other tools. A superuser login to a remote database is refused unless --allow-superuser is set. This directory has not run the server.",
+  "license": "MIT",
+  "docs_url": "https://github.com/ai-kaiva/postgres-mcp",
+  "tools": [
+    {
+      "name": "query",
+      "description": "Run one read-only statement and return rows as JSON. Default cap is 1,000 rows."
+    },
+    {
+      "name": "list_tables",
+      "description": "List tables and views this login can read, with estimated row counts."
+    },
+    {
+      "name": "describe_table",
+      "description": "Columns, keys, indexes, and tables that reference one table."
+    },
+    {
+      "name": "database_health",
+      "description": "Largest tables, unused indexes, and cache hit rate from fixed read-only SQL."
+    }
+  ],
+  "example_prompts": [
+    "List the tables in this database and describe the orders table."
+  ],
+  "faq": [
+    {
+      "q": "Can a query write?",
+      "a": "The README checks the SQL first, runs it in a READ ONLY transaction, and always rolls the transaction back."
+    },
+    {
+      "q": "How many rows come back?",
+      "a": "The default is 1,000. --max-rows changes it between 1 and 10,000. The result says when more rows exist."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Anything the login can read, the agent can read. The README recommends a login that cannot write.",
+    "A superuser login to a database on another machine is refused unless --allow-superuser is set."
+  ]
 }

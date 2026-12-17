@@ -1,6 +1,6 @@
 {
   "name": "Ankra",
-  "repo": "https://github.com/ankraio/cursor-plugin",
+  "repo": "https://github.com/ankraio/agent-plugins",
   "summary_en": "Read deploy and operate Kubernetes: clusters, stacks, apps, logs, metrics and security, with OAuth.",
   "categories": [
     "developer-tools"

@@ -1,0 +1,42 @@
+{
+  "name": "agnt",
+  "repo": "https://github.com/standardbeagle/agnt",
+  "summary_en": "Show a coding agent the live page, its errors, and the dev-server output.",
+  "description_en": "The README runs a local proxy with npx -y @standardbeagle/agnt. You open the app through that proxy. Claude Code, Codex, and opencode receive the tools for the session. Other tools need the registration step the README calls wrap your AI coding tool. A layout check names each problem and a suggested fix. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "live page check"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@standardbeagle/agnt",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@standardbeagle/agnt"
+    ]
+  },
+  "example_prompts": [
+    "Check this page for layout problems."
+  ],
+  "faq": [
+    {
+      "q": "Does it edit the app by itself?",
+      "a": "The README says agnt shows the page, errors, network traffic, and build output to the coding tool. The coding tool makes the edits."
+    },
+    {
+      "q": "How does a client other than Claude Code get the tools?",
+      "a": "The README says Claude Code, Codex, and opencode are wired for the session. Other tools use the wrap step, or npx -y @standardbeagle/agnt init."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The page has to be opened through the local proxy or the tools have nothing live to read."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/standardbeagle/agnt",
+  "status": "active",
+  "added": "2026-12-17"
+}

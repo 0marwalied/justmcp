@@ -1,0 +1,43 @@
+{
+  "name": "mcp-email-server",
+  "repo": "https://github.com/Wh1isper/mcp-email-server",
+  "summary_en": "Read, search, and send mail from IMAP and SMTP accounts in an MCP client.",
+  "description_en": "The README adds accounts in a local UI started with uvx mcp-email-server@latest ui, then connects the client to uvx mcp-email-server@latest stdio. It supports several inboxes, attachments, drafts, and threaded SMTP replies. Writes and recipients can be limited per account. Account credentials stay in the local UI or keychain, not in MCP tool arguments. This directory has not run the server.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "read and send email"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-email-server",
+    "command": "uvx",
+    "args": [
+      "mcp-email-server@latest",
+      "stdio"
+    ]
+  },
+  "example_prompts": [
+    "List my email accounts and show recent messages."
+  ],
+  "faq": [
+    {
+      "q": "Where are account passwords stored?",
+      "a": "The README says the local UI stores managed credentials in the macOS Keychain, or in hardened local SQLite on Windows and Linux. MCP does not expose account-management tools."
+    },
+    {
+      "q": "How is sending limited?",
+      "a": "Sending needs an SMTP-enabled account with the send grant, and an allowed recipient set in Settings, Access and safety."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Outlook and Microsoft 365 need OAuth2 for IMAP, according to the README.",
+    "The README says MCP does not expose email credentials."
+  ],
+  "license": "BSD-3-Clause",
+  "docs_url": "https://github.com/Wh1isper/mcp-email-server",
+  "status": "active",
+  "added": "2026-12-17"
+}

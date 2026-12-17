@@ -2,7 +2,7 @@
   "name": "mcp-server-chart",
   "repo": "https://github.com/antvis/mcp-server-chart",
   "summary_en": "Generate AntV charts from an MCP client.",
-  "description_en": "Generate AntV charts from an MCP client. The README starts it with npx and the package @antv/mcp-server-chart. This directory has not run the server.",
+  "description_en": "The README starts @antv/mcp-server-chart with npx and lists a generate tool per chart type, including line, bar, pie, sankey, and mind map. DISABLED_TOOLS turns named tools off. VIS_REQUEST_SERVER points at a private GPT-Vis-SSR renderer. SERVICE_ID stores chart records. Geographic map tools are not in the private renderer. This directory has not run the server.",
   "categories": [
     "media-food-hobby"
   ],
@@ -16,11 +16,61 @@
     "args": [
       "-y",
       "@antv/mcp-server-chart"
+    ],
+    "env": [
+      {
+        "name": "DISABLED_TOOLS",
+        "description": "Comma-separated tool names to hide. The README example is generate_fishbone_diagram,generate_mind_map."
+      },
+      {
+        "name": "VIS_REQUEST_SERVER",
+        "description": "Optional URL of a private GPT-Vis-SSR renderer. Geographic map tools are not supported there."
+      },
+      {
+        "name": "SERVICE_ID",
+        "description": "Optional service id for viewing chart records. The README says it is generated in the Alipay mini program."
+      }
     ]
   },
   "docs_url": "https://github.com/antvis/mcp-server-chart",
-  "thin": true,
   "status": "active",
   "added": "2026-12-16",
-  "license": "MIT"
+  "license": "MIT",
+  "tools": [
+    {
+      "name": "generate_line_chart",
+      "description": "Line chart for a trend over a continuous variable."
+    },
+    {
+      "name": "generate_bar_chart",
+      "description": "Bar chart for comparing categories."
+    },
+    {
+      "name": "generate_pie_chart",
+      "description": "Pie chart for parts of a whole."
+    },
+    {
+      "name": "generate_mind_map",
+      "description": "Mind map for a hierarchy. Can be disabled with DISABLED_TOOLS."
+    }
+  ],
+  "example_prompts": [
+    "Generate a line chart of monthly values from this table.",
+    "Turn this outline into a mind map."
+  ],
+  "faq": [
+    {
+      "q": "How do I hide a chart type?",
+      "a": "Set DISABLED_TOOLS to a comma-separated list of tool names. The README example disables generate_fishbone_diagram and generate_mind_map."
+    },
+    {
+      "q": "Can a private renderer draw maps?",
+      "a": "No. The README says the private GPT-Vis-SSR deployment does not support geographic-district-map, geographic-path-map, or geographic-pin-map."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Without VIS_REQUEST_SERVER, chart rendering uses the service the package calls. A private renderer skips the geographic map tools."
+  ],
+  "registry_name": "io.github.antvis/mcp-server-chart"
 }
