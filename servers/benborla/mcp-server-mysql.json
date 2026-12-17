@@ -81,5 +81,6 @@
   "limits_en": [
     "JustMCP has not run this server.",
     "Writes stay off until the matching ALLOW_INSERT_OPERATION, ALLOW_UPDATE_OPERATION, or ALLOW_DELETE_OPERATION flag is true."
-  ]
+  ],
+  "thin": true
 }
