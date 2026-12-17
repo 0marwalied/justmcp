@@ -1,0 +1,242 @@
+---
+import Base from "../layouts/Base.astro";
+import { compactJsonLd, faqJsonLd } from "../lib/jsonld.ts";
+import { submitDirectoriesPath, withLocale } from "../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+
+const locale = "en" as const;
+const path = submitDirectoriesPath();
+const checked = "17 December 2026";
+const title = "Where to submit an MCP server (December 2026)";
+const description =
+  "Checked 17 December 2026. Which directories still take an MCP server, how each one accepts it, and what you can filter by.";
+const faqs = [
+  {
+    q: "Where can I submit an MCP server in December 2026?",
+    a: "On 17 December 2026, the official MCP Registry, Glama, mcp.so, MCP Market, MCP Hunter, MCP.Directory, and mcpservers.org each had a public way to add a server. PulseMCP's submit page said submissions and edits are paused, with no reopen date. Smithery's homepage said it is now part of Arcade, and smithery.ai/new returned 404.",
+  },
+  {
+    q: "Is PulseMCP accepting submissions?",
+    a: "No. https://www.pulsemcp.com/submit says submissions and changes are temporarily paused, that new servers and clients are not being accepted, and that existing listings are not being edited. It gives no reopen date. The page says it was last updated on 3 September 2026, and it points publishers to the official MCP Registry.",
+  },
+  {
+    q: "Can I submit a server to Smithery?",
+    a: "The Smithery homepage says “MCP servers, now part of Arcade.” On 17 December 2026, https://smithery.ai/new returned 404. This guide did not find a submission form on the homepage or the servers list.",
+  },
+  {
+    q: "How do I publish to the official MCP Registry?",
+    a: "Use the mcp-publisher CLI from the server's own project: authenticate, then run mcp-publisher publish. The registry README says a pull request that adds server.json or a seed entry does not publish a server. The quickstart says the registry is in preview.",
+  },
+  {
+    q: "Does modelcontextprotocol/servers take a new server?",
+    a: "The repository's contributing guide says it does not accept new server implementations or server listings. It tells publishers to use the MCP Registry. It also says people outside the maintainer group should open an issue, because that repository accepts issues rather than outside pull requests.",
+  },
+  {
+    q: "Does mcp.so charge to list a server?",
+    a: "The submit page shows a one-time $69 paid listing that it says is published immediately without review. The homepage FAQ says you submit a repository or server URL and that listings go live after review. This guide did not see a separate free option on the submit page.",
+  },
+  {
+    q: "How does JustMCP take a server?",
+    a: "JustMCP takes an open submission, lists servers by task, and marks install-verified listings. The submission steps are on the submit page.",
+  },
+];
+const jsonLd = compactJsonLd([faqJsonLd(faqs)]);
+---
+
+<Base
+  locale={locale}
+  title={`${title} — JustMCP`}
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, false)}
+  alternateHref={switchHref(locale, path, false)}
+  indexable={true}
+  jsonLd={jsonLd}
+  crumbs={[
+    { name: "JustMCP", href: "/" },
+    { name: "Where to submit an MCP server", href: path },
+  ]}
+>
+  <h1>Where to submit an MCP server</h1>
+  <p class="lede">{description}</p>
+  <p>
+    Each note below comes from that site's own pages on {checked}. A form, a fee, or a pause can change after that day. Counts that a homepage prints are left out, because they move.
+  </p>
+  <p>
+    JustMCP takes an <a href={withLocale(locale, "/submit/")}>open submission</a>, lets you <a href={withLocale(locale, "/collections/")}>find a server by task</a>, and marks install-verified listings.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Place</th>
+          <th>Submit on {checked}</th>
+          <th>How</th>
+          <th>What you can filter or browse by</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th><a href="#official-mcp-registry">Official MCP Registry</a></th>
+          <td>Yes</td>
+          <td>mcp-publisher CLI</td>
+          <td>API: name search, updated_since, version, include_deleted</td>
+        </tr>
+        <tr>
+          <th><a href="#glama">Glama</a></th>
+          <td>Yes</td>
+          <td>GitHub form, hosted-endpoint form, or registry sync</td>
+          <td>Category and tool search. Cards show license, quality, and maintenance.</td>
+        </tr>
+        <tr>
+          <th><a href="#mcp-so">mcp.so</a></th>
+          <td>Yes</td>
+          <td>Submit form. The paid option shown is $69.</td>
+          <td>Name, category, tag, runtime, integration. Featured, trending, remote, new.</td>
+        </tr>
+        <tr>
+          <th><a href="#mcp-market">MCP Market</a></th>
+          <td>Yes, with review</td>
+          <td>GitHub repository URL</td>
+          <td>Official, Featured, Top, and Latest groups, plus category labels on cards</td>
+        </tr>
+        <tr>
+          <th><a href="#smithery">Smithery</a></th>
+          <td>No form found</td>
+          <td>Homepage says it is now part of Arcade. /new returned 404.</td>
+          <td>A servers list loaded. Filter controls were not in the page text.</td>
+        </tr>
+        <tr>
+          <th><a href="#pulsemcp">PulseMCP</a></th>
+          <td>Paused</td>
+          <td>Submit page says new submissions and edits are paused</td>
+          <td>Cards show classification, estimated weekly visitors, and release date</td>
+        </tr>
+        <tr>
+          <th><a href="#mcp-hunter">MCP Hunter</a></th>
+          <td>Yes</td>
+          <td>Form, then human review. Free weekly spots, optional $19.</td>
+          <td>A weekly board ranked by votes, with category labels on each launch</td>
+        </tr>
+        <tr>
+          <th><a href="#mcp-directory">MCP.Directory</a></th>
+          <td>Yes</td>
+          <td>GitHub URL, reviewed within 24 hours, plus registry auto-discovery</td>
+          <td>Category labels, Official / Community / Remote / Popular, and popular, recent, and most-installed groups</td>
+        </tr>
+        <tr>
+          <th><a href="#mcpservers-org">mcpservers.org</a></th>
+          <td>Yes</td>
+          <td>Free review within 2 weeks, or $39 for a 24-hour review</td>
+          <td>Featured and Latest groups. Cards carry a topic label. Some are marked official.</td>
+        </tr>
+        <tr>
+          <th><a href="#reference-servers">modelcontextprotocol/servers</a></th>
+          <td>No new servers</td>
+          <td>Publish to the registry. Outside contributors open an issue.</td>
+          <td>Reference servers maintained in that repository</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="official-mcp-registry">Official MCP Registry</h2>
+  <p>
+    You can publish. The <a href="https://modelcontextprotocol.io/registry/quickstart">quickstart</a> uses the <code>mcp-publisher</code> CLI from the server's own project. The <a href="https://github.com/modelcontextprotocol/registry/blob/main/README.md">registry README</a> says a pull request that adds a <code>server.json</code>, a server directory, or a <code>data/seed.json</code> entry does not publish or list a server, even if the pull request is merged.
+  </p>
+  <p>
+    The same quickstart says the registry is in preview and that breaking changes or data resets may occur before general availability. The registry hosts metadata. For a package, you publish the package to its own registry before the MCP Registry. An npm package needs an <code>mcpName</code> field that matches the server name. A server that is available at a public remote URL can publish a <code>remotes</code> entry and omit <code>packages</code>. The quickstart says the registry checks that you control the name's namespace, and that it does not check that you control the remote URL.
+  </p>
+  <p>
+    The <a href="https://modelcontextprotocol.io/registry/authentication">authentication page</a> says you log in before publishing, and that the login method sets the name. GitHub login uses <code>io.github.username/*</code> or <code>io.github.orgname/*</code>. A domain login uses the reverse-DNS form, such as <code>com.example.*/*</code>. The same page says <code>mcp-publisher login github</code> grants the personal namespace, and that an organization namespace requires an Owner of that organization. It names GitHub Actions and a personal access token that can read the organization role as the ways to publish under the organization name. The README also lists GitHub OAuth, GitHub OIDC, DNS verification, and HTTP verification. DNS uses a TXT record on the domain apex. HTTP uses a file at <code>/.well-known/mcp-registry-auth</code>.
+  </p>
+  <p>
+    The published list is the HTTP API. <a href="https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/api/openapi.yaml">The OpenAPI file</a> for <code>GET /v0.1/servers</code> documents these query parameters: <code>search</code> (substring match on the server name), <code>updated_since</code> (RFC3339), <code>version</code> (<code>latest</code> or an exact version), <code>include_deleted</code>, plus <code>cursor</code> and <code>limit</code>. It says results are ordered by server name, then by version string, both ascending. The <a href="https://github.com/modelcontextprotocol/servers/blob/main/CONTRIBUTING.md">servers contributing guide</a> says published servers can be browsed at <a href="https://registry.modelcontextprotocol.io/">registry.modelcontextprotocol.io</a>. That URL did not return readable page text without JavaScript on {checked}, so this guide does not describe a filter UI there.
+  </p>
+
+  <h2 id="glama">Glama</h2>
+  <p>
+    You can submit. The <a href="https://glama.ai/mcp/faq">Glama FAQ</a> says an open-source server is submitted from the <a href="https://glama.ai/mcp/servers">servers page</a> with Add MCP Server: a GitHub repository URL, a display name, and a short description. It says automated checks cover license detection, a security scan, and a health test, and that most submissions pass within minutes. It also says a server that runs from source has to be on GitHub, and that other sources go through Discord.
+  </p>
+  <p>
+    A hosted server is a connector. The FAQ says you use Add Server on the <a href="https://glama.ai/mcp/connectors">connectors page</a>, choose the Hosted endpoint tab, and give a name, a short description, and an HTTPS URL that speaks <code>streamable-http</code>. It says those submissions are reviewed, and that Glama emails a claim link after approval. The same answer says a Streamable HTTP endpoint published to the official MCP Registry is synced on an hourly schedule, without a separate Glama submission or manual review.
+  </p>
+  <p>
+    The FAQ does not state a fee for the Add MCP Server form. It does list optional promotion: Boost at $49 per month per listing, and sponsored cards at $200 per month per category. For finding a server, the FAQ says you can browse by category and search tools by name, description, input schema, and the annotation hints <code>readOnlyHint</code>, <code>destructiveHint</code>, and <code>idempotentHint</code>. On {checked}, server cards on the servers page showed license, quality, and maintenance grades, and connector cards showed category labels.
+  </p>
+
+  <h2 id="mcp-so">mcp.so</h2>
+  <p>
+    The <a href="https://mcp.so/submit">submit page</a> is open. It says you can list an MCP server with a GitHub repository, a remote MCP server as a hosted endpoint URL, and also MCP clients, AI products, CLI tools, agent skills, and loops. It shows a paid listing at a one-time $69 fee, and it says that option is published immediately without review, with a verified badge, featured and priority placement, and a dofollow project link. The page text that loaded did not show a separate free option.
+  </p>
+  <p>
+    The <a href="https://mcp.so/">homepage</a> FAQ describes the same submit URL and says listings go live after review. Those two sentences were both on the site on {checked}. For browsing, the homepage says you can search by name, category, tag, runtime, or integration. The page also groups featured servers, trending servers, remote servers, and new arrivals, and it has category, client, CLI, skill, and loop sections.
+  </p>
+
+  <h2 id="mcp-market">MCP Market</h2>
+  <p>
+    <a href="https://mcpmarket.com/submit">The submit page</a> asks for the GitHub repository URL and says the server or agent skill will be reviewed for inclusion. It says they email you when the listing goes live. The page text that loaded did not show a price and did not show a field for a remote URL.
+  </p>
+  <p>
+    <a href="https://mcpmarket.com/">The homepage</a> groups servers as Official, Featured, Top, and Latest, and it also lists MCP clients and agent skills. Cards carry category labels such as API Development, Developer Tools, and Web Scraping &amp; Data Collection. This guide did not see a separate filter control described on that page.
+  </p>
+
+  <h2 id="smithery">Smithery</h2>
+  <p>
+    <a href="https://smithery.ai/">The homepage</a> title is “Smithery · MCP servers, now part of Arcade.” <a href="https://smithery.ai/new">smithery.ai/new</a> returned 404 on {checked}. <a href="https://smithery.ai/servers">The servers page</a> loaded as a list of entries, many of them described as Arcade tools, with ids such as <code>arcade/airtable</code>. Filter controls were not in the extracted page text, and this guide did not find a submission form. A date for any earlier hosted service was not on these pages.
+  </p>
+
+  <h2 id="pulsemcp">PulseMCP</h2>
+  <p>
+    You cannot submit or edit a listing through the public form. <a href="https://www.pulsemcp.com/submit">The submit page</a> says submissions and changes are temporarily paused, that new MCP server and client submissions are not being accepted, and that existing listings are not being changed. It says the pause has taken longer than hoped, and that the page will reopen when they are ready, rather than naming another date. It gives the reason as an overhaul of the directory pipeline and listing management. It tells publishers to publish to the official MCP Registry in the meantime, and says PulseMCP will pick that up automatically once submissions are back. The page says it was last updated on 3 September 2026.
+  </p>
+  <p>
+    The directory itself is still up. On <a href="https://www.pulsemcp.com/servers">the servers page</a>, each card showed a classification (the page included official, reference, and community), estimated visitors for the week, and a release date. This guide did not see an additional filter control in the page text that loaded.
+  </p>
+
+  <h2 id="mcp-hunter">MCP Hunter</h2>
+  <p>
+    You can submit. <a href="https://mcp-hunter.com/submit">The submit page</a> says listing is free, that you provide a Streamable HTTP endpoint or a stdio start command, and that every submission is reviewed before publication. It says a URL is checked with one <code>tools/list</code> call, and that a start command is shown as written and is not run. It says each week has 10 free spots. It also shows one paid option, $19, for a permanent followed link and a labelled highlighted row, and it says that option is also the way onto a full week. It says the payment does not set the rank, and that votes decide the rank. Sign-in is GitHub or Google.
+  </p>
+  <p>
+    <a href="https://mcp-hunter.com/">The homepage</a> is a weekly launch board. The week of 14–20 December 2026 was open. Launches are ranked, and cards carry category labels such as Developer tools, Data &amp; APIs, and Marketing &amp; SEO. A launch that was reached over HTTP shows a dated verification line with a tool count and a response time.
+  </p>
+
+  <h2 id="mcp-directory">MCP.Directory</h2>
+  <p>
+    You can submit. <a href="https://mcp.directory/submit">The submit page</a> asks for a GitHub repository URL. It says metadata is pulled from GitHub, tools are detected from the implementation, and the listing is reviewed for quality and accuracy within 24 hours. It also says a server already added by auto-discovery from the official MCP Registry can be claimed for a verified badge and edit access, and it gives an email address for that claim.
+  </p>
+  <p>
+    <a href="https://mcp.directory/">The homepage</a> groups servers as Popular, Recently Added, and Most Installed. It lists category labels, including Browser Automation, Databases, Search &amp; Web, and Developer Tools, and it marks some servers Official, Community, Remote, or Popular. It also has skill and publisher sections.
+  </p>
+
+  <h2 id="mcpservers-org">mcpservers.org</h2>
+  <p>
+    You can submit. <a href="https://mcpservers.org/submit">The submit page</a> says listings are free, and that a Premium submit is optional. The free plan is $0 and says review within 2 weeks. Premium is a one-time $39 review fee and says review within 24 hours, an official badge, priority in search results, and a dofollow link. The form text that loaded included a short description of what the server helps people do.
+  </p>
+  <p>
+    <a href="https://mcpservers.org/">The homepage</a> groups Featured and Latest servers. Cards carry a topic label, such as Productivity, Development, Web Scraping, or Database, and some are marked official. This guide did not see a separate filter control described on that page.
+  </p>
+
+  <h2 id="reference-servers">modelcontextprotocol/servers</h2>
+  <p>
+    This repository is not a place to submit a new directory listing. The <a href="https://github.com/modelcontextprotocol/servers/blob/main/README.md">README</a> says it houses reference servers maintained by the MCP steering group, and it points people who want a list of servers to the MCP Registry. The <a href="https://github.com/modelcontextprotocol/servers/blob/main/CONTRIBUTING.md">contributing guide</a> says the repository does not accept new server implementations or server listings, and that those belong in the registry. It also says people outside the maintainer group should open an issue. Pull requests from anyone else are closed.
+  </p>
+
+  <h2>Questions</h2>
+  {faqs.map((item) => (
+    <div>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </div>
+  ))}
+
+  <p>
+    Next: <a href={withLocale(locale, "/submit/")}>Submit to JustMCP</a>
+    {" · "}
+    <a href={withLocale(locale, "/collections/")}>Find a server by task</a>
+    {" · "}
+    <a href={withLocale(locale, "/what-is-mcp/")}>What is an MCP server?</a>
+  </p>
+</Base>

@@ -43,6 +43,10 @@ export function registryGuidePath(locale: Locale): string {
   return withLocale(locale, "/use-with/mcp-registry/");
 }
 
+export function submitDirectoriesPath(): string {
+  return "/guides/where-to-submit-mcp-server/";
+}
+
 export function comparePath(locale: Locale, slug: string): string {
   return withLocale(locale, `/compare/${slug}/`);
 }

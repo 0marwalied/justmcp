@@ -2,7 +2,7 @@ import { siteCollections } from "../content/collections.ts";
 import { GUIDES } from "../content/guides.ts";
 import { SKILLS } from "../data/skills.ts";
 import { allListings, CATEGORIES, displayName, displaySummary } from "./load.ts";
-import { collectionPath, serverPath } from "./paths.ts";
+import { collectionPath, serverPath, submitDirectoriesPath } from "./paths.ts";
 import { absolute } from "./seo.ts";
 import { site } from "../site.config.ts";
 
@@ -55,6 +55,7 @@ ${link("Skills", absolute("/skills/"), "Installable SKILL.md folders from public
 ## Setup guides
 ${GUIDES.map((guide) => link(guide.title_en, absolute(`/use-with/${guide.slug}/`), guide.lede_en)).join("\n")}
 ${link("Use JustMCP as an MCP registry in VS Code and GitHub Copilot", absolute("/use-with/mcp-registry/"), `Set chat.mcp.gallery.serviceUrl to ${site.url}. VS Code and Copilot append /v0.1/servers.`)}
+${link("Where to submit an MCP server", absolute(submitDirectoriesPath()), "Checked 17 December 2026. Which directories still take a server, how each one accepts it, and what you can filter by.")}
 
 ## Submit a server
 Star and fork siopenany/justmcp, then open a pull request from that fork. A GitHub issue or one sentence to an agent is also accepted. Data files are Apache-2.0. Do not invent star counts, download counts, or ratings.

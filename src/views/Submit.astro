@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { withLocale } from "../lib/paths.ts";
+import { submitDirectoriesPath, withLocale } from "../lib/paths.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { site, type Locale } from "../site.config.ts";
 
@@ -32,6 +32,19 @@ const description = zh
 >
   <h1>{title}</h1>
   <p class="lede">{description}</p>
+  <p>
+    {zh ? (
+      <>
+        其他目录现在还收不收服务器，写在这篇英文说明里：
+        <a href={submitDirectoriesPath()}>Where to submit an MCP server</a>
+        。查阅日期 2026-12-17。
+      </>
+    ) : (
+      <>
+        Other directories, and whether each one is taking a server, are on <a href={submitDirectoriesPath()}>Where to submit an MCP server</a>. Checked 17 December 2026.
+      </>
+    )}
+  </p>
   <h2>{zh ? "提交前" : "Before you submit"}</h2>
   <p>
     {zh
