@@ -5,13 +5,15 @@ import { SKILLS, type Skill } from "../data/skills.ts";
 import { renderSkillMarkdown, skillOutline, skillTreeUrl } from "../lib/skill-md.ts";
 import { compactJsonLd, faqJsonLd, howToJsonLd, sourceCodeJsonLd } from "../lib/jsonld.ts";
 import WorktreeAnswer from "../components/WorktreeAnswer.astro";
+import ReactPractices from "../components/ReactPractices.astro";
 import { worktreeAnswer, worktreeFaqs } from "../content/git-worktree.ts";
+import { SPEC_INSTALL_COPY, SPEC_INSTALL_NPX, SPEC_RELATED, specUseCases } from "../content/spec-skill.ts";
 import { skillIntro, skillPageDescription, skillPageHeading, skillPageLead, skillPageTitle, skillTitlePlain } from "../lib/titles.ts";
 import { relatedMcpForSkill } from "../content/skill-mcp-links.ts";
 import { allListings, displayName } from "../lib/load.ts";
 import HubLinks from "../components/HubLinks.astro";
 import { hubsForSkill } from "../lib/hubs.ts";
-import { skillDetailPath, skillPath, serverPath, withLocale, guidePath } from "../lib/paths.ts";
+import { skillDetailPath, skillPath, serverPath, withLocale, guidePath, serviceHubPath, categoryPath } from "../lib/paths.ts";
 import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
@@ -80,6 +82,16 @@ const skillFaqs = [
 ];
 const stripeServer = relatedMcp.find((item) => item.owner === "stripe" && item.slug === "agent-toolkit");
 const showStripeCallout = skill.slug === "stripe-docs" && Boolean(stripeServer);
+const reactPage = skill.slug === "react-best-practices";
+const specPage = skill.slug === "spec-driven-development";
+const embedEnglishDoc = !(zh && reactPage);
+const specCases = specPage ? specUseCases(locale) : [];
+const specSiblings = specPage ? SPEC_RELATED.filter((slug) => slug !== skill.slug && SKILLS.some((item) => item.slug === slug)) : [];
+const stripeSiblings = showStripeCallout
+  ? ["stripe-best-practices", "stripe-implementation-planner", "stripe-apps", "stripe-pay"].filter((slug) =>
+      SKILLS.some((item) => item.slug === slug),
+    )
+  : [];
 const showPdfCallout = skill.slug === "pdf" && relatedMcp.length > 0;
 const showDocxCallout = skill.slug === "docx" && relatedMcp.length > 0;
 const cloudflareServer = relatedMcp.find((item) => item.owner === "cloudflare" && item.slug === "mcp");
@@ -154,14 +166,68 @@ const hubLinks = hubsForSkill(skill);
   </div>
   <p class="lede">{lead}</p>
   {showStripeCallout && stripeServer && (
-    <p>
-      {zh ? "要找 Stripe MCP 服务器？" : "Looking for a Stripe MCP server?"}
-      {" "}
-      <a href={serverPath(locale, stripeServer)}>{displayName(stripeServer, locale)}</a>
-      {zh
-        ? ` 是 Stripe 的托管 MCP，地址 ${stripeServer.install.url || "https://mcp.stripe.com"}，使用 OAuth。本页是 stripe-docs Agent Skill，用 Stripe CLI 阅读 Stripe 文档。`
-        : ` is Stripe's hosted MCP server at ${stripeServer.install.url || "https://mcp.stripe.com"} and uses OAuth. This page is the stripe-docs Agent Skill, which reads Stripe docs with the Stripe CLI.`}
-    </p>
+    <section>
+      <h2>{zh ? "Stripe MCP 服务器" : "Stripe MCP server"}</h2>
+      <p>
+        {zh ? "要找 Stripe MCP，打开" : "For the Stripe MCP server, open"}
+        {" "}
+        <a href={serverPath(locale, stripeServer)}>{displayName(stripeServer, locale)}</a>
+        {zh ? "。" : "."}
+        {" "}
+        {zh
+          ? `条目指向 ${stripeServer.install.url || "https://mcp.stripe.com"}，并写明使用 OAuth。Stripe 文档（docs.stripe.com/mcp）还写了第二种方式：把 agent API key 放在 Authorization 的 bearer token 里。本目录没有调用过这台服务器。`
+          : `The listing points at ${stripeServer.install.url || "https://mcp.stripe.com"} and says it uses OAuth. Stripe's docs at docs.stripe.com/mcp also describe a second method: an agent API key as the bearer token on Authorization. This directory has not called the server.`}
+      </p>
+      <p>
+        {zh
+          ? "文档里的手动配置是把远程地址写进客户端，例如 Cursor 的 ~/.cursor/mcp.json。也可以先安装 Stripe CLI，再运行 stripe agent setup。旧的 agent toolkit 包在 stripe/ai 的 README 里标为弃用。"
+          : "The docs' manual setup puts that remote URL in the client, for example Cursor's ~/.cursor/mcp.json. Another path they document is to install the Stripe CLI and run stripe agent setup. The stripe/ai README marks the older agent toolkit packages as deprecated."}
+      </p>
+      <p>
+        {zh
+          ? "本页不是那台服务器。stripe-docs 是一份 Agent Skill，用 Stripe CLI 读文档：stripe docs /payments、stripe docs search，以及 stripe docs api。"
+          : "This page is not that server. stripe-docs is an Agent Skill that reads docs with the Stripe CLI: stripe docs /payments, stripe docs search, and stripe docs api."}
+      </p>
+      <p>
+        <a href={serviceHubPath(locale, "stripe")}>{zh ? "Stripe 服务页" : "Stripe hub"}</a>
+        {" · "}
+        <a href={categoryPath(locale, "finance-crypto")}>{zh ? "金融与加密货币" : "Finance and crypto"}</a>
+        {" · "}
+        <a href="https://docs.stripe.com/mcp">docs.stripe.com/mcp</a>
+        {stripeSiblings.map((slug) => (
+          <>
+            {" · "}
+            <a href={skillDetailPath(locale, slug)}>{SKILLS.find((item) => item.slug === slug)?.name || slug}</a>
+          </>
+        ))}
+      </p>
+    </section>
+  )}
+  {reactPage && <ReactPractices locale={locale} />}
+  {specPage && (
+    <section>
+      <h2>{zh ? "怎么用这份规格技能" : "How this spec skill is meant to be used"}</h2>
+      {specCases.map((item) => (
+        <div>
+          <h3>{item.heading}</h3>
+          <p>{item.body}</p>
+        </div>
+      ))}
+      <h3>{zh ? "安装" : "Install"}</h3>
+      <p>{zh ? "目录里记录了两种安装，都指向同一份 SKILL.md。" : "The catalog records two installs. Both point at the same SKILL.md."}</p>
+      <pre><code>{SPEC_INSTALL_NPX}</code></pre>
+      <pre><code>{SPEC_INSTALL_COPY}</code></pre>
+      <p>
+        {zh ? "同一仓库里的相关技能：" : "Related skills in the same repository:"}
+        {" "}
+        {specSiblings.map((slug, index) => (
+          <>
+            {index > 0 && " · "}
+            <a href={skillDetailPath(locale, slug)}>{SKILLS.find((item) => item.slug === slug)?.name || slug}</a>
+          </>
+        ))}
+      </p>
+    </section>
   )}
   {showDocxCallout && (
     <p>
@@ -226,9 +292,9 @@ const hubLinks = hubsForSkill(skill);
       </table>
     </div>
   </section>
-  {outline.length > 0 && (
+  {outline.length > 0 && !reactPage && (
     <section>
-      <h2>What this skill covers</h2>
+      <h2>{zh ? "这一份涵盖" : "What this skill covers"}</h2>
       <ul class="list">
         {outline.map((item) => <li>{item}</li>)}
       </ul>
@@ -274,11 +340,27 @@ const hubLinks = hubsForSkill(skill);
   <div class="skill-layout">
     <article class="skill-doc">
       <p class="skill-source">
-        {zh ? "下文是仓库中的 SKILL.md，未改写。" : "The text below is the SKILL.md from the repository, unchanged."}
+        {embedEnglishDoc
+          ? zh
+            ? "下文是仓库中的 SKILL.md，未改写。"
+            : "The text below is the SKILL.md from the repository, unchanged."
+          : zh
+            ? "上面是中文规则。仓库里的英文 SKILL.md 全文在英文页。"
+            : "The text below is the SKILL.md from the repository, unchanged."}
         {" "}
         <a href={skill.source_url}>{skill.path}</a>
+        {!embedEnglishDoc && (
+          <>
+            {" "}
+            <a href={skillDetailPath("en", skill.slug)}>{enTitle}</a>
+          </>
+        )}
       </p>
-      <Fragment set:html={body} />
+      {embedEnglishDoc && (
+        <div lang={zh ? "en" : undefined}>
+          <Fragment set:html={body} />
+        </div>
+      )}
       <section>
         <h2>{zh ? "常见问题" : "Questions"}</h2>
         {skillFaqs.map((item) => (

@@ -13,6 +13,7 @@ import { hubsForServer } from "../lib/hubs.ts";
 import { alternativePath, categoryPath, collectionPath, comparePath, guidePath, serverPath, skillDetailPath, skillPath, withLocale } from "../lib/paths.ts";
 import { relatedSkillsForListing } from "../content/skill-mcp-links.ts";
 import { compactJsonLd, faqJsonLd, howToJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
+import { TAVILY_DOC_TOOLS, TAVILY_DOCS, TAVILY_LOCAL, TAVILY_RELATED_IDS, TAVILY_REMOTE, TAVILY_REMOTE_COMMANDS } from "../content/tavily-page.ts";
 import { fetchLead, metaDescription, serverAnswer, serverPageDescription, serverPageHeading, serverPageLead, serverPageTitle } from "../lib/titles.ts";
 import { siteCollections } from "../content/collections.ts";
 import { GUIDES } from "../content/guides.ts";
@@ -173,6 +174,14 @@ const alternativeLinks = alternativesFor(listingId);
 const taskLinks = siteCollections().filter((collection) => collection.members.some((member) => member.id === listingId));
 const sameCategory = related.filter((item) => item.owner !== server.owner || item.slug !== server.slug).slice(0, 4);
 const hubLinks = hubsForServer(server);
+const tavilyPage = server.owner === "tavily-ai" && server.slug === "tavily-mcp";
+const tavilyRelated = tavilyPage
+  ? TAVILY_RELATED_IDS.flatMap((id) => {
+      const [owner, slug] = id.split("/");
+      const match = allListings().find((item) => item.owner === owner && item.slug === slug && item.indexable);
+      return match ? [match] : [];
+    })
+  : [];
 ---
 
 <Base
@@ -224,6 +233,57 @@ const hubLinks = hubsForServer(server);
     {server.status === "deprecated" && <span class="tag plain">{zh ? "已停用" : "Deprecated"}</span>}
   </div>
   <HubLinks locale={locale} services={hubLinks.services} author={hubLinks.author} />
+
+  {tavilyPage && (
+    <section>
+      <h2>{zh ? "两种安装" : "Two install methods"}</h2>
+      <p>
+        {zh
+          ? `Tavily 文档（${TAVILY_DOCS}）写了远程地址 ${TAVILY_REMOTE}，不把密钥放在 URL 里，用 OAuth 登录。无密钥时文档说可以调用 Search 和 Extract。本条目的 install 字段记录的是本地 stdio：${TAVILY_LOCAL}，并设置 TAVILY_API_KEY。本目录没有调用过这台服务器。`
+          : `Tavily's docs (${TAVILY_DOCS}) give the remote URL ${TAVILY_REMOTE} without a key in the URL, then an OAuth sign-in. Those docs say keyless access can call Search and Extract. This listing's install field is the local stdio command ${TAVILY_LOCAL} with TAVILY_API_KEY. This directory has not called the server.`}
+      </p>
+      <ul class="list">
+        {TAVILY_REMOTE_COMMANDS.map((line) => (
+          <li><code>{line}</code></li>
+        ))}
+        <li><code>{TAVILY_LOCAL}</code> {zh ? "（本条目的本地命令，需要 TAVILY_API_KEY）" : "(this listing's local command; needs TAVILY_API_KEY)"}</li>
+      </ul>
+      <h3>{zh ? "文档里的工具" : "Tools named in the docs"}</h3>
+      <p>
+        {zh
+          ? "本条目的工具表来自 README，名称是 tavily-search 和 tavily-extract。Tavily 当前文档用的是下面这些下划线名称。"
+          : "This listing's tool table comes from the README and names tavily-search and tavily-extract. Tavily's current docs use the underscore names below."}
+      </p>
+      <ul class="list">
+        {TAVILY_DOC_TOOLS.map((tool) => (
+          <li><code>{tool.name}</code>{" — "}{zh ? tool.zh : tool.en}</li>
+        ))}
+      </ul>
+      <p>
+        <a href={collectionPath(locale, "web-search")}>{zh ? "网页搜索任务页" : "Web search task page"}</a>
+        {" · "}
+        <a href={categoryPath(locale, "search-scraping")}>{zh ? "搜索与网页抓取" : "Search and web scraping"}</a>
+        {" · "}
+        <a href={comparePath(locale, "firecrawl-vs-tavily")}>{zh ? "Firecrawl 与 Tavily" : "Firecrawl vs Tavily"}</a>
+        {" · "}
+        <a href={alternativePath(locale, "tavily")}>{zh ? "Tavily 的其他选择" : "Tavily alternatives"}</a>
+        {" · "}
+        <a href={guidePath(locale, "cursor")}>Cursor</a>
+        {" · "}
+        <a href={guidePath(locale, "claude-code")}>Claude Code</a>
+        {" · "}
+        <a href={guidePath(locale, "codex")}>Codex</a>
+        {" · "}
+        <a href={guidePath(locale, "vscode")}>VS Code</a>
+        {tavilyRelated.map((item) => (
+          <>
+            {" · "}
+            <a href={serverPath(locale, item)}>{displayName(item, locale)}</a>
+          </>
+        ))}
+      </p>
+    </section>
+  )}
 
   <h2>{zh ? "怎么判断" : "Decision facts"}</h2>
   <div class="table-wrap">

@@ -104,11 +104,11 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
   },
   "siopenany/stackoverflow-question-research-mcp": {
     titles: [
-      `Stack Overflow MCP Server: Search Questions by Tag${BRAND}`,
       `Stack Overflow MCP: Search Questions by Tag${BRAND}`,
+      `Stack Overflow MCP Server: Search Questions by Tag${BRAND}`,
     ],
     description:
-      "Stack Overflow MCP searches questions by tag. Connect over stdio with npx -y @openanysi/stackoverflow-question-research-mcp.",
+      "Stack Overflow MCP searches questions by tag and keeps links. npx -y @openanysi/stackoverflow-question-research-mcp. Data tools need OPENANY_API_KEY.",
   },
   "tavily-ai/tavily-mcp": {
     titles: [`Tavily MCP Server (tavily-mcp): Setup & API Key${BRAND}`],
@@ -188,14 +188,18 @@ export function skillTitle(name: string, locale: "en" | "zh"): string {
 }
 
 /**
- * Chinese titles for the two skill pages that receive English-query traffic.
- * The Chinese tail is a phrase already present in that skill's summary_zh.
+ * Locale-specific titles. The React Chinese page stays in Chinese: an English
+ * title on /zh/ is what Search Console showed for the English query.
+ * Other Chinese titles may still open with a name that is already English.
  */
 const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string) => string }> = {
   "react-best-practices": {
-    title: `React Best Practices：React 与 Next.js 性能约定${BRAND}`,
-    describe: (summary) =>
-      `React Best Practices (Vercel): React and Next.js performance rules ranked by impact. ${summary}`,
+    title: `React 与 Next.js 性能约定（Vercel）${BRAND}`,
+    describe: (summary) => {
+      const lead =
+        "Vercel 的 React 与 Next.js 性能约定，按影响排序：先消除请求瀑布，再减小打包体积，然后是服务端、客户端取数和重渲染。";
+      return summary ? `${lead}${summary}` : `${lead}这是 Agent Skill，不是 MCP 服务器。`;
+    },
   },
   "using-git-worktrees": {
     title: `Using Git Worktrees：单独的 git worktree${BRAND}`,
@@ -227,11 +231,11 @@ const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string
 const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> = {
   "react-best-practices": {
     titles: [
-      `React Best Practices Agent Skill for React & Next.js${BRAND}`,
+      `React Best Practices for React and Next.js${BRAND}`,
       `React Best Practices Skill (Vercel)${BRAND}`,
     ],
     description:
-      "Vercel's React Best Practices as an Agent Skill: React and Next.js performance rules ranked by impact, from eliminating waterfalls to bundle size.",
+      "React best practices from Vercel Engineering for React and Next.js: eliminate waterfalls, shrink bundles, then server, client fetching, and re-renders.",
   },
   "using-git-worktrees": {
     titles: [
@@ -259,7 +263,7 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
   "spec-driven-development": {
     titles: [`Spec-Driven Development for AI Agents${BRAND}`],
     description:
-      "Spec-driven development here is an Agent Skill: write the spec before code. It is for AI agents, not an MCP server.",
+      "Spec-driven development for an AI agent: write the spec before code, then plan, split tasks, and implement. An Agent Skill, not an MCP server.",
   },
   docx: {
     titles: [`DOCX Skill for Word Documents (.docx)${BRAND}`],
@@ -269,7 +273,7 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
 };
 
 const EN_SKILL_HEADING: Record<string, string> = {
-  "react-best-practices": "React Best Practices (Vercel Agent Skill)",
+  "react-best-practices": "React best practices for React and Next.js",
   "using-git-worktrees": "Git worktree: Using Git Worktrees skill",
   "stripe-docs": "Stripe docs skill",
   "expo-native-ui": "Expo Native UI",
@@ -279,6 +283,7 @@ const EN_SKILL_HEADING: Record<string, string> = {
 };
 
 const ZH_SKILL_HEADING: Record<string, string> = {
+  "react-best-practices": "React 与 Next.js 性能约定",
   "stripe-docs": "Stripe docs：查阅 Stripe 文档",
   "expo-native-ui": "Expo Native UI：原生界面",
   "spec-driven-development": "Spec-driven development：先写规格",
@@ -323,7 +328,14 @@ export function skillPageHeading(slug: string, name: string, locale: "en" | "zh"
   return skillHeading(name, locale);
 }
 
-const SKILL_LEADS = new Set(["stripe-docs", "expo-native-ui", "spec-driven-development", "docx", "frameworks-on-cloudflare"]);
+const SKILL_LEADS = new Set([
+  "react-best-practices",
+  "stripe-docs",
+  "expo-native-ui",
+  "spec-driven-development",
+  "docx",
+  "frameworks-on-cloudflare",
+]);
 
 /** First paragraph for a skill page when the summary alone does not answer the query. */
 export function skillPageLead(slug: string, locale: "en" | "zh"): string | undefined {
@@ -348,7 +360,7 @@ export function serverPageLead(input: {
     if (input.locale === "zh") {
       return `Stack Overflow MCP 按标签搜索公开问题，用来做有来源的技术研究。用 stdio 连接：${command}。数据工具需要 OPENANY_API_KEY。`;
     }
-    return `Stack Overflow MCP searches questions by tag. Connect over stdio: ${command}. Data tools need OPENANY_API_KEY.`;
+    return `Stack Overflow MCP searches questions by tag and keeps links. ${command}. Data tools need OPENANY_API_KEY.`;
   }
   if (id === "fortisil/gateco" && input.locale === "en") {
     return `Gateco is an MCP server for permission-aware retrieval for AI systems. Connect with ${command}. It requires GATECO_API_KEY.`;
