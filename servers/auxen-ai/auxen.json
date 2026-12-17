@@ -12,8 +12,9 @@
   "install": {
     "url": "https://api.auxen.ai/mcp"
   },
+  "description_en": "The README names the hosted endpoint in the install block. Repeated HTTPS checks got HTTP 530, and the vendor site returned the same Cloudflare error. This listing is deprecated until the host responds.",
   "thin": true,
-  "status": "active",
+  "status": "deprecated",
   "added": "2026-12-15",
   "registry_name": "ai.auxen/auxen"
 }

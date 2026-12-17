@@ -10,10 +10,11 @@
   ],
   "transport": "streamable-http",
   "install": {
-    "url": "https://server.smithery.ai/@ref-tools/ref-tools-mcp/mcp"
+    "url": "https://api.ref.tools/mcp"
   },
+  "description_en": "The README recommends the hosted endpoint in the install block. Clients pass an API key as a query parameter or header. This directory has not called the server.",
   "thin": true,
   "status": "active",
   "added": "2026-12-15",
-  "registry_name": "ai.smithery/ref-tools-ref-tools-mcp"
+  "registry_name": "io.github.ref-tools/ref-tools-mcp"
 }

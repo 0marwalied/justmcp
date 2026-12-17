@@ -11,8 +11,9 @@
   ],
   "transport": "streamable-http",
   "install": {
-    "url": "https://server.smithery.ai/@LinkupPlatform/linkup-mcp-server/mcp"
+    "url": "https://mcp.linkup.so/mcp"
   },
+  "description_en": "The README recommends the hosted endpoint in the install block. Send the API key as a bearer token, or as the apiKey query parameter. This directory has not called the server.",
   "thin": true,
   "status": "active",
   "added": "2026-12-15",

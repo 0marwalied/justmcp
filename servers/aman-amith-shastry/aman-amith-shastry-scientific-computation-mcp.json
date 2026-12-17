@@ -12,8 +12,9 @@
   "install": {
     "url": "https://server.smithery.ai/@Aman-Amith-Shastry/scientific_computation_mcp/mcp"
   },
+  "description_en": "The listing used a Smithery hosted URL. server.smithery.ai does not resolve, and the README says Smithery no longer hosts this server. The README documents a local checkout and a Render blueprint, not a public URL or a published package tied to this repository. This listing is deprecated until a host responds.",
   "registry_name": "ai.smithery/Aman-Amith-Shastry-scientific_computation_mcp",
   "thin": true,
-  "status": "active",
+  "status": "deprecated",
   "added": "2025-09-12"
 }

@@ -12,8 +12,9 @@
   "install": {
     "url": "https://adswipefile.com/api/mcp"
   },
+  "description_en": "The README and the docs page name the hosted endpoint in the install block. Repeated HTTPS checks got HTTP 502, and no replacement URL is documented. This listing is deprecated until the host responds.",
   "registry_name": "com.adswipefile/adswipefile",
   "thin": true,
-  "status": "active",
+  "status": "deprecated",
   "added": "2026-11-19"
 }

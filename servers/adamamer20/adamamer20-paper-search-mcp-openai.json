@@ -12,8 +12,9 @@
   "install": {
     "url": "https://server.smithery.ai/@adamamer20/paper-search-mcp-openai/mcp"
   },
+  "description_en": "The listing used a Smithery hosted URL. server.smithery.ai does not resolve, and Smithery says its MCP proxy shut down on October 31. The README's package name is paper-search-mcp, which this directory already lists from the upstream repository, so this copy has no separate install path. This listing is deprecated.",
   "registry_name": "ai.smithery/adamamer20-paper-search-mcp-openai",
   "thin": true,
-  "status": "active",
+  "status": "deprecated",
   "added": "2025-09-18"
 }

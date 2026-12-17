@@ -11,7 +11,7 @@
   ],
   "transport": "streamable-http",
   "install": {
-    "url": "https://server.smithery.ai/@ScrapeGraphAI/scrapegraph-mcp/mcp",
+    "url": "https://sgai-mcp-main.onrender.com/mcp",
     "env": [
       {
         "name": "SGAI_API_KEY",
@@ -28,10 +28,10 @@
       }
     ]
   },
-  "registry_name": "ai.smithery/ScrapeGraphAI-scrapegraph-mcp",
+  "registry_name": "io.github.ScrapeGraphAI/scrapegraph-mcp",
   "status": "active",
   "added": "2025-10-25",
-  "description_en": "ScrapeGraph's MCP server calls its scraping API. The README names SGAI_API_KEY as the API key, also accepted as the scrapegraphApiKey config field or an X-API-Key header. SGAI_API_URL overrides the API base URL and SGAI_TIMEOUT sets the request timeout in seconds. The listing install URL is the one that still answers HTTPS. This directory has not called the server.",
+  "description_en": "ScrapeGraph's MCP server calls its scraping API. The README names SGAI_API_KEY as the API key, also accepted as the scrapegraphApiKey config field or an X-API-Key header. SGAI_API_URL overrides the API base URL and SGAI_TIMEOUT sets the request timeout in seconds. The install URL is the replacement host named in the README. The README says the older host is being retired. This directory has not called the server.",
   "tools": [
     {
       "name": "scrape",
@@ -77,7 +77,7 @@
     },
     {
       "q": "Which endpoint does this listing use?",
-      "a": "The install URL that still answers HTTPS. The README also describes a replacement host that did not answer when this page was checked."
+      "a": "The install block uses the replacement host named in the README. The README says the older mcp.scrapegraphai.com endpoint is being retired."
     },
     {
       "q": "Has JustMCP run this server?",
