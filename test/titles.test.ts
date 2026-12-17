@@ -113,7 +113,7 @@ test("server titles do not repeat MCP when the name already ends with it", () =>
   }
 });
 
-test("the two English-query skill pages lead with English on the Chinese title", () => {
+test("react Chinese copy stays Chinese while the English title answers the query", () => {
   const skills = JSON.parse(readFileSync(new URL("../src/data/skills.json", import.meta.url), "utf8")) as {
     slug: string;
     summary_zh: string;
@@ -123,19 +123,21 @@ test("the two English-query skill pages lead with English on the Chinese title",
   assert.match(reactSummary, /React 与 Next\.js 性能约定/);
   assert.match(worktreeSummary, /单独的 git worktree/);
   const react = skillPageTitle("react-best-practices", "React best practices", "zh");
-  assert.equal(react, "React Best Practices：React 与 Next.js 性能约定 | JustMCP");
+  assert.equal(react, "React 与 Next.js 性能约定（Vercel） | JustMCP");
+  assert.equal(react.startsWith("React Best Practices"), false);
   assert.ok(react.length <= 60, react);
   const worktree = skillPageTitle("using-git-worktrees", "Using Git Worktrees", "zh");
   assert.equal(worktree, "Using Git Worktrees：单独的 git worktree | JustMCP");
   assert.ok(worktree.length <= 60, worktree);
   const reactDesc = skillPageDescription("react-best-practices", reactSummary, "zh");
   const worktreeDesc = skillPageDescription("using-git-worktrees", worktreeSummary, "zh");
-  assert.match(reactDesc, /^React Best Practices \(Vercel\):/);
+  assert.match(reactDesc, /^Vercel 的 React 与 Next\.js 性能约定/);
+  assert.equal(/^React Best Practices/.test(reactDesc), false);
   assert.match(worktreeDesc, /^Using Git Worktrees\./);
   assert.match(worktreeDesc, /git worktree add/);
   assert.ok(reactDesc.length <= 155, reactDesc);
   assert.ok(worktreeDesc.length <= 155, worktreeDesc);
-  assert.equal(skillPageTitle("react-best-practices", "React best practices", "en"), "React Best Practices Skill (Vercel) | JustMCP");
+  assert.equal(skillPageTitle("react-best-practices", "React best practices", "en"), "React Best Practices for React and Next.js | JustMCP");
   assert.equal(skillPageTitle("react-native", "React Native", "zh"), skillTitle("React Native", "zh"));
   assert.equal(banned.test(`${react} ${worktree} ${reactDesc} ${worktreeDesc}`), false);
 });
@@ -198,10 +200,10 @@ test("query titles stay within 60 characters without totals or banned words", ()
     assert.equal(banned.test(title), false, title);
     assert.equal(/\d/.test(title), false, title);
   }
-  assert.equal(titles[0], "React Best Practices Skill (Vercel) | JustMCP");
+  assert.equal(titles[0], "React Best Practices for React and Next.js | JustMCP");
   assert.equal(titles[1], "Git Worktree: add, list, remove (Agent Skill) | JustMCP");
   assert.equal(titles[3], "Stripe MCP Server (mcp.stripe.com): Setup & OAuth | JustMCP");
-  assert.equal(titles[4], "Stack Overflow MCP Server: Search Questions by Tag | JustMCP");
+  assert.equal(titles[4], "Stack Overflow MCP: Search Questions by Tag | JustMCP");
   assert.equal(homeTitle("en"), "JustMCP (Just MCP): Find an MCP Server by Task");
   const descriptions = [
     skillPageDescription("react-best-practices", "Apply Vercel's React and Next.js performance guidelines while writing or reviewing UI code.", "en"),
@@ -262,7 +264,8 @@ test("skill outline drops numbering and document counts", () => {
   });
   assert.match(intro, /not an MCP server/);
   assert.equal(/\d/.test(intro), false);
-  assert.equal(skillPageHeading("react-best-practices", "React best practices", "en"), "React Best Practices (Vercel Agent Skill)");
+  assert.equal(skillPageHeading("react-best-practices", "React best practices", "en"), "React best practices for React and Next.js");
+  assert.equal(skillPageHeading("react-best-practices", "React best practices", "zh"), "React 与 Next.js 性能约定");
   assert.equal(skillPageHeading("using-git-worktrees", "Using Git Worktrees", "en"), "Git worktree: Using Git Worktrees skill");
 });
 

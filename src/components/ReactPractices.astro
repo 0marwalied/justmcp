@@ -1,0 +1,60 @@
+---
+import { REACT_PRACTICES, REACT_PRACTICE_SOURCE, reactPracticeIntro } from "../content/react-practices.ts";
+import { authorHubPath, serviceHubPath, skillDetailPath } from "../lib/paths.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const categories = REACT_PRACTICES;
+---
+
+<section>
+  <h2>{zh ? "这些实践是什么" : "What the practices are"}</h2>
+  <p>
+    {reactPracticeIntro(locale)}
+    {" "}
+    <a href={REACT_PRACTICE_SOURCE}>SKILL.md</a>
+  </p>
+  {categories.map((category) => (
+    <div>
+      <h3>
+        {zh ? category.zh : category.en}
+        {" "}
+        <span class="muted">({zh ? category.impactZh : category.impact})</span>
+      </h3>
+      {zh ? (
+        <p>{category.rules.map((rule) => rule.zh).join("")}</p>
+      ) : (
+        <ul class="list">
+          {category.rules.map((rule) => (
+            <li>
+              <code>{rule.id}</code>
+              {" — "}
+              {rule.en}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  ))}
+  <p>
+    {zh ? "同一仓库里还有：" : "Same repository:"}
+    {" "}
+    <a href={skillDetailPath(locale, "composition-patterns")}>{zh ? "React 组合模式" : "React composition"}</a>
+    {" · "}
+    <a href={skillDetailPath(locale, "react-native")}>{zh ? "React Native" : "React Native"}</a>
+    {" · "}
+    <a href={serviceHubPath(locale, "vercel")}>{zh ? "Vercel 服务页" : "Vercel hub"}</a>
+    {" · "}
+    <a href={authorHubPath(locale, "vercel-labs")}>{zh ? "vercel-labs 作者页" : "vercel-labs author hub"}</a>
+    {zh && (
+      <>
+        {" · "}
+        <a href={skillDetailPath("en", "react-best-practices")}>{zh ? "英文全文" : "English"}</a>
+      </>
+    )}
+  </p>
+</section>
