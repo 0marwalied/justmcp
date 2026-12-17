@@ -1,0 +1,69 @@
+{
+  "name": "Xiaohongshu publish MCP",
+  "name_zh": "小红书发布与搜索 MCP",
+  "repo": "https://github.com/xpzouying/xiaohongshu-mcp",
+  "summary_en": "Publish Xiaohongshu image or video notes, comments, and likes after a local login, and search feeds.",
+  "summary_zh": "登录后发布小红书图文或视频、评论和点赞，并搜索笔记。",
+  "description_en": "The README lists login, image and video publishing, search, feed details, comments, likes, favorites, and profile reads. After the server is running, the client uses localhost port 18060, path /mcp. JustMCP has not run this server.",
+  "description_zh": "README 列出登录、图文和视频发布、搜索、帖子详情、评论、点赞、收藏和个人主页。服务起来之后，客户端使用本机 18060 端口的 /mcp。本站没有运行过这台服务器。",
+  "categories": ["social-content"],
+  "tasks": ["xiaohongshu", "publish notes", "search notes"],
+  "transport": "streamable-http",
+  "install": {
+    "docker": "xpzouying/xiaohongshu-mcp",
+    "command": "docker",
+    "args": ["compose", "-f", "docker/docker-compose.yml", "up", "-d"]
+  },
+  "tools": [
+    {"name": "check_login_status", "description": "Check whether the local Xiaohongshu login is still valid."},
+    {"name": "get_login_qrcode", "description": "Return a login QR code as a Base64 image, plus a timeout."},
+    {"name": "delete_cookies", "description": "Delete the cookie file. The README says login is required again after this."},
+    {"name": "publish_content", "description": "Publish an image note. Requires title, content, and at least one image."},
+    {"name": "publish_with_video", "description": "Publish a video note from one local video path. Requires title, content, and video."},
+    {"name": "list_feeds", "description": "Read the home recommendation list. The README lists no parameters."},
+    {"name": "search_feeds", "description": "Search notes by keyword. Optional filters include sort, note type, and time."},
+    {"name": "get_feed_detail", "description": "Read one note, its stats, and comments. Requires feed_id and xsec_token."},
+    {"name": "post_comment_to_feed", "description": "Post a comment on a note. Requires feed_id, xsec_token, and content."},
+    {"name": "reply_comment_in_feed", "description": "Reply to one comment. Requires the note tokens, content, and a comment or user id."},
+    {"name": "like_feed", "description": "Like a note, or cancel the like when unlike is true."},
+    {"name": "favorite_feed", "description": "Save a note, or remove the save when unfavorite is true."},
+    {"name": "user_profile", "description": "Read a public profile and its notes. Requires user_id and xsec_token."}
+  ],
+  "example_prompts": [
+    "帮我检查小红书登录状态",
+    "帮我写一篇帖子发布到小红书上，使用这些本地图片，使用 xiaohongshu-mcp 进行发布。"
+  ],
+  "example_prompts_zh": [
+    "帮我检查小红书登录状态",
+    "帮我写一篇帖子发布到小红书上，使用这些本地图片，使用 xiaohongshu-mcp 进行发布。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README requires a Xiaohongshu login. Publishing, comments, likes, and favorites run as that account.",
+    "The same account cannot stay logged in on another web client, or this session is signed out.",
+    "The author's note about a year without a ban is the author's report, not a platform rule or a measured rate.",
+    "Run the compose command inside a clone. The client uses localhost port 18060, path /mcp. install.url cannot store that address because the schema requires https."
+  ],
+  "limits_zh": [
+    "本站没有运行过这台服务器。",
+    "README 要求先登录小红书。发布、评论、点赞和收藏都用该账号执行。",
+    "同一账号不能同时在另一个网页端登录，否则这里的登录会被踢掉。",
+    "作者关于一年内没有封号的说法是作者自述，不是平台规则，也不是统计出来的比例。",
+    "compose 命令要在克隆下来的仓库里执行。客户端使用本机 18060 端口的 /mcp。schema 要求 install.url 为 https，所以不能写入这个地址。"
+  ],
+  "faq": [
+    {
+      "q": "Does this publish to Xiaohongshu?",
+      "a": "Yes. The README names publish_content, publish_with_video, comments, likes, and favorites, after login."
+    },
+    {
+      "q": "What login does it use?",
+      "a": "A local Xiaohongshu login stored as cookies. The README also says a new or unverified account may be asked to complete real-name checks, which the author does not call a ban."
+    }
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/xpzouying/xiaohongshu-mcp",
+  "status": "active",
+  "added": "2026-12-17",
+  "thin": true
+}

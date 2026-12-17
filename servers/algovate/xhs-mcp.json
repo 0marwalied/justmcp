@@ -1,0 +1,63 @@
+{
+  "name": "xhs-mcp notes and publishing",
+  "name_zh": "xhs-mcp 小红书发布 MCP",
+  "repo": "https://github.com/Algovate/xhs-mcp",
+  "summary_en": "Search, read, comment on, and publish Xiaohongshu notes with a local QR login.",
+  "summary_zh": "用本机扫码登录搜索、阅读、评论和发布小红书笔记。",
+  "description_en": "The README describes a CLI and an MCP server for login, search, reading, comments, image or video publishing, and creator-center note management. It requires Node.js 20.19 or newer. The project says it is a rewrite of xpzouying/xiaohongshu-mcp. JustMCP has not run this server.",
+  "description_zh": "README 写了登录、搜索、阅读、评论、图文或视频发布，以及创作者中心笔记管理。需要 Node.js 20.19 或更高版本。项目写明基于 xpzouying/xiaohongshu-mcp 重构。本站没有运行过这台服务器。",
+  "categories": ["social-content"],
+  "tasks": ["xiaohongshu", "publish notes", "search notes"],
+  "transport": "stdio",
+  "install": {
+    "npm": "xhs-mcp",
+    "command": "npx",
+    "args": ["-y", "xhs-mcp", "mcp"]
+  },
+  "tools": [
+    {"name": "xhs_auth_login", "description": "Sign in. The MCP guide groups this with QR login and status checks."},
+    {"name": "xhs_auth_qrcode", "description": "Show a QR code for the local Xiaohongshu login."},
+    {"name": "xhs_auth_logout", "description": "Sign out of the saved local session."},
+    {"name": "xhs_auth_status", "description": "Check the login online. A local session resource is documented separately."},
+    {"name": "xhs_discover_feeds", "description": "Read a discovery feed. The guide groups this with search and note reads."},
+    {"name": "xhs_search_note", "description": "Search notes. The CLI example uses a keyword flag."},
+    {"name": "xhs_get_note_detail", "description": "Read one note. The guide lists this with discovery and search."},
+    {"name": "xhs_get_self_profile", "description": "Read the logged-in account profile."},
+    {"name": "xhs_get_public_profile", "description": "Read a public profile."},
+    {"name": "xhs_get_author_notes", "description": "Read notes from an author profile."},
+    {"name": "xhs_list_favorites", "description": "List saved notes for the logged-in session."},
+    {"name": "xhs_search_topics", "description": "Search topics. The guide lists this with profile and favorite reads."},
+    {"name": "xhs_comment_on_note", "description": "Comment on a note as the logged-in account."},
+    {"name": "xhs_get_user_notes", "description": "List notes in Creator Center for the logged-in account."},
+    {"name": "xhs_get_note_stats", "description": "Read Creator Center stats for a note."},
+    {"name": "xhs_delete_note", "description": "Delete a Creator Center note. This removes a note on the account."},
+    {"name": "xhs_publish_content", "description": "Publish an image or video note. The guide names this as the publish tool."}
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README does not state a ban rate. Publish, comment, and delete actions use the logged-in account.",
+    "From 0.8.16 the README says it can read an existing cookie and save session updates. Login is still required.",
+    "Node.js 20.19 or newer. The stdio config is npx -y xhs-mcp mcp."
+  ],
+  "limits_zh": [
+    "本站没有运行过这台服务器。",
+    "README 没有写封号比例。发布、评论和删除都用已登录账号执行。",
+    "README 写从 0.8.16 起可以读取已有 Cookie 并保存会话更新。使用前仍然要登录。",
+    "需要 Node.js 20.19 或更高版本。stdio 配置是 npx -y xhs-mcp mcp。"
+  ],
+  "faq": [
+    {
+      "q": "Can it publish and delete notes?",
+      "a": "Yes. The MCP guide names xhs_publish_content, xhs_comment_on_note, and xhs_delete_note, along with search and read tools."
+    },
+    {
+      "q": "Does the README state a ban rate?",
+      "a": "No. It says the server logs in with a QR code and can publish. It does not give a count or a platform rule for bans."
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/Algovate/xhs-mcp/blob/main/docs/MCP_GUIDE.md",
+  "status": "active",
+  "added": "2026-12-17",
+  "thin": true
+}
