@@ -1,0 +1,30 @@
+{
+  "name": "Soloknuckle",
+  "repo": "https://github.com/z99wE/soloknuckle",
+  "summary_en": "Run local repo hygiene checks for secrets, risky commands, and CI readiness.",
+  "description_en": "MCP server for Soloknuckle, a local production-hygiene CLI. It exposes tools to run hygiene checks, scan for leaked secrets, evaluate shell commands against guard rules, and report health. Runs locally with no API key.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "scan for leaked secrets",
+    "check risky shell commands",
+    "run production hygiene checks"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "soloknuckle",
+    "command": "npx",
+    "args": [
+      "-y",
+      "-p",
+      "soloknuckle",
+      "soloknuckle-mcp"
+    ]
+  },
+  "docs_url": "https://github.com/z99wE/soloknuckle",
+  "registry_name": "io.github.z99wE/soloknuckle",
+  "status": "active",
+  "added": "2026-12-16",
+  "license": "ISC"
+}
