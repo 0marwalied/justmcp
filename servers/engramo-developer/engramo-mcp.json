@@ -1,0 +1,39 @@
+{
+  "name": "EngrAmo MCP",
+  "repo": "https://github.com/engramo-developer/engramo-mcp",
+  "summary_en": "Review EngrAmo flashcards from a local MCP server or the hosted sign-in.",
+  "description_en": "The README publishes @engramo/mcp and starts the local stdio server with npx -y @engramo/mcp. Local mode sets ENGRAMO_API_URL and ENGRAMO_API_TOKEN together. A hosted server is documented with OAuth instead of those variables. This directory has not run the server.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "flashcard review"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@engramo/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@engramo/mcp"
+    ],
+    "env": [
+      {
+        "name": "ENGRAMO_API_URL",
+        "required": true,
+        "description": "EngrAmo API base URL for the local server. The README says it must match the token's environment."
+      },
+      {
+        "name": "ENGRAMO_API_TOKEN",
+        "secret": true,
+        "required": true,
+        "description": "Token for that same ENGRAMO_API_URL. The README says a mismatched token fails."
+      }
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/engramo-developer/engramo-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-17"
+}

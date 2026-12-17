@@ -1,0 +1,59 @@
+{
+  "name": "REAPER MCP",
+  "repo": "https://github.com/TwelveTake-Studios/reaper-mcp",
+  "summary_en": "Edit levels, takes, and renders in an open REAPER project from an MCP client.",
+  "description_en": "The README connects the client with uvx twelvetake-reaper-mcp and installs a REAPER bridge with uvx twelvetake-reaper-mcp --install-bridge. The bridge has to be running in the open project. Named tools include open_project, insert_audio_file, render_project, and render_region. File paths must sit inside approved folders. This directory has not run the server.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "edit a REAPER project"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "twelvetake-reaper-mcp",
+    "command": "uvx",
+    "args": [
+      "twelvetake-reaper-mcp"
+    ]
+  },
+  "tools": [
+    {
+      "name": "open_project",
+      "description": "Open a project. The README says the path must be inside an approved folder."
+    },
+    {
+      "name": "insert_audio_file",
+      "description": "Insert an audio file. The path must be a full path inside an approved folder."
+    },
+    {
+      "name": "render_project",
+      "description": "Render the project. The output path must be inside an approved folder."
+    },
+    {
+      "name": "render_region",
+      "description": "Render a region. The README groups this with the other path-checked file tools."
+    }
+  ],
+  "example_prompts": [
+    "Open this REAPER project and lower the verse guitars by 3 dB."
+  ],
+  "faq": [
+    {
+      "q": "What has to be running in REAPER?",
+      "a": "The README installs a bridge with uvx twelvetake-reaper-mcp --install-bridge and loads that script in the open project."
+    },
+    {
+      "q": "Which actions are refused?",
+      "a": "The README says run_action and run_action_by_name are refused because a REAPER action can open, save, or change files outside the path checks."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "REAPER and the bridge script have to be running. File tools only accept full paths inside approved folders."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/TwelveTake-Studios/reaper-mcp",
+  "status": "active",
+  "added": "2026-12-17"
+}

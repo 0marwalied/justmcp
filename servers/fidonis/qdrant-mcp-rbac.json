@@ -1,0 +1,21 @@
+{
+  "name": "qdrant-mcp-rbac",
+  "repo": "https://github.com/Fidonis/qdrant-mcp-rbac",
+  "summary_en": "Query Qdrant over MCP with a role stored in the database.",
+  "description_en": "The README describes a FastMCP server in front of Qdrant. Access uses OIDC and role grants stored in a Qdrant collection, mapped onto Qdrant's JWT rules. The repository includes a Docker Compose file for the local stack. This directory has not run the server.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "vector search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "docker": "docker compose -f docker/docker-compose.yml up -d"
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/Fidonis/qdrant-mcp-rbac",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-17"
+}

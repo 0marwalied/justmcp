@@ -1,0 +1,38 @@
+{
+  "name": "ZapClaw WhatsApp",
+  "repo": "https://github.com/zapclaw/whatsapp-mcp",
+  "summary_en": "Read and send a business WhatsApp thread through the ZapClaw MCP server.",
+  "description_en": "The README starts the local server with npx -y @zapclaw/whatsapp-mcp@2 and an agent key in ZAPCLAW_API_KEY or ZAPCLAW_API_KEY_FILE. It lists eleven tools, including listing numbers, reading a conversation, and sending a text or an approved template. A standard live key is refused. Sends outside the 24-hour window use a template. This directory has not run the server.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "WhatsApp business messages"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@zapclaw/whatsapp-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@zapclaw/whatsapp-mcp@2"
+    ],
+    "env": [
+      {
+        "name": "ZAPCLAW_API_KEY",
+        "secret": true,
+        "description": "ZapClaw agent key. The README says it starts with zc_agent_ and a live key is refused."
+      },
+      {
+        "name": "ZAPCLAW_API_KEY_FILE",
+        "description": "Path to a file that holds the agent key, instead of ZAPCLAW_API_KEY."
+      }
+    ]
+  },
+  "license": "MIT",
+  "registry_name": "app.zapclaw/whatsapp",
+  "docs_url": "https://github.com/zapclaw/whatsapp-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-17"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Slatebox",
+  "repo": "https://github.com/Slatebox/slatebox",
+  "summary_en": "Draw on a shared Slatebox canvas from an MCP client.",
+  "description_en": "The README runs the local server with npx -y slatebox-mcp and SLATEBOX_API_TOKEN. The same page documents a remote endpoint for the hosted app. SLATEBOX_BASE_URL points the local server at a self-hosted board. This directory has not run the server.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "shared canvas"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "slatebox-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "slatebox-mcp"
+    ],
+    "env": [
+      {
+        "name": "SLATEBOX_API_TOKEN",
+        "secret": true,
+        "required": true,
+        "description": "Token for the local slatebox-mcp process. Named in the README config."
+      },
+      {
+        "name": "SLATEBOX_BASE_URL",
+        "description": "Optional board origin when the canvas is self-hosted."
+      }
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/Slatebox/slatebox",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-17"
+}

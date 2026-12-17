@@ -1,0 +1,23 @@
+{
+  "name": "Safe Docx",
+  "repo": "https://github.com/usejunior/safe-docx",
+  "summary_en": "Edit a Word or OpenDocument file through the safe-docx MCP server.",
+  "description_en": "The README installs the CLI with npm install --global @usejunior/safe-docx and points the MCP client at that executable. A generated tool reference lives in the repository under packages/docx-mcp. This directory has not run the server.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "edit a document"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@usejunior/safe-docx",
+    "command": "safe-docx",
+    "args": []
+  },
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/usejunior/safe-docx",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-17"
+}

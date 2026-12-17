@@ -1,0 +1,66 @@
+{
+  "name": "Auth0 MCP Server",
+  "repo": "https://github.com/auth0/auth0-mcp-server",
+  "summary_en": "Create, list, and update Auth0 applications from an MCP client.",
+  "description_en": "The README starts setup with npx @auth0/auth0-mcp-server init, which can target one client and a tool filter such as auth0_list_* and auth0_get_*. A read-only init flag is documented. auth0_onboarding creates an application for a named framework and writes credentials to a .env file. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "Auth0 app setup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@auth0/auth0-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@auth0/auth0-mcp-server"
+    ]
+  },
+  "tools": [
+    {
+      "name": "auth0_list_applications",
+      "description": "List applications in the Auth0 tenant, or search them by name."
+    },
+    {
+      "name": "auth0_get_application",
+      "description": "Return one application's details, including callback URLs."
+    },
+    {
+      "name": "auth0_create_application",
+      "description": "Create an Auth0 application, such as a single-page or machine-to-machine app."
+    },
+    {
+      "name": "auth0_update_application",
+      "description": "Change an existing application, including callback and logout URLs."
+    },
+    {
+      "name": "auth0_onboarding",
+      "description": "Create a framework-specific application and save its credentials to a project .env file."
+    }
+  ],
+  "example_prompts": [
+    "Onboard my Next.js project with Auth0.",
+    "Show me all my Auth0 applications.",
+    "Create a new single-page application called Analytics Dashboard."
+  ],
+  "faq": [
+    {
+      "q": "How is the client configured?",
+      "a": "The README uses npx @auth0/auth0-mcp-server init. Flags include --client, --tools, and --read-only."
+    },
+    {
+      "q": "What does onboarding write?",
+      "a": "auth0_onboarding creates an application for the named framework and writes credentials into a .env file."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "A --read-only init limits the tools the client is given."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/auth0/auth0-mcp-server",
+  "status": "active",
+  "added": "2026-12-17"
+}

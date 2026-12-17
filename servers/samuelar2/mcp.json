@@ -18,7 +18,8 @@
     ]
   },
   "thin": true,
-  "status": "active",
+  "status": "deprecated",
   "added": "2026-12-15",
-  "registry_name": "ai.sentvia/mcp"
+  "registry_name": "ai.sentvia/mcp",
+  "description_en": "The GitHub repository moved to sentfromai/sentfromai-mcp, which is already listed at servers/sentfromai/mcp.json. This page is deprecated."
 }

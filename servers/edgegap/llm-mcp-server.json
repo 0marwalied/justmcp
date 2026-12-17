@@ -1,0 +1,57 @@
+{
+  "name": "Edgegap MCP",
+  "repo": "https://github.com/edgegap/llm-mcp-server",
+  "summary_en": "Deploy a dedicated game server on Edgegap from an MCP client.",
+  "description_en": "The README's local server is npx -y @edgegap/mcp with EDGEGAP_API_TOKEN. It covers writing or checking a Dockerfile, pushing an image, deploying a dedicated server, and reading logs. edgegap_generate_dockerfile is the tool named for writing that Dockerfile. A hosted sign-in endpoint is also documented. The registry id in the README is com.edgegap/mcp. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "deploy a game server"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@edgegap/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@edgegap/mcp"
+    ],
+    "env": [
+      {
+        "name": "EDGEGAP_API_TOKEN",
+        "secret": true,
+        "required": true,
+        "description": "Edgegap API token for the local server. The README's local config sets this variable."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "edgegap_generate_dockerfile",
+      "description": "Write a Dockerfile for a headless game-server build. Named in the README."
+    }
+  ],
+  "example_prompts": [
+    "Write a Dockerfile for this dedicated server and deploy it near the players."
+  ],
+  "faq": [
+    {
+      "q": "Does the local server use an API token?",
+      "a": "Yes. The README's local npx config sets EDGEGAP_API_TOKEN. The hosted endpoint is documented as a separate sign-in flow."
+    },
+    {
+      "q": "When does it use a relay?",
+      "a": "The README says the agent defaults to a dedicated server and uses a relay only for a host-client setup."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README says the Linux server executable is built in the game engine. Lobbies and billing stay in the Edgegap dashboard."
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "com.edgegap/mcp",
+  "docs_url": "https://github.com/edgegap/llm-mcp-server",
+  "status": "active",
+  "added": "2026-12-17"
+}

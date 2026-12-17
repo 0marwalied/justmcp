@@ -1,0 +1,76 @@
+{
+  "name": "BillingEngine MCP",
+  "repo": "https://github.com/billingengine/billingengine-mcp",
+  "summary_en": "Create draft invoices and record payments in BillingEngine from an MCP client.",
+  "description_en": "The README starts the server with npx -y billingengine-mcp and BILLINGENGINE_API_KEY. create_invoice and create_quote make drafts. Nothing is emailed from the server. record_payment applies to sent invoices. The API allows 60 requests per minute per key. Nothing can be deleted through the server. This directory has not run the server.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "draft an invoice"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "billingengine-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "billingengine-mcp"
+    ],
+    "env": [
+      {
+        "name": "BILLINGENGINE_API_KEY",
+        "secret": true,
+        "required": true,
+        "description": "BillingEngine API key. The README marks it required."
+      },
+      {
+        "name": "BILLINGENGINE_URL",
+        "description": "Optional base URL of the BillingEngine host. The README uses its own default when this is unset."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "create_invoice",
+      "description": "Create a draft invoice for a customer. The README says it is not sent."
+    },
+    {
+      "name": "list_invoices",
+      "description": "List invoices, filtered by status, customer, amount, or date."
+    },
+    {
+      "name": "record_payment",
+      "description": "Record a payment for sent invoices."
+    },
+    {
+      "name": "get_profits",
+      "description": "Income, expenses, and profit per month, quarter, or year."
+    },
+    {
+      "name": "get_vat_balance",
+      "description": "Output tax, input tax, and the balance."
+    }
+  ],
+  "example_prompts": [
+    "Create an invoice for Acme Painting over 100 euros."
+  ],
+  "faq": [
+    {
+      "q": "Are invoices emailed?",
+      "a": "No. The README says invoices and quotes are drafts. You review and send them in BillingEngine."
+    },
+    {
+      "q": "Can the server delete records?",
+      "a": "No. The README says nothing can be deleted through this server."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README allows 60 requests per minute per key. New invoices count toward the plan's monthly maximum."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/billingengine/billingengine-mcp",
+  "status": "active",
+  "added": "2026-12-17"
+}

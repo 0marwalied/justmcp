@@ -1,0 +1,64 @@
+{
+  "name": "SmartBear MCP",
+  "repo": "https://github.com/SmartBear/smartbear-mcp",
+  "summary_en": "Call SmartBear test and monitoring products from one local MCP server.",
+  "description_en": "The README distributes the local server as the npm package @smartbear/mcp and starts it with npx. It names BugSnag, Swagger, Zephyr, Pact Broker, QMetry, Reflect, and other SmartBear products, and says some of them are only in the local package. Each product uses its own token environment variable. This directory has not run the server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "test tool access"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@smartbear/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@smartbear/mcp"
+    ],
+    "env": [
+      {
+        "name": "BUGSNAG_AUTH_TOKEN",
+        "secret": true,
+        "description": "BugSnag auth token. Named in the README's local server config."
+      },
+      {
+        "name": "SWAGGER_API_KEY",
+        "secret": true,
+        "description": "Swagger API key. Named in the README's local server config."
+      },
+      {
+        "name": "PACT_BROKER_BASE_URL",
+        "description": "Pact Broker base URL. Named next to PACT_BROKER_TOKEN in the README."
+      },
+      {
+        "name": "PACT_BROKER_TOKEN",
+        "secret": true,
+        "description": "Pact Broker token. Named in the README's local server config."
+      }
+    ]
+  },
+  "example_prompts": [
+    "List the BugSnag errors for this project.",
+    "Show the Pact Broker integrations this SmartBear server can reach."
+  ],
+  "faq": [
+    {
+      "q": "Which package runs locally?",
+      "a": "The README says the local server is the npm package @smartbear/mcp, started with npx."
+    },
+    {
+      "q": "Do all products share one token?",
+      "a": "No. The README lists a separate environment variable for each product, such as BUGSNAG_AUTH_TOKEN and SWAGGER_API_KEY."
+    }
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README says BearQ, Reflect, QMetry, and some other products are only in the local npm package."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/SmartBear/smartbear-mcp",
+  "status": "active",
+  "added": "2026-12-17"
+}

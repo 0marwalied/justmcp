@@ -1,0 +1,19 @@
+{
+  "name": "Memolyn",
+  "repo": "https://github.com/memolyn/memolyn-mcp",
+  "summary_en": "Sync one shared memory for ChatGPT, Claude, Codex and other AI apps.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://memolyn.ai/mcp"
+  },
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-15",
+  "registry_name": "ai.memolyn/memolyn"
+}
