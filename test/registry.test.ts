@@ -47,6 +47,27 @@ test("sitemap and llms.txt link the registry tutorial", () => {
   assert.equal(/marketplace/i.test(llms), false);
 });
 
+test("the December 2026 submit guide is English, indexable, and linked", () => {
+  const page = fs.readFileSync("src/views/WhereToSubmit.astro", "utf8");
+  const submit = fs.readFileSync("src/views/Submit.astro", "utf8");
+  const footer = fs.readFileSync("src/layouts/Base.astro", "utf8");
+  const sitemap = fs.readFileSync("src/lib/sitemap-build.ts", "utf8");
+  const llms = fs.readFileSync("src/lib/llms.ts", "utf8");
+  assert.match(page, /17 December 2026/);
+  assert.match(page, /faqJsonLd/);
+  assert.match(page, /indexable=\{true\}/);
+  assert.match(page, /alternatesFor\(path, false\)/);
+  assert.match(page, /pulsemcp\.com\/submit/);
+  assert.match(page, /now part of Arcade/);
+  assert.equal(/marketplace/i.test(page), false);
+  assert.match(page, /open submission/);
+  assert.match(submit, /submitDirectoriesPath/);
+  assert.match(footer, /\/guides\/where-to-submit-mcp-server\//);
+  assert.match(sitemap, /submitDirectoriesPath\(\), false, today/);
+  assert.match(llms, /submitDirectoriesPath/);
+  assert.match(fs.readFileSync("src/lib/paths.ts", "utf8"), /\/guides\/where-to-submit-mcp-server\//);
+});
+
 test("conversion keeps real install data and drops thin, deprecated, and command-only rows", () => {
   const npm = toRegistryServer(
     listing({

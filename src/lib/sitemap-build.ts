@@ -2,6 +2,7 @@ import { siteCollections } from "../content/collections.ts";
 import { forPages } from "../content/for-pages.ts";
 import { ALTERNATIVE_PAGES, MATCH_PAIRS } from "../content/matchups.ts";
 import { GUIDES } from "../content/guides.ts";
+import { submitDirectoriesPath } from "./paths.ts";
 import { SKILLS } from "../data/skills.ts";
 import { authorHubPages, serviceHubPages } from "./hubs.ts";
 import { allListings, CATEGORIES, categoryIndexable, listingsInCategory } from "./load.ts";
@@ -90,6 +91,7 @@ export function sitemapGroups(today = utcDay()) {
     ...ALTERNATIVE_PAGES.map((page) => urlEntry(`/alternatives/${page.slug}/`, true, contentDay)),
     ...GUIDES.map((item) => urlEntry(`/use-with/${item.slug}/`, true, dayFor(`/use-with/${item.slug}/`, contentDay))),
     urlEntry("/use-with/mcp-registry/", true, contentDay),
+    urlEntry(submitDirectoriesPath(), false, today),
     ...forPages().map((page) => urlEntry(`/for/${page.client}/${page.task}/`, true, contentDay)),
     ...[...serviceHubPages(), ...authorHubPages()]
       .filter((hub) => hub.indexable)

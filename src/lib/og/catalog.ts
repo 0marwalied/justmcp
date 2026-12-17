@@ -16,6 +16,7 @@ import {
   guidePath,
   registryGuidePath,
   serverPath,
+  submitDirectoriesPath,
   serviceHubPath,
   skillDetailPath,
   skillPath,
@@ -198,6 +199,19 @@ export function ogCards(): OgCard[] {
         pills: ["JustMCP"],
         alt: zh ? "搜索 JustMCP" : "Search JustMCP",
       }),
+      ...(!zh
+        ? [
+            card({
+              page: submitDirectoriesPath(),
+              locale,
+              kind: "page" as const,
+              title: "Where to submit an MCP server",
+              description: "Checked 17 December 2026. Which directories still take a server, how each one accepts it, and what you can filter by.",
+              pills: [zh ? "MCP 服务" : "MCP Server"],
+              alt: "Where to submit an MCP server, checked 17 December 2026",
+            }),
+          ]
+        : []),
       card({
         page: withLocale(locale, "/what-is-mcp/"),
         locale,
