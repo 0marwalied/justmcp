@@ -9,10 +9,16 @@
     "web search",
     "page extraction"
   ],
-  "transport": "streamable-http",
+  "transport": "stdio",
   "install": {
-    "url": "https://server.smithery.ai/@pinkpixel-dev/web-scout-mcp/mcp"
+    "npm": "@pinkpixel/web-scout-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@pinkpixel/web-scout-mcp"
+    ]
   },
+  "description_en": "Search the web and extract page text with a local MCP server. The README starts it with npx and the package @pinkpixel/web-scout-mcp. This directory has not run the server.",
   "registry_name": "ai.smithery/pinkpixel-dev-web-scout-mcp",
   "thin": true,
   "status": "active",

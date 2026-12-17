@@ -11,12 +11,12 @@
   ],
   "transport": "streamable-http",
   "install": {
-    "url": "https://server.smithery.ai/@oxylabs/oxylabs-mcp/mcp"
+    "url": "https://mcp.oxylabs.io/mcp"
   },
-  "registry_name": "ai.smithery/oxylabs-oxylabs-mcp",
+  "registry_name": "io.oxylabs/oxylabs-mcp",
   "status": "active",
   "added": "2025-09-18",
-  "description_en": "The Oxylabs README documents a hosted endpoint and a local uvx server. This listing keeps the hosted install URL. Hosted calls pass credentials in request headers. Local runs use OXYLABS_API_TOKEN or a username and password for the classic scraper tools, and OXYLABS_AI_STUDIO_API_KEY for the AI Studio tools. The README says the classic Web Scraper API tools are for existing customers and points new integrations at a separate Web API server. This directory has not called the server.",
+  "description_en": "The Oxylabs README documents a hosted endpoint and a local uvx server. This listing uses that hosted endpoint. Hosted calls pass credentials in request headers. Local runs use OXYLABS_API_TOKEN or a username and password for the classic scraper tools, and OXYLABS_AI_STUDIO_API_KEY for the AI Studio tools. The README says the classic Web Scraper API tools are for existing customers and points new integrations at a separate Web API server. This directory has not called the server.",
   "tools": [
     {
       "name": "universal_scraper",

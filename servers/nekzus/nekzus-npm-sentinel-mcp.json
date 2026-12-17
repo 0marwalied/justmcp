@@ -8,10 +8,16 @@
   "tasks": [
     "developer tools"
   ],
-  "transport": "streamable-http",
+  "transport": "stdio",
   "install": {
-    "url": "https://server.smithery.ai/@Nekzus/npm-sentinel-mcp/mcp"
+    "npm": "@nekzus/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@nekzus/mcp-server"
+    ]
   },
+  "description_en": "Read npm package security and maintenance data from a local MCP server. The README starts it with npx and the package @nekzus/mcp-server. This directory has not run the server.",
   "registry_name": "ai.smithery/Nekzus-npm-sentinel-mcp",
   "thin": true,
   "status": "active",

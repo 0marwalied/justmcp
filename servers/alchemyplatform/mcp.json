@@ -13,9 +13,9 @@
     "url": "https://mcp.alchemy.com/mcp"
   },
   "registry_name": "com.alchemy/mcp",
-  "status": "active",
+  "status": "deprecated",
   "added": "2026-11-11",
-  "description_en": "Alchemy hosts this server. The README says the older local package is retired and that clients should use the hosted URL in the install block, with OAuth through an Alchemy account instead of an API key in the client config. Claude Code can add it with claude mcp add --transport http. Codex can add it with codex mcp add. Cursor, Windsurf, VS Code, and Claude Desktop use a streamable HTTP entry with that URL. This directory has not called the server.",
+  "description_en": "The README and the Alchemy docs still name the hosted URL in the install block, with OAuth through an Alchemy account. The README says the local package is retired. Repeated HTTPS checks got HTTP 503 and the body said no healthy upstream. This listing is deprecated until the host responds.",
   "example_prompts": [
     "Look up the recent transfers for this token contract on the chain I name.",
     "Show the NFT metadata Alchemy returns for this contract address."
@@ -27,7 +27,7 @@
     },
     {
       "q": "Which URL should the client use?",
-      "a": "The hosted URL in the install block. The README says the local npx server is retired."
+      "a": "The README and the Alchemy docs still name the hosted URL in the install block. That URL answered HTTP 503 on repeated checks, so this listing is deprecated until it responds."
     },
     {
       "q": "Has JustMCP run this server?",

@@ -10,8 +10,9 @@
   ],
   "transport": "streamable-http",
   "install": {
-    "url": "https://server.smithery.ai/@truss44/mcp-crypto-price/mcp"
+    "url": "https://mcp-crypto-price.codemonkeyinnovations.com/mcp"
   },
+  "description_en": "The README publishes the hosted endpoint in the install block. Clients append COINCAP_API_KEY as a query parameter. The same repository also publishes the npm package mcp-crypto-price. This directory has not called the server.",
   "registry_name": "ai.smithery/truss44-mcp-crypto-price",
   "thin": true,
   "status": "active",

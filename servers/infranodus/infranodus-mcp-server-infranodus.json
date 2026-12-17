@@ -10,8 +10,9 @@
   ],
   "transport": "streamable-http",
   "install": {
-    "url": "https://server.smithery.ai/@infranodus/mcp-server-infranodus/mcp"
+    "url": "https://mcp.infranodus.com/mcp"
   },
+  "description_en": "The README's hosted endpoint is in the install block. It answered HTTP 401 and asked for a bearer token. The same repository also publishes the npm package infranodus-mcp-server. This directory has not called the server.",
   "thin": true,
   "status": "active",
   "added": "2026-12-15",

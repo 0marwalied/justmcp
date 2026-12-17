@@ -8,11 +8,16 @@
   "tasks": [
     "market data"
   ],
-  "transport": "streamable-http",
+  "transport": "stdio",
   "install": {
-    "url": "https://server.smithery.ai/@zwldarren/akshare-one-mcp/mcp"
+    "pypi": "akshare-one-mcp",
+    "command": "uvx",
+    "args": [
+      "akshare-one-mcp"
+    ]
   },
-  "registry_name": "ai.smithery/zwldarren-akshare-one-mcp",
+  "description_en": "Read Chinese stock market data from a local MCP server. The README starts it with uvx and the package akshare-one-mcp. This directory has not run the server.",
+  "registry_name": "io.github.zwldarren/akshare-one-mcp",
   "thin": true,
   "status": "active",
   "added": "2025-09-11"

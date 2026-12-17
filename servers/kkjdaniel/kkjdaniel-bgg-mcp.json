@@ -8,10 +8,23 @@
   "tasks": [
     "developer tools"
   ],
-  "transport": "streamable-http",
+  "transport": "stdio",
   "install": {
-    "url": "https://server.smithery.ai/@kkjdaniel/bgg-mcp/mcp"
+    "docker": "kdaniel/bgg-mcp",
+    "env": [
+      {
+        "name": "BGG_API_KEY",
+        "secret": true,
+        "description": "BoardGameGeek API key named in the README."
+      },
+      {
+        "name": "BGG_USERNAME",
+        "secret": false,
+        "description": "BoardGameGeek username named in the README."
+      }
+    ]
   },
+  "description_en": "Look up BoardGameGeek data from a local MCP server. The README runs the Docker image kdaniel/bgg-mcp and requires a BGG API key and username. This directory has not run the server.",
   "thin": true,
   "status": "active",
   "added": "2026-12-15",

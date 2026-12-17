@@ -13,8 +13,9 @@
   "install": {
     "url": "https://server.smithery.ai/@arjunkmrm/perplexity-search/mcp"
   },
+  "description_en": "The listing used a Smithery hosted URL. server.smithery.ai does not resolve, and Smithery says its MCP proxy shut down on October 31. The repository is not published on npm, and the README does not name another URL. This listing is deprecated.",
   "registry_name": "ai.smithery/arjunkmrm-perplexity-search",
   "thin": true,
-  "status": "active",
+  "status": "deprecated",
   "added": "2025-09-10"
 }
